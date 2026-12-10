@@ -1,33 +1,501 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-radius="round" data-buttons="solid" data-motion>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Featherly: Photo Cleaner</title>
-<meta name="description" content="Swipe through your camera roll and free up space on your iPhone. Your photos never leave your iPhone.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Featherly: swipe photo cleaner for iPhone</title>
+<meta name="description" content="Clean your camera roll in short sessions: left to delete, right to keep, one deck per month, and the space you got back after every cleanup.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Featherly: swipe photo cleaner for iPhone">
+<meta property="og:description" content="Left to delete, right to keep, one deck per month, and the space you got back after every cleanup.">
+<meta property="og:image" content="https://snuffy18.github.io/featherly-app/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://snuffy18.github.io/featherly-app/">
+<meta name="apple-itunes-app" content="app-id=6842005652">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #ffffff; --p-surface: #f5f5f7; --p-ink: #111113; --p-muted: #56565b;
+  --p-accent: #111113; --p-accent-ink: #ffffff; --p-action: #111113; --p-action-ink: #ffffff;
+  --p-inv-bg: #111113; --p-inv-surface: #1e1e20; --p-inv-ink: #ffffff; --p-inv-muted: #9a9a9b;
+  --p-inv-accent: #ffffff; --p-inv-accent-ink: #111113; --p-inv-action: #ffffff; --p-inv-action-ink: #111113;
+  --font-display: "Reddit Sans", system-ui, sans-serif;
+  --font-text: "Reddit Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/iris-opens/moment.js">
+<!-- page CSS: only what sits inside a visual (the phones, the live swipe, the icon grid) and the panel heights -->
+<style>
+  /* the logo: the app icon */
+  .nav__logo img { width: 28px; height: 28px; border-radius: 7px; flex: none; }
+  @media (max-width: 639px) { .pill > .muted { display: none; } }
+  @media (max-width: 359px) { .nav__bar .nav__logo { font-size: 0; gap: 0; } }
+  /* the App Store listing, as the store sets it */
+  .listing { display: grid; grid-template-columns: 64px 1fr; gap: var(--s-4); align-items: center; margin-top: var(--s-4); padding: var(--s-5); border-radius: var(--r-lg); background: var(--p-surface); }
+  .listing img { width: 64px; height: 64px; border-radius: 14px; }
+  .listing p { margin: 0; }
+  .listing__name { font-weight: 600; }
+  .listing__sub, .listing__meta { font-size: 14px; color: var(--p-muted); }
+  .faq__icon { width: 72px; height: 72px; border-radius: 16px; box-shadow: 0 10px 24px -12px rgba(17,30,60,.35); }
+  .footer__brand img { width: 44px; height: 44px; border-radius: 11px; }
+
+  /* the phone: an 8px bezel round the real screen */
+  .device { --dw: 280px; width: var(--dw); aspect-ratio: 280 / 590; padding: calc(var(--dw) * .029); border-radius: calc(var(--dw) * .157);
+    background: #0b0b0c; box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset, 0 30px 60px -20px rgba(17,30,60,.35), 0 12px 24px -12px rgba(17,30,60,.25); }
+  .device__screen { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: calc(var(--dw) * .128); background: #161618; }
+  .device__screen > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .device__island { position: absolute; z-index: 5; top: 3.2%; left: 50%; width: 32%; height: 4.4%; transform: translateX(-50%); border-radius: 99px; background: #000; }
+
+  /* the hero frame: the App Store feather sky, three phones rising out of it */
+  .hero--centred .hero__window { background: #cde3f8 url(img/sky.webp) center top / cover no-repeat; }
+  .hero__phones { position: absolute; inset: 0; }
+  .hero__phones .device { position: absolute; top: 40px; left: 50%; transform: translateX(-50%); }
+  .hero__phones .device--side { --dw: 250px; top: 96px; bottom: -48px; aspect-ratio: auto; transform: none; }
+  .hero__phones .device--left { left: calc(50% - 140px - 48px - 250px); }
+  .hero__phones .device--right { left: calc(50% + 140px + 48px); }
+  @media (max-width: 1279px) { .hero__phones .device--side { display: none; } }
+  @media (max-width: 639px) { .hero__phones .device { top: 24px; --dw: 250px; } }
+
+  /* the live swipe: real photos on a card stack, left deletes (red), right keeps (green) */
+  .swipe { position: absolute; inset: 0; color: #fff; font-family: -apple-system, "SF Pro Text", var(--font-text); background: #19191b; }
+  .swipe__tint { position: absolute; inset: 0; opacity: 0; }
+  .swipe__tint--del { background: linear-gradient(180deg, #4a1714, #2a0f0e 70%); animation: sw-del var(--m-cycle) linear infinite; }
+  .swipe__tint--keep { background: linear-gradient(180deg, #123a22, #0d2216 70%); animation: sw-keep var(--m-cycle) linear infinite; }
+  .swipe__bar { position: absolute; top: 9.5%; left: 0; right: 0; display: grid; grid-template-columns: 30px 1fr 30px; align-items: center; padding: 0 12px; text-align: center; }
+  .swipe__btn { width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.12); display: grid; place-items: center; }
+  .swipe__btn svg { width: 12px; height: 12px; }
+  .swipe__title { font-size: 13px; font-weight: 600; line-height: 1.2; }
+  .swipe__sub { display: block; font-size: 10px; font-weight: 500; color: rgba(255,255,255,.55); }
+  .swipe__progress { position: absolute; top: 17.4%; left: 12px; right: 12px; height: 2px; border-radius: 2px; background: rgba(255,255,255,.14); }
+  .swipe__progress i { display: block; width: 18%; height: 100%; border-radius: 2px; background: #fff; }
+  .swipe__deck { position: absolute; top: 21%; left: 8%; right: 8%; height: 58%; }
+  .swipe__card { position: absolute; inset: 0; border-radius: 18px; overflow: hidden; background: #2a2a2d; box-shadow: 0 10px 30px rgba(0,0,0,.45); transform-origin: 50% 90%; opacity: 0; }
+  .swipe__card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .swipe__card--1 { z-index: 2; opacity: 1; animation: sw-c1 var(--m-cycle) cubic-bezier(.3,.7,.3,1) infinite; }
+  .swipe__card--2 { z-index: 1; opacity: 1; animation: sw-c2 var(--m-cycle) cubic-bezier(.3,.7,.3,1) infinite; }
+  .swipe__label { position: absolute; z-index: 4; top: 40%; display: grid; justify-items: center; gap: 6px; font: 800 19px/1 -apple-system, var(--font-display); letter-spacing: .02em; opacity: 0; }
+  .swipe__label svg { width: 26px; height: 26px; }
+  .swipe__label--del { right: 7%; color: #ff6961; animation: sw-ldel var(--m-cycle) linear infinite; }
+  .swipe__label--keep { left: 9%; color: #4cd964; animation: sw-lkeep var(--m-cycle) linear infinite; }
+  .swipe__actions { position: absolute; bottom: 7%; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 14px; }
+  .swipe__act { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; }
+  .swipe__act svg { width: 18px; height: 18px; }
+  .swipe__act--del { background: #ff3b30; animation: sw-pdel var(--m-cycle) linear infinite; }
+  .swipe__act--fav { width: 34px; height: 34px; background: rgba(255,214,10,.18); color: #ffd60a; }
+  .swipe__act--keep { background: rgba(52,199,89,.22); color: #34c759; animation: sw-pkeep var(--m-cycle) linear infinite; }
+  /* card 1 is dragged left and flung, then drops behind card 2; card 2 is dragged right and flung, then drops behind card 1 */
+  @keyframes sw-c1 {
+    0%, 8% { transform: none; z-index: 2; }
+    28% { transform: translateX(-44%) rotate(-9deg); z-index: 2; }
+    31% { transform: translateX(-130%) rotate(-20deg); z-index: 2; }
+    31.5% { transform: none; z-index: 1; }
+    82.9% { transform: none; z-index: 1; }
+    83%, 100% { transform: none; z-index: 2; }
+  }
+  @keyframes sw-c2 {
+    0%, 31% { transform: none; z-index: 1; }
+    31.5%, 52% { transform: none; z-index: 2; }
+    72% { transform: translateX(44%) rotate(9deg); z-index: 2; }
+    75% { transform: translateX(130%) rotate(20deg); z-index: 2; }
+    75.5%, 82.9% { transform: none; z-index: 2; }
+    83%, 100% { transform: none; z-index: 1; }
+  }
+  @keyframes sw-ldel { 0%, 12% { opacity: 0; } 24%, 29% { opacity: 1; } 33%, 100% { opacity: 0; } }
+  @keyframes sw-lkeep { 0%, 56% { opacity: 0; } 68%, 73% { opacity: 1; } 77%, 100% { opacity: 0; } }
+  @keyframes sw-del { 0%, 8% { opacity: 0; } 24%, 31% { opacity: 1; } 40%, 100% { opacity: 0; } }
+  @keyframes sw-keep { 0%, 54% { opacity: 0; } 68%, 75% { opacity: 1; } 84%, 100% { opacity: 0; } }
+  @keyframes sw-pdel { 0%, 20% { transform: none; } 28% { transform: scale(1.12); } 36%, 100% { transform: none; } }
+  @keyframes sw-pkeep { 0%, 64% { transform: none; background: rgba(52,199,89,.22); color: #34c759; } 72%, 80% { transform: scale(1.12); background: #34c759; color: #fff; } 88%, 100% { transform: none; background: rgba(52,199,89,.22); color: #34c759; } }
+  .swipe[data-m-loop] { --m-cycle: 4s; --m-still: .27; --m-safe: 0px; padding-bottom: 0; }
+
+  /* a frame or panel holding phones that rise out of its bottom edge */
+  .rise { position: absolute; inset: 0; }
+  .rise .device { position: absolute; top: var(--rise-top, 48px); left: 50%; transform: translateX(-50%); }
+  .rise--two .device:first-child { left: calc(50% - var(--dw) - var(--rise-gap, 12px)); transform: none; }
+  .rise--two .device:last-child { left: calc(50% + var(--rise-gap, 12px)); transform: none; }
+  .frame--sky { background: #dcebfa url(img/sky-1280.webp) center / cover no-repeat; }
+  #swipe .frame { aspect-ratio: 1; position: relative; overflow: hidden; border-radius: var(--r-lg); }
+  #swipe .rise { --rise-top: 44px; --rise-gap: 14px; } #swipe .rise .device { --dw: 256px; }
+  @media (min-width: 640px) and (max-width: 1023px) { #swipe .frame { aspect-ratio: 16 / 9; } }
+  @media (max-width: 639px) { #swipe .frame { aspect-ratio: 4 / 3; } .gestures li { padding: var(--s-3) 0; } #swipe .rise { --rise-top: 32px; --rise-gap: 6px; } #swipe .rise .device { --dw: 150px; } }
+
+  /* the swipe rows: the colour of each word is the app's own */
+  .gestures { list-style: none; margin: var(--s-5) 0 0; padding: 0; }
+  .gestures li { display: grid; grid-template-columns: 88px 1fr; gap: var(--s-4); padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
+  .gestures li:first-child { border-top: 1px solid var(--line); }
+  .gestures b { font-weight: 500; }
+  .is-del { color: #d70015; } .is-keep { color: #18793a; } .is-fav { color: #a05a00; }
+
+  /* the decks bento */
+  #decks .panel { --p-h: 300px; }
+  #decks .panel { background: #cde3f8 url(img/sky-1280.webp) center 30% / cover no-repeat; }
+  @media (max-width: 639px) { #decks .panel, #swipe .frame--sky, .hero--centred .hero__window { background-image: url(img/sky-720.webp); } }
+  #decks .rise { --rise-top: 32px; }
+  #decks .rise .device { --dw: 240px; }
+  .icons { position: absolute; left: 50%; top: 50%; width: 328px; height: auto; transform: translate(-50%, -50%); }
+  @media (min-width: 640px) and (max-width: 1023px) { #decks .panel { --p-h: 220px; } #decks .rise .device { --dw: 200px; } }
+  @media (max-width: 639px) { #decks .panel { --p-h: 222px; } #decks .rise { --rise-top: 24px; } #decks .rise .device { --dw: 150px; } .icons { width: 230px; } }
+
+  /* the bin steps on the dark band: a red light, as the app's own delete screen */
+  #bin .panel { --p-h: 380px; background: radial-gradient(120% 90% at 50% 100%, #3a1513 0%, #1a1214 60%, #141416 100%); }
+  #bin .rise .device { --dw: 220px; box-shadow: 0 0 0 1px rgba(255,255,255,.1) inset, 0 30px 60px -20px rgba(0,0,0,.6); }
+  .ios-alert { position: absolute; left: 50%; top: 56px; width: 250px; transform: translateX(-50%); border-radius: 14px; overflow: hidden; background: rgba(44,44,46,.96); color: #fff; text-align: center;
+    font-family: -apple-system, var(--font-text); box-shadow: 0 20px 40px -12px rgba(0,0,0,.6); }
+  .ios-alert__body { padding: 18px 16px 16px; }
+  .ios-alert__title { font-size: 15px; font-weight: 600; line-height: 1.3; }
+  .ios-alert__text { margin-top: 4px; font-size: 13px; line-height: 1.35; color: rgba(255,255,255,.8); }
+  .ios-alert__thumbs { display: flex; justify-content: center; gap: 6px; margin-top: 12px; }
+  .ios-alert__thumbs img { width: 44px; height: 44px; object-fit: cover; border-radius: 6px; }
+  .ios-alert__acts { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid rgba(255,255,255,.14); font-size: 15px; }
+  .ios-alert__acts span { padding: 11px 0; color: #0a84ff; }
+  .ios-alert__acts span + span { border-left: 1px solid rgba(255,255,255,.14); color: #ff453a; font-weight: 600; }
+  @media (min-width: 640px) and (max-width: 1023px) { #bin { --h: 2; } }
+  @media (min-width: 1024px) and (max-height: 820px) { #bin .panel { --p-h: 290px; } }
+  /* 1024 to 1279: the three steps wrap two and one, so the band takes two screens and its panels fill them */
+  @media (min-width: 1024px) and (max-width: 1279px) { #bin { --h: 2; } #bin .panel { --p-h: calc(100vh - 316px); } }
+  @media (max-width: 639px) { #bin { --hm: 2; } #bin .panel { --p-h: 312px; } #bin .rise .device { --dw: 170px; } .ios-alert { top: 24px; } }
+
+  /* pricing: the facts every plan shares */
+  .footer__brand { font: var(--display-weight) 48px/1 var(--font-display); letter-spacing: var(--display-tracking); gap: var(--s-4); }
+  @media (max-width: 639px) { .footer__brand { font-size: 30px; } .footer__brand img { width: 32px; height: 32px; border-radius: 8px; } }
+  /* the privacy facts under the plans: one still row of real system glyphs */
+  .facts-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-5); margin-top: var(--s-9); }
+  .facts-row .fact__t { display: flex; align-items: center; gap: var(--s-3); font: 500 var(--t-card)/1.3 var(--font-text); margin: 0 0 var(--s-2); }
+  .facts-row svg { box-sizing: content-box; width: 24px; height: 24px; padding: 10px; flex: none; border-radius: 12px; background: var(--p-surface); }
+  /* the tablet: the plans side by side under the heading, the facts in one row */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #pricing .grid > .card--plan { grid-column: span 6; }
+    #pricing .grid > .card--plan.start-5 { grid-column: 1 / span 6; }
+    #pricing .grid > .card--plan.start-9 { grid-column: 7 / span 6; }
+    .facts-row { margin-top: var(--s-7); }
+  }
+  @media (max-width: 639px) { #pricing { --hm: 2; } .facts-row { grid-template-columns: 1fr; gap: var(--s-7); margin-top: var(--s-9); } }
+</style>
 </head>
 <body>
-<main>
-<nav>
-  <a class="brand" href="./"><img src="icon.png" alt="">Featherly</a>
-  <a href="support.html">Support</a>
-  <a href="privacy.html">Privacy</a>
-  <a href="terms.html">Terms</a>
-</nav>
-<h1>Featherly</h1>
-<p class="lead">Clean your camera roll one swipe at a time. <span class="delete">Left to delete</span>, <span class="keep">right to keep</span>, and see how much space you got back.</p>
-<img class="hero" src="header.jpg" alt="Featherly on three iPhones: Home, a photo being swiped away, and On this day">
-<p><a class="button" href="https://apps.apple.com/app/id6842005652">Download on the App Store</a></p>
+<!-- type: software
+     deal: hero centred, nav nav-cards, close close-type, footer footer-dark, rhythm dark-band, buttons solid,
+     mark: the client's app icon, palette: the client's own (black and white; red and green only for delete and keep),
+     type reddit, radius round, grounds none, effect none (the hero frame holds the App Store feather sky)
+     moments: iris-opens on #bin (the dark band) -->
 
-<h2>Tidy one month at a time</h2>
-<div class="card"><b>Decks you can finish</b><p>Every month of your library is its own deck, with progress you can see. Photos you've sorted never come back.</p></div>
-<div class="card"><b>Quick decks</b><p>Screenshots, your largest videos, On this day, your albums, or a random mix of photos, videos or Live Photos.</p></div>
-<div class="card"><b>Nothing goes by accident</b><p>Swiped-left photos wait in a bin. You check them, keep any you changed your mind about, then iOS asks before deleting. Deleted photos stay in Recently Deleted for 30 days.</p></div>
-<div class="card"><b>A habit that sticks</b><p>Streaks, medals and feathers you can spend on new app icons and looks.</p></div>
-<div class="card"><b>Your photos stay yours</b><p>Featherly works entirely on your iPhone. Your photos are never uploaded, and there are no ads or trackers.</p></div>
-<footer>&copy; 2026 Isolvex Group &middot; <a href="mailto:budgefy@outlook.com">budgefy@outlook.com</a></footer>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><img src="img/app-icon-144.webp" srcset="img/app-icon-56.webp 56w, img/app-icon-96.webp 96w, img/app-icon-144.webp 144w" sizes="28px" alt="" width="28" height="28">Featherly</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#swipe">Swiping</a></div>
+      <div class="nav__item">
+        <a class="nav__link" href="#decks">Decks <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <a class="menu-card span-4" href="#decks">
+              <div class="panel"><img class="frame__img" src="img/screen-home-560.webp" srcset="img/screen-home-240.webp 240w, img/screen-home-400.webp 400w, img/screen-home-560.webp 560w" sizes="(max-width: 639px) 240px, 420px" width="560" height="1217" alt="Featherly's Home screen with the December deck up next" loading="lazy"></div>
+              <span class="t-card">Month decks</span>
+              <span class="t-small muted">Every month of your library, with progress</span>
+            </a>
+            <a class="menu-card span-4" href="#decks">
+              <div class="panel"><img class="frame__img" src="img/screen-screenshots-560.webp" srcset="img/screen-screenshots-240.webp 240w, img/screen-screenshots-400.webp 400w, img/screen-screenshots-560.webp 560w" sizes="(max-width: 639px) 240px, 420px" width="560" height="1217" alt="The Screenshots deck with a screenshot being swiped away" loading="lazy"></div>
+              <span class="t-card">Screenshots</span>
+              <span class="t-small muted">Screenshots you forgot you took</span>
+            </a>
+            <a class="menu-card span-4" href="#decks">
+              <div class="panel"><img class="frame__img" src="img/screen-memories-560.webp" srcset="img/screen-memories-240.webp 240w, img/screen-memories-400.webp 400w, img/screen-memories-560.webp 560w" sizes="(max-width: 639px) 240px, 420px" width="560" height="1217" alt="The On this day deck showing a photo of Budapest from 2024" loading="lazy"></div>
+              <span class="t-card">On this day</span>
+              <span class="t-small muted">Photos from this date in past years</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#pricing">Pricing</a></div>
+      <div class="nav__item"><a class="nav__link" href="#bin">Bin</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="support.html">Support</a>
+      <a class="btn btn--primary" href="https://apps.apple.com/app/id6842005652">Download for iPhone</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <a class="pill" href="#pricing"><span>Free on the App Store</span><span class="muted">50 deletions a day</span></a>
+        <h1 id="hero-h">The swipe photo cleaner for iPhone</h1>
+        <p class="hero__lead">Swipe left to delete and right to keep. Featherly gives every month of your camera roll its own deck and shows the space each cleanup frees.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="https://apps.apple.com/app/id6842005652">Download for iPhone</a><a class="btn btn--secondary" href="#swipe">See how swiping works</a></div>
+      </div>
+      <div class="hero__window" role="img" aria-label="Three iPhones running Featherly: the Home screen, a concert photo being swiped left to delete, and the On this day deck">
+        <div class="hero__phones" aria-hidden="true">
+          <div class="device device--side device--left"><div class="device__screen"><img src="img/screen-home-560.webp" srcset="img/screen-home-240.webp 240w, img/screen-home-400.webp 400w, img/screen-home-560.webp 560w" sizes="(max-width: 639px) 240px, 264px" width="560" height="1217" alt="" fetchpriority="high"></div></div>
+          <div class="device"><div class="device__screen">
+            <div class="swipe" data-m-loop>
+              <span class="swipe__tint swipe__tint--del"></span><span class="swipe__tint swipe__tint--keep"></span>
+              <span class="device__island"></span>
+              <div class="swipe__bar">
+                <span class="swipe__btn"><svg viewBox="0 0 12 12"><path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span><span class="swipe__title">December 2026</span><span class="swipe__sub">16 of 27 left · 21.4 MB</span></span>
+                <span class="swipe__btn"><svg viewBox="0 0 12 12"><path d="M2 3.5h8M4.5 3.5V2.5h3v1M3 3.5l.6 6.5h4.8L9 3.5" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+              <div class="swipe__progress"><i></i></div>
+              <span class="swipe__label swipe__label--del"><svg viewBox="0 0 26 26"><path d="M5 7.5h16M10 7.5V5.5h6v2M7.5 7.5l1.1 13.5h8.8l1.1-13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>DELETE</span>
+              <span class="swipe__label swipe__label--keep"><svg viewBox="0 0 26 26"><path d="M8 11.5v10H4.5v-10zM8 12l4-7.5c1.6 0 2.6 1.2 2.3 2.8l-.6 3.2h5.6c1.4 0 2.4 1.3 2 2.7l-1.9 6.6c-.3 1-1.2 1.7-2.2 1.7H8" fill="currentColor"/></svg>KEEP</span>
+              <div class="swipe__deck">
+                <div class="swipe__card swipe__card--2"><img src="img/photo-beach-480.webp" srcset="img/photo-beach-300.webp 300w, img/photo-beach-480.webp 480w" sizes="(max-width: 639px) 200px, 232px" width="480" height="640" alt=""></div>
+                <div class="swipe__card swipe__card--1"><img src="img/photo-concert-480.webp" srcset="img/photo-concert-300.webp 300w, img/photo-concert-480.webp 480w" sizes="(max-width: 639px) 200px, 232px" width="480" height="640" alt=""></div>
+              </div>
+              <div class="swipe__actions">
+                <span class="swipe__act swipe__act--del"><svg viewBox="0 0 18 18"><path d="M3.5 5h11M7 5V3.5h4V5M5 5l.8 9.5h6.4L13 5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="swipe__act swipe__act--fav"><svg viewBox="0 0 18 18"><path d="m9 2.8 1.9 3.9 4.3.6-3.1 3 .7 4.3L9 12.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z" fill="currentColor"/></svg></span>
+                <span class="swipe__act swipe__act--keep"><svg viewBox="0 0 18 18"><path d="m4 9.5 3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+            </div>
+          </div></div>
+          <div class="device device--side device--right"><div class="device__screen"><img src="img/screen-memories-560.webp" srcset="img/screen-memories-240.webp 240w, img/screen-memories-400.webp 400w, img/screen-memories-560.webp 560w" sizes="(max-width: 639px) 240px, 264px" width="560" height="1217" alt=""></div></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="swipe" aria-labelledby="swipe-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-6">
+          <h2 id="swipe-h">Sort each photo with one swipe</h2>
+          <p class="t-lead">Featherly shows one photo at a time, full screen, with its date and size. You decide, and the next one is already loaded.</p>
+          <ul class="gestures">
+            <li><b class="is-del">Left</b><span>Moves the photo to the bin</span></li>
+            <li><b class="is-keep">Right</b><span>Keeps it, and it never comes back</span></li>
+            <li><b class="is-fav">Up</b><span>Adds it to your Favorites</span></li>
+            <li><b>Undo</b><span>Brings back the last photo you swiped</span></li>
+          </ul>
+        </div>
+        <div class="frame frame--sky span-6 start-7" role="img" aria-label="Two iPhones: a concert photo swiped left to delete on a red screen, and a dog on a beach swiped right to keep on a green screen">
+          <div class="rise rise--two" aria-hidden="true">
+            <div class="device"><div class="device__screen"><img src="img/screen-swipe-560.webp" srcset="img/screen-swipe-240.webp 240w, img/screen-swipe-400.webp 400w, img/screen-swipe-560.webp 560w" sizes="(max-width: 639px) 240px, 264px" width="560" height="1217" alt="" loading="lazy"></div></div>
+            <div class="device"><div class="device__screen"><img src="img/screen-swipe-2-560.webp" srcset="img/screen-swipe-2-240.webp 240w, img/screen-swipe-2-400.webp 400w, img/screen-swipe-2-560.webp 560w" sizes="(max-width: 639px) 240px, 264px" width="560" height="1217" alt="" loading="lazy"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="decks" aria-labelledby="decks-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="decks-h">Every month of photos gets its own deck. <span class="muted">Finish one, then start the next.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open m-nolift span-6">
+            <h3>Your photos, split by month</h3>
+            <p>Each month shows the photos left and the space they take.</p>
+            <div class="panel" role="img" aria-label="Featherly's Home screen with December 2026 up next, 16 of 27 photos left, and the Shuffle anything deck">
+              <div class="rise" aria-hidden="true">
+                <div class="device"><div class="device__screen"><img src="img/screen-home-560.webp" srcset="img/screen-home-240.webp 240w, img/screen-home-400.webp 400w, img/screen-home-560.webp 560w" sizes="(max-width: 639px) 240px, 264px" width="560" height="1217" alt="" loading="lazy"></div></div>
+              </div>
+            </div>
+          </article>
+          <article class="card card--row card--open m-nolift span-6">
+            <h3>Screenshots, kept apart from your photos</h3>
+            <p>Screenshots you forgot you took, in a deck of their own.</p>
+            <div class="panel" role="img" aria-label="The Screenshots deck with a screenshot leaning left to delete">
+              <div class="rise" aria-hidden="true">
+                <div class="device"><div class="device__screen"><img src="img/screen-screenshots-560.webp" srcset="img/screen-screenshots-240.webp 240w, img/screen-screenshots-400.webp 400w, img/screen-screenshots-560.webp 560w" sizes="(max-width: 639px) 240px, 264px" width="560" height="1217" alt="" loading="lazy"></div></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open m-nolift span-6">
+          <h3>The space your deleted photos freed</h3>
+          <p>Every cleanup ends with the megabytes you got back.</p>
+          <div class="panel" role="img" aria-label="The cleanup summary: You freed 213.2 MB, 260.49 GB of free space">
+            <div class="rise" aria-hidden="true">
+              <div class="device"><div class="device__screen"><img src="img/screen-freed-560.webp" srcset="img/screen-freed-240.webp 240w, img/screen-freed-400.webp 400w, img/screen-freed-560.webp 560w" sizes="(max-width: 639px) 240px, 264px" width="560" height="1217" alt="" loading="lazy"></div></div>
+            </div>
+          </div>
+        </article>
+        <article class="card card--row card--open m-nolift span-6">
+          <h3>Earns you 13 app icons</h3>
+          <p>Streaks and medals earn feathers to spend on icons.</p>
+          <div class="panel" role="img" aria-label="Twelve of Featherly's app icons: red, cream, ember, flurry, frost, gold, holo, ink, night, retro, silver and sunset">
+            <img class="icons" src="img/icons-grid.webp" srcset="img/icons-grid-400.webp 400w, img/icons-grid.webp 656w" sizes="(max-width: 639px) 230px, 328px" alt="" width="656" height="496" loading="lazy">
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing" aria-labelledby="pricing-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-4 stack-6">
+          <h2 id="pricing-h">Pricing</h2>
+          <p>Featherly is free to use every day. Pro is for the big first cleanup, when 50 deletions a day is too few.</p>
+          <div class="listing">
+            <img src="img/app-icon-144.webp" srcset="img/app-icon-56.webp 56w, img/app-icon-96.webp 96w, img/app-icon-144.webp 144w" sizes="64px" alt="" width="64" height="64" loading="lazy">
+            <div><p class="listing__name">Featherly: Photo Cleaner</p><p class="listing__sub">Swipe to free up storage</p><p class="listing__meta">Free · In-App Purchases · iOS 17 or later</p></div>
+          </div>
+        </div>
+        <article class="card card--plan span-4 start-5">
+          <h3>Free</h3>
+          <p class="price"><span class="t-stat">Free</span><span class="muted">forever</span></p>
+          <a class="btn btn--primary" href="https://apps.apple.com/app/id6842005652">Download for iPhone</a>
+          <ul class="checks">
+            <li>Up to 50 deletions a day</li>
+            <li>Keeping photos is always unlimited</li>
+            <li>Every deck, the bin and Undo</li>
+            <li>Streaks, medals and feathers</li>
+          </ul>
+        </article>
+        <article class="card card--plan is-featured m-nolift span-4 start-9">
+          <h3>Featherly Pro</h3>
+          <p class="price"><span class="t-stat">No limit</span><span class="muted">on deletions</span></p>
+          <p>Start Pro in the app. The App Store shows the prices for your country.</p>
+          <ul class="checks">
+            <li>Weekly or yearly subscription</li>
+            <li>The yearly plan starts with a 3-day free trial</li>
+            <li>Or one payment for lifetime access</li>
+            <li>Cancel in your App Store settings</li>
+          </ul>
+        </article>
+      </div>
+      <div class="facts-row">
+        <div><p class="fact__t"><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="4.5" y="9.5" width="13" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 9.5V7a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Stays on your iPhone</p><p>Featherly reads your library on the device. Your photos are never uploaded.</p></div>
+        <div><p class="fact__t"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.7 16.3 16.3 5.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>No ads or trackers</p><p>Nothing in the app shows ads or follows what you do.</p></div>
+        <div><p class="fact__t"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 18.5c1.2-3 3.6-4.5 6.5-4.5s5.3 1.5 6.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Account optional</p><p>Sign in only if you want to. Everything works without it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="bin" data-moment="iris-opens" data-moment-opts='{"from": "base"}' aria-labelledby="bin-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="bin-h">Every swiped photo waits in the bin. <span class="muted">iOS asks before any is deleted.</span></h2>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open m-nolift span-4">
+          <span class="step-num">1</span>
+          <h3>Swipe left to bin it</h3>
+          <p>The photo waits in the bin. Change your mind mid-swipe and tap Undo.</p>
+          <div class="panel" role="img" aria-label="A concert photo swiped left, with DELETE shown on a red screen">
+            <div class="rise" aria-hidden="true">
+              <div class="device"><div class="device__screen"><img src="img/screen-swipe-560.webp" srcset="img/screen-swipe-240.webp 240w, img/screen-swipe-400.webp 400w, img/screen-swipe-560.webp 560w" sizes="(max-width: 639px) 240px, 264px" width="560" height="1217" alt="" loading="lazy"></div></div>
+            </div>
+          </div>
+        </article>
+        <article class="card card--row card--open m-nolift span-4">
+          <span class="step-num">2</span>
+          <h3>Look through your binned photos</h3>
+          <p>Keep any photo you want back, or set the bin aside for later.</p>
+          <div class="panel" role="img" aria-label="The bin: Ready to wrap it up? Three videos, 213.2 MB, and a Hold to delete all button">
+            <div class="rise" aria-hidden="true">
+              <div class="device"><div class="device__screen"><img src="img/screen-bin-560.webp" srcset="img/screen-bin-240.webp 240w, img/screen-bin-400.webp 400w, img/screen-bin-560.webp 560w" sizes="(max-width: 639px) 240px, 264px" width="560" height="1217" alt="" loading="lazy"></div></div>
+            </div>
+          </div>
+        </article>
+        <article class="card card--row card--open m-nolift span-4">
+          <span class="step-num">3</span>
+          <h3>Confirm the photos with iOS</h3>
+          <p>iOS asks before anything goes. Deleted photos stay in Recently Deleted for 30 days.</p>
+          <div class="panel" role="img" aria-label="The iOS prompt asking to allow Featherly to delete 3 photos, with Don't Allow and Delete">
+            <div class="ios-alert" aria-hidden="true">
+              <div class="ios-alert__body">
+                <div class="ios-alert__title">Allow “Featherly” to delete 3 photos?</div>
+                <div class="ios-alert__text">They’ll be moved to Recently Deleted.</div>
+                <div class="ios-alert__thumbs"><img src="img/photo-concert-96.webp" width="96" height="128" alt="" loading="lazy"><img src="img/photo-tram-96.webp" width="96" height="128" alt="" loading="lazy"><img src="img/photo-beach-96.webp" width="96" height="128" alt="" loading="lazy"></div>
+              </div>
+              <div class="ios-alert__acts"><span>Don’t Allow</span><span>Delete</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-6">
+          <h2 id="faq-h">Questions</h2>
+          <p>Something else on your mind? The support page answers more, or write to us.</p>
+          <a class="link" href="support.html">Read the support page</a>
+          <img class="faq__icon" src="img/app-icon-144.webp" srcset="img/app-icon-56.webp 56w, img/app-icon-96.webp 96w, img/app-icon-144.webp 144w" sizes="72px" alt="" width="72" height="72" loading="lazy">
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>Does Featherly upload my photos?</h3><p>No. Featherly works entirely on your iPhone, with no ads and no trackers. An account is optional.</p></div>
+          <div class="faq__item"><h3>Where do deleted photos go?</h3><p>To Recently Deleted in the Photos app, where you can restore them for 30 days.</p></div>
+          <div class="faq__item"><h3>How many photos can I delete for free?</h3><p>Up to 50 a day. Keeping photos is always unlimited, and Featherly Pro removes the limit.</p></div>
+          <div class="faq__item"><h3>Does deleting remove photos from iCloud?</h3><p>Yes, when iCloud Photos is on: the photo leaves your other devices too, and stays in Recently Deleted for 30 days.</p></div>
+          <div class="faq__item"><h3>Which iPhones does it run on?</h3><p>Any iPhone with iOS 17 or later.</p></div>
+          <div class="faq__item"><h3>How do I cancel the Pro plan?</h3><p>In your App Store account settings, at least 24 hours before the period ends.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Start with this month’s photos</h2>
+        <p class="t-small muted">Free with 50 deletions a day. Needs iOS 17 or later.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="https://apps.apple.com/app/id6842005652">Download for iPhone<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo footer__brand" href="#top"><img src="img/app-icon-144.webp" srcset="img/app-icon-56.webp 56w, img/app-icon-96.webp 96w, img/app-icon-144.webp 144w" sizes="44px" alt="" width="44" height="44" loading="lazy">Featherly</a>
+          <p class="footer__lede">A swipe photo cleaner for iPhone that works entirely on your device.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>App</h3><ul><li><a href="#swipe">Swiping</a></li><li><a href="#decks">Decks</a></li><li><a href="#bin">Bin</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Plans</h3><ul><li><a href="#pricing">Pricing</a></li><li><a href="#faq">Questions</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Help</h3><ul><li><a href="support.html">Support</a></li><li><a href="mailto:budgefy@outlook.com">Email support</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Legal</h3><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Isolvex Group</span>
+        <details class="credits"><summary>Photographs via Unsplash</summary>
+          <p>Concert, dog on a beach, sunset beach and Lisbon tram photographs on the cards: Unsplash License. Feather photographs in the backgrounds: Unsplash and Pexels Licenses.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
 </body>
 </html>
