@@ -39,6 +39,7 @@
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>/HeadlessChrome/.test(navigator.userAgent)&&document.documentElement.classList.add('is-shot')</script>
+<script>(()=>{const h=document.documentElement;if(h.classList.contains('is-shot')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;h.classList.add('rv-js');setTimeout(()=>{if(!window.__rv)h.classList.remove('rv-js')},3000)})()</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
@@ -512,6 +513,32 @@
     .nav.is-open .nav__item:nth-child(4) { animation-delay: 90ms; } .nav.is-open .nav__item:nth-child(n+5) { animation-delay: 120ms; }
     .nav.is-open .nav__item.is-expanded .nav__menu { animation: ease-open var(--t-open) var(--e-out); }
   }
+
+  /* the FAQ: one question open at a time; the answer's height eases open and shut (js/polish.js) */
+  .faq .faq__item { gap: 0; }
+  .faq__item > h3 { margin: 0; }
+  .faq__q { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); width: 100%; min-height: 44px; cursor: pointer; font: inherit; color: inherit; border-radius: 8px; }
+  .faq__q:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  .faq__plus { position: relative; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--p-surface, rgba(0,0,0,.05)); transition: background-color var(--t-hover) var(--e-out), transform var(--t-open) var(--e-out); }
+  .faq__plus::before, .faq__plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; margin: -1px 0 0 -6px; border-radius: 1px; background: currentColor; transition: transform var(--t-open) var(--e-out); }
+  .faq__plus::after { transform: rotate(90deg); }
+  .faq__q[aria-expanded="true"] .faq__plus { transform: rotate(180deg); }
+  .faq__q[aria-expanded="true"] .faq__plus::after { transform: rotate(0deg); }
+  @media (hover: hover) { .faq__q:hover .faq__plus { background: rgba(127,127,127,.2); } }
+  .faq__q:active .faq__plus { transform: scale(.9); }
+  html.faq-js .faq__a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--t-open) var(--e-out); }
+  html.faq-js .faq__a > div { overflow: hidden; min-height: 0; }
+  html.faq-js .faq__a > div > p { margin: 0; padding-top: var(--s-2); opacity: 0; translate: 0 -4px; transition: opacity var(--t-open) var(--e-out), translate var(--t-open) var(--e-out); }
+  html.faq-js .faq__a.is-open { grid-template-rows: 1fr; }
+  html.faq-js .faq__a.is-open > div > p { opacity: 1; translate: 0 0; }
+  /* the privacy facts: each icon tile answers the pointer */
+  .facts-row svg { transition: transform var(--t-hover) var(--e-out); }
+  @media (hover: hover) { .facts-row > div:hover svg { transform: translateY(-2px) scale(1.05); } }
+  /* sections rise gently into place the first time they come on screen, one piece after another */
+  html.rv-js .rv { opacity: 0; translate: 0 18px; transition: opacity 560ms var(--e-out), translate 560ms var(--e-out); transition-delay: calc(var(--rv-i, 0) * 70ms); }
+  html.rv-js .rv.is-in { opacity: 1; translate: 0 0; }
+  html.rv-js .facts-row > .rv svg { scale: .8; transition: scale 560ms var(--e-out); transition-delay: calc(var(--rv-i, 0) * 70ms + 120ms); }
+  html.rv-js .facts-row > .rv.is-in svg { scale: 1; }
   @keyframes ease-open { from { opacity: 0; translate: 0 -6px; } to { opacity: 1; translate: 0 0; } }
 </style>
 </head>
@@ -776,12 +803,12 @@
           <img class="faq__icon" data-src="img/app-icon-144.webp" data-srcset="img/app-icon-56.webp 56w, img/app-icon-96.webp 96w, img/app-icon-144.webp 144w" sizes="72px" alt="" width="72" height="72">
         </div>
         <div class="faq span-6 start-7">
-          <div class="faq__item"><h3>Does Featherly upload my photos?</h3><p>No. Featherly works entirely on your iPhone, with no ads and no trackers. An account is optional.</p></div>
-          <div class="faq__item"><h3>Where do deleted photos go?</h3><p>To Recently Deleted in the Photos app, where you can restore them for 30 days.</p></div>
-          <div class="faq__item"><h3>How many photos can I delete for free?</h3><p>Up to 50 a day. Keeping photos is always unlimited, and Featherly Pro removes the limit.</p></div>
-          <div class="faq__item"><h3>Does deleting remove photos from iCloud?</h3><p>Yes, when iCloud Photos is on: the photo leaves your other devices too, and stays in Recently Deleted for 30 days.</p></div>
-          <div class="faq__item"><h3>Which iPhones does it run on?</h3><p>Any iPhone with iOS 17 or later.</p></div>
-          <div class="faq__item"><h3>How do I cancel the Pro plan?</h3><p>In your App Store account settings, at least 24 hours before the period ends.</p></div>
+          <div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="true" aria-controls="faq-a1">Does Featherly upload my photos?<span class="faq__plus" aria-hidden="true"></span></button></h3><div class="faq__a is-open" id="faq-a1"><div><p>No. Featherly works entirely on your iPhone, with no ads and no trackers. An account is optional.</p></div></div></div>
+          <div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a2">Where do deleted photos go?<span class="faq__plus" aria-hidden="true"></span></button></h3><div class="faq__a" id="faq-a2"><div><p>To Recently Deleted in the Photos app, where you can restore them for 30 days.</p></div></div></div>
+          <div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a3">How many photos can I delete for free?<span class="faq__plus" aria-hidden="true"></span></button></h3><div class="faq__a" id="faq-a3"><div><p>Up to 50 a day. Keeping photos is always unlimited, and Featherly Pro removes the limit.</p></div></div></div>
+          <div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a4">Does deleting remove photos from iCloud?<span class="faq__plus" aria-hidden="true"></span></button></h3><div class="faq__a" id="faq-a4"><div><p>Yes, when iCloud Photos is on: the photo leaves your other devices too, and stays in Recently Deleted for 30 days.</p></div></div></div>
+          <div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a5">Which iPhones does it run on?<span class="faq__plus" aria-hidden="true"></span></button></h3><div class="faq__a" id="faq-a5"><div><p>Any iPhone with iOS 17 or later.</p></div></div></div>
+          <div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a6">How do I cancel the Pro plan?<span class="faq__plus" aria-hidden="true"></span></button></h3><div class="faq__a" id="faq-a6"><div><p>In your App Store account settings, at least 24 hours before the period ends.</p></div></div></div>
         </div>
       </div>
     </div>
@@ -836,5 +863,6 @@
 <script type="module" src="js/feats.js"></script>
 <script type="module" src="js/pricing-meter.js"></script>
 <script type="module" src="js/bin-story.js"></script>
+<script type="module" src="js/polish.js"></script>
 </body>
 </html>
