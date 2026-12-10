@@ -40,6 +40,7 @@
 }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>/HeadlessChrome/.test(navigator.userAgent)&&document.documentElement.classList.add('is-shot')</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="assets/moments/moments.js">
@@ -68,7 +69,6 @@
   .get__badge img { display: block; width: 150px; height: auto; }
   @media (min-width: 1024px) and (hover: hover) { .get { display: flex; } }
   /* a short phone (an iPhone SE): the hero keeps to one screen without the pill */
-  @media (max-width: 639px) and (max-height: 700px) { .hero .pill { display: none; } }
   .faq__icon { width: 72px; height: 72px; border-radius: 16px; box-shadow: 0 10px 24px -12px rgba(17,30,60,.35); }
   @media (max-width: 639px) { #faq .stack-6 { display: flex; flex-direction: column; align-items: flex-start; } #faq .faq__icon { order: -1; margin: 0 0 var(--s-5); width: 56px; height: 56px; border-radius: 13px; } }
   .footer__brand img { width: 44px; height: 44px; border-radius: 11px; }
@@ -80,105 +80,130 @@
   .device__screen > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
   .device__island { position: absolute; z-index: 5; top: 3.2%; left: 50%; width: 32%; height: 4.4%; transform: translateX(-50%); border-radius: 99px; background: #000; }
 
-  /* the hero frame: the App Store feather sky, three phones rising out of it */
-  .hero--centred .hero__window { background: #cde3f8 url(img/sky.webp) center top / cover no-repeat; }
+  /* the hero phones (the dark hero is set below) */
   .hero__phones { position: absolute; inset: 0; }
-  .hero__phones .device { position: absolute; top: 40px; left: 50%; transform: translateX(-50%); }
-  .hero__phones .device--side { --dw: 250px; top: 96px; bottom: -48px; aspect-ratio: auto; transform: none; }
-  .hero__phones .device--left { left: calc(50% - 140px - 48px - 250px); }
-  .hero__phones .device--right { left: calc(50% + 140px + 48px); }
-  @media (max-width: 1279px) { .hero__phones .device--side { display: none; } }
   /* a phone: the demo is the first thing to try, so the phone rises (its notch above the frame) and the
      second hero action goes: the swipe itself shows how swiping works */
-  @media (max-width: 639px) { .hero__phones .device { top: -44px; --dw: 250px; } .hero .btn-row > .btn--secondary { display: none; } }
+  @media (max-width: 639px) { .hero .btn-row > .btn--secondary { display: none; } }
 
-  /* the live swipe: real photos on a card stack, left deletes (red), right keeps (green) */
-  .swipe { position: absolute; inset: 0; color: #fff; font-family: -apple-system, "SF Pro Text", var(--font-text); background: #19191b; }
-  .swipe__tint { position: absolute; inset: 0; opacity: 0; }
-  .swipe__tint--del { background: linear-gradient(180deg, #4a1714, #2a0f0e 70%); animation: sw-del var(--m-cycle) linear infinite; }
-  .swipe__tint--keep { background: linear-gradient(180deg, #123a22, #0d2216 70%); animation: sw-keep var(--m-cycle) linear infinite; }
-  .swipe__bar { position: absolute; top: 9.5%; left: 0; right: 0; display: grid; grid-template-columns: 30px 1fr 30px; align-items: center; padding: 0 12px; text-align: center; }
-  .swipe__btn { width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.12); display: grid; place-items: center; }
-  .swipe__btn svg { width: 12px; height: 12px; }
-  .swipe__title { font-size: 13px; font-weight: 600; line-height: 1.2; }
-  .swipe__sub { display: block; font-size: 10px; font-weight: 500; color: rgba(255,255,255,.55); }
-  .swipe__progress { position: absolute; top: 17.4%; left: 12px; right: 12px; height: 2px; border-radius: 2px; background: rgba(255,255,255,.14); }
-  .swipe__progress i { display: block; width: 41%; height: 100%; border-radius: 2px; background: #fff; }
-  .swipe__deck { position: absolute; top: 21%; left: 8%; right: 8%; height: 58%; }
-  .swipe__card { position: absolute; inset: 0; border-radius: 18px; overflow: hidden; background: #2a2a2d; box-shadow: 0 10px 30px rgba(0,0,0,.45); transform-origin: 50% 90%; opacity: 0; }
-  .swipe__card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .swipe__card--1 { z-index: 2; opacity: 1; animation: sw-c1 var(--m-cycle) cubic-bezier(.3,.7,.3,1) infinite; }
-  .swipe__card--2 { z-index: 1; opacity: 1; animation: sw-c2 var(--m-cycle) cubic-bezier(.3,.7,.3,1) infinite; }
-  .swipe__label { position: absolute; z-index: 4; top: 40%; display: grid; justify-items: center; gap: 6px; font: 800 19px/1 -apple-system, var(--font-display); letter-spacing: .02em; opacity: 0; }
-  .swipe__label svg { width: 26px; height: 26px; }
-  .swipe__label--del { right: 7%; color: #ff6961; animation: sw-ldel var(--m-cycle) linear infinite; }
-  .swipe__label--keep { left: 9%; color: #4cd964; animation: sw-lkeep var(--m-cycle) linear infinite; }
-  .swipe__actions { position: absolute; bottom: 7%; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 14px; }
-  .swipe__act { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; }
-  .swipe__act svg { width: 18px; height: 18px; }
-  .swipe__act--del { background: #ff3b30; animation: sw-pdel var(--m-cycle) linear infinite; }
-  .swipe__act--fav { width: 34px; height: 34px; background: rgba(255,214,10,.18); color: #ffd60a; }
-  .swipe__act--keep { background: rgba(52,199,89,.22); color: #34c759; animation: sw-pkeep var(--m-cycle) linear infinite; }
-  /* card 1 is dragged left and flung, then drops behind card 2; card 2 is dragged right and flung, then drops behind card 1 */
-  @keyframes sw-c1 {
-    0%, 8% { transform: none; z-index: 2; }
-    28% { transform: translateX(-44%) rotate(-9deg); z-index: 2; }
-    31% { transform: translateX(-130%) rotate(-20deg); z-index: 2; }
-    31.5% { transform: none; z-index: 1; }
-    82.9% { transform: none; z-index: 1; }
-    83%, 100% { transform: none; z-index: 2; }
-  }
-  @keyframes sw-c2 {
-    0%, 31% { transform: none; z-index: 1; }
-    31.5%, 52% { transform: none; z-index: 2; }
-    72% { transform: translateX(44%) rotate(9deg); z-index: 2; }
-    75% { transform: translateX(130%) rotate(20deg); z-index: 2; }
-    75.5%, 82.9% { transform: none; z-index: 2; }
-    83%, 100% { transform: none; z-index: 1; }
-  }
-  @keyframes sw-ldel { 0%, 12% { opacity: 0; } 24%, 29% { opacity: 1; } 33%, 100% { opacity: 0; } }
-  @keyframes sw-lkeep { 0%, 56% { opacity: 0; } 68%, 73% { opacity: 1; } 77%, 100% { opacity: 0; } }
-  @keyframes sw-del { 0%, 8% { opacity: 0; } 24%, 31% { opacity: 1; } 40%, 100% { opacity: 0; } }
-  @keyframes sw-keep { 0%, 54% { opacity: 0; } 68%, 75% { opacity: 1; } 84%, 100% { opacity: 0; } }
-  @keyframes sw-pdel { 0%, 20% { transform: none; } 28% { transform: scale(1.12); } 36%, 100% { transform: none; } }
-  @keyframes sw-pkeep { 0%, 64% { transform: none; background: rgba(52,199,89,.22); color: #34c759; } 72%, 80% { transform: scale(1.12); background: #34c759; color: #fff; } 88%, 100% { transform: none; background: rgba(52,199,89,.22); color: #34c759; } }
-  /* the demo: dragged by hand (js/swipe-demo.js); while live the loop stops */
-  .swipe__deck { cursor: grab; touch-action: pan-y; border-radius: 18px; user-select: none; -webkit-user-select: none; }
+  /* the dark hero: near black, a faint grain, a red glow from the app icon behind two phones that rise
+     out of the hero's foot; the words blur in one by one (the kit's mask entrance is off: data-enter="off") */
+  .hero--dark { position: relative; isolation: isolate; overflow: clip; }
+  .hero--dark .hero__c { gap: var(--s-4); }
+  .hero__icon { width: 72px; height: 72px; border-radius: 17px; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 12px 40px -6px rgba(255,59,48,.55); margin-bottom: var(--s-2); }
+  .hero--dark h1 { letter-spacing: -.035em; }
+  .hero--dark .hero__lead { text-wrap: balance; max-width: 40ch; color: #b4b4b6; }
+  .hero--dark .hw { display: inline-block; }
+  .hero--dark .hero__window { background: none; border-radius: 0; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  /* the window: a red glow from the app icon behind the phones; it clips the phones 24px above the fold
+     (only at its foot: clip-path, so they can still drift up over the words) and fades them there */
+  .hero--dark .hero__window { margin-bottom: 24px; clip-path: inset(-100vh -100vw 0 -100vw); }
+  .hero--dark::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse min(620px, 70%) 420px at 50% 76%, rgba(255,59,48,.32), rgba(255,59,48,.09) 55%, transparent 80%); }
+  /* the phones fade out at the window's foot by a mask, so the grained ground shows through; the mask
+     box reaches a screen above the window, so phones drifting up are never cut */
+  .hero--dark .hero__phones { inset: -100vh 0 0; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 150px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 150px), transparent); }
+  .hero--dark .hero__phones > .device { margin-top: 100vh; }
+  .hero__phones .device { position: absolute; transform: translateY(var(--py, 0px)); will-change: transform; box-shadow: 0 0 0 1px rgba(255,255,255,.1) inset, 0 40px 80px -24px rgba(0,0,0,.8); }
+  .hero__phones .device--back { --dw: 262px; top: 30px; left: calc(50% - 430px); }
+  .hero__phones .device--side { --dw: 262px; top: 30px; left: calc(50% + 168px); }
+  .hero__phones .device--front { --dw: 290px; top: 0; left: calc(50% - 145px); z-index: 1; }
+  @media (max-width: 1023px) { .hero__phones .device--side { display: none; } .hero__phones .device--back { left: calc(50% - 300px); } .hero__phones .device--front { left: calc(50% - 20px); top: 40px; } }
+  @media (max-width: 639px) {
+    .hero__icon { width: 60px; height: 60px; border-radius: 14px; }
+    @media (max-height: 700px) { .hero__icon { display: none; } }
+    .hero__phones .device--back { --dw: 160px; top: 0; left: calc(50% - 171px); }
+    .hero__phones .device--front { --dw: 204px; top: 26px; left: calc(50% - 33px); } }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    html.is-shot .hero--dark *, html.is-shot .hero--dark { animation: none !important; }
+    .hero--dark :is(.hero__icon, .hw, .hero__lead, .btn-row) { animation: hero-in 1000ms cubic-bezier(.22,1,.36,1) backwards; animation-delay: calc(120ms + var(--i, 0) * 85ms); }
+    .hero--dark .hero__phones > .device { animation: hero-rise 1400ms cubic-bezier(.22,1,.36,1) backwards; animation-delay: 700ms; }
+    .hero--dark .hero__phones > .device--front { animation-delay: 820ms; }
+    .hero--dark .hero__phones > .device--side { animation-delay: 760ms; } }
+  @keyframes hero-in { from { opacity: 0; filter: blur(12px); translate: 0 14px; } to { opacity: 1; filter: blur(0); translate: 0 0; } }
+  @keyframes hero-rise { from { opacity: 0; translate: 0 90px; } to { opacity: 1; translate: 0 0; } }
+
+  /* the live swipe, drawn as the app draws it (from a screen recording of Featherly's swipe screen): a wide
+     card under the deck's header with the next one peeking above it, the photo's own colours as a glow
+     behind; a drag leans the card a few degrees, turns the screen red or green, fades in DELETE or KEEP
+     beside it and lights the matching button; past the line the card fades where it is while the next
+     one grows in from 94%. js/swipe-demo.js drives the drag and the idle play alike. Sizes in cqw: the
+     screen's own width */
+  .swipe { position: absolute; inset: 0; overflow: hidden; container-type: size; color: #fff; background: #141416;
+    font-family: -apple-system, "SF Pro Text", var(--font-text); -webkit-font-smoothing: antialiased; }
+  .swipe__ambient { position: absolute; inset: -12% -25% 35%; opacity: .55; filter: blur(30px) saturate(1.5); pointer-events: none; transition: opacity .3s; }
+  .swipe__ambient img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .swipe__ambient::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 30%, #141416 100%); }
+  .swipe__tint { position: absolute; inset: 0; opacity: 0; transition: opacity .24s ease-out; }
+  .swipe__tint--del { background: linear-gradient(180deg, #341412 0%, #5c2320 40%, #4c1c1a 72%, #2c1110 100%); }
+  .swipe__tint--keep { background: linear-gradient(180deg, #172a1f 0%, #2a573b 40%, #20462f 72%, #122017 100%); }
+  .swipe__status { position: absolute; top: 2.6%; left: 9cqw; right: 7cqw; display: flex; justify-content: space-between; align-items: center; font: 600 3.9cqw/1 -apple-system, var(--font-text); }
+  .swipe__status svg { width: 15cqw; height: auto; }
+  .swipe__bar { position: absolute; top: 7.4%; left: 0; right: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 4.5cqw; }
+  .swipe__btns { display: flex; gap: 2.4cqw; }
+  .swipe__btn { width: 9.6cqw; height: 9.6cqw; border-radius: 50%; background: rgba(255,255,255,.08); display: grid; place-items: center; }
+  .swipe__btn svg { width: 46%; height: 46%; }
+  .swipe__head { text-align: center; white-space: nowrap; }
+  .swipe__title { display: block; font-size: 4.1cqw; font-weight: 600; line-height: 1.3; }
+  .swipe__sub { display: block; font-size: 3.05cqw; font-weight: 500; color: rgba(255,255,255,.55); }
+  .swipe__sub b { font-weight: 500; }
+  .swipe__sub b.is-big { color: #ff9f0a; font-weight: 700; }
+  .swipe__bin { justify-self: end; position: relative; width: 9.6cqw; height: 9.6cqw; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(255,255,255,.04); color: rgba(255,255,255,.16); transition: background .25s, color .25s; }
+  .swipe__bin svg { width: 50%; height: 50%; }
+  .swipe__bin.is-on { background: rgba(255,59,48,.18); color: #ff453a; }
+  .swipe__badge { position: absolute; top: -1.2cqw; right: -1.2cqw; min-width: 4.6cqw; height: 4.6cqw; padding: 0 1.1cqw; border-radius: 99px; background: #ff3b30;
+    color: #fff; font: 700 2.9cqw/4.6cqw -apple-system, var(--font-text); font-style: normal; text-align: center; }
+  .swipe__bin:not(.is-on) .swipe__badge { display: none; }
+  .swipe__progress { position: absolute; top: 15.1%; left: 4cqw; right: 4cqw; height: .55cqw; border-radius: 1cqw; background: rgba(255,255,255,.12); }
+  .swipe__progress i { display: block; width: 41%; height: 100%; border-radius: inherit; background: #fff; transition: width .35s ease-out; }
+  .swipe__label { position: absolute; z-index: 1; top: 34.5%; display: grid; justify-items: center; gap: 2cqw; opacity: 0; transition: opacity .2s ease-out;
+    font: 900 9.2cqw/1 ui-rounded, "SF Pro Rounded", -apple-system, var(--font-display); letter-spacing: .01em; pointer-events: none; }
+  .swipe__label svg { width: 11.5cqw; height: 11.5cqw; }
+  .swipe__label--del { right: 0; width: 42%; color: #ff5a50; }
+  .swipe__label--keep { left: 0; width: 44%; color: #4fd483; }
+  .swipe__deck { position: absolute; z-index: 2; top: 22.8%; bottom: 20.9%; left: 4cqw; right: 4cqw; }
+  .swipe__ghost { position: absolute; top: -4.8cqh; left: 9cqw; right: 9cqw; height: 12cqh; border-radius: 6.4cqw; background: #1f1f22; box-shadow: inset 0 0 0 1px rgba(255,255,255,.05); transition: opacity .2s; }
+  .swipe__card { position: absolute; inset: 0; border-radius: 6.6cqw; overflow: hidden; background: #2a2a2d; box-shadow: 0 2cqw 8cqw rgba(0,0,0,.35);
+    transform-origin: 50% 60%; transition: transform .28s cubic-bezier(.2,.8,.2,1), opacity .22s ease-out; }
+  .swipe__card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .swipe__card--1 { z-index: 2; } .swipe__card--2 { z-index: 1; }
+  .swipe__card.is-under { opacity: 0; transform: scale(.94); }
+  .swipe__card.is-gone { opacity: 0; transition: transform .2s ease-out, opacity .2s ease-out; }
+  .swipe__card.is-still { transition: none; }
+  .swipe__actions { position: absolute; left: 0; right: 0; top: 90.6%; translate: 0 -50%; display: flex; justify-content: center; align-items: center; gap: 3.6cqw; }
+  .swipe__act { width: 16.6cqw; height: 16.6cqw; border-radius: 50%; display: grid; place-items: center; transition: background .2s, color .2s, transform .2s cubic-bezier(.2,.8,.2,1); }
+  .swipe__act svg { width: 38%; height: 38%; }
+  .swipe__act--del { background: rgba(255,59,48,.2); color: #ff453a; }
+  .swipe__act--keep { background: rgba(48,209,88,.17); color: #30d158; }
+  .swipe__act--fav { width: 11.8cqw; height: 11.8cqw; background: rgba(255,214,10,.15); color: #ffd60a; }
+  .swipe__act--fav svg { width: 46%; height: 46%; }
+  .swipe__act--del.is-hot { background: #ff3b30; color: #fff; }
+  .swipe__act--keep.is-hot { background: #30d158; color: #fff; }
+  .swipe__act--undo { position: relative; display: none; width: 11.8cqw; height: 11.8cqw; border-radius: 3cqw; }
+  .swipe__act--undo.is-on { display: block; }
+  .swipe__act--undo img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; box-shadow: 0 0 0 .6cqw rgba(255,255,255,.9); }
+  .swipe__act--undo i { position: absolute; right: -1.6cqw; bottom: -1.6cqw; width: 5.4cqw; height: 5.4cqw; border-radius: 50%; background: #1c1c1e; box-shadow: 0 0 0 .5cqw #fff; display: grid; place-items: center; }
+  .swipe__act--undo i svg { width: 70%; height: 70%; }
+  .swipe.is-dragging :is(.swipe__tint, .swipe__label, .swipe__act, .swipe__card, .swipe__ghost) { transition: none; }
+  /* the demo: dragged by hand or played (js/swipe-demo.js) */
+  .swipe__deck { cursor: grab; touch-action: pan-y; border-radius: 6.6cqw; user-select: none; -webkit-user-select: none; }
   .swipe__deck:active { cursor: grabbing; }
   .swipe__deck img { pointer-events: none; -webkit-user-drag: none; }
   .swipe__deck:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-  .swipe.is-live, .swipe.is-live * { animation-name: none !important; }
-  .swipe.is-live > .loop-pause { display: none; }
-  /* phones: the hero loop plays (js/swipe-demo.js sets .is-phone-play), unless paused or off screen */
-  @media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
-    .swipe.is-phone-play * { animation-play-state: running !important; }
-    .swipe.is-phone-play:is(.is-m-off, .is-m-paused) * { animation-play-state: paused !important; }
-  }
-  .hero__window > .swipe__pause { top: 12px; bottom: auto; }
-  .hero__window:has(.swipe.is-live) > .swipe__pause { display: none; }
-  .swipe.is-live .swipe__card { opacity: 1; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
-  .swipe.is-live .swipe__card.is-still { transition: none; }
-  .swipe.is-live :is(.swipe__tint, .swipe__label) { transition: opacity .18s linear; }
-  .swipe__act--del, .swipe__act--keep { cursor: pointer; transition: transform .15s, background-color .15s, color .15s; }
-  .swipe.is-live .swipe__act--keep.is-on { background: #34c759; color: #fff; }
-  .swipe__pill { position: absolute; z-index: 5; top: 23.5%; left: 50%; padding: 5px 11px; border-radius: 99px; background: rgba(48,209,88,.22); color: #4cd964;
-    font: 600 11px/1 -apple-system, var(--font-text); white-space: nowrap; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-    opacity: 0; transform: translate(-50%, -4px); transition: opacity .2s, transform .2s; pointer-events: none; }
-  .swipe__pill.is-on { opacity: 1; transform: translate(-50%, 0); }
-  @media (prefers-reduced-motion: reduce) { .swipe.is-live .swipe__card { transition-duration: .05s; } }
-  .swipe[data-m-loop] { --m-cycle: 4s; --m-still: .27; --m-safe: 0px; padding-bottom: 0; }
+  .hero__window > .swipe__pause { top: auto; bottom: 8px; right: 0; z-index: 6; }
+  @media (prefers-reduced-motion: reduce) { .swipe :is(.swipe__card, .swipe__tint, .swipe__label, .swipe__act) { transition-duration: .05s; } }
 
   /* a frame or panel holding phones that rise out of its bottom edge */
   .rise { position: absolute; inset: 0; }
   .rise .device { position: absolute; top: var(--rise-top, 48px); left: 50%; transform: translateX(-50%); }
   .rise--two .device:first-child { left: calc(50% - var(--dw) - var(--rise-gap, 12px)); transform: none; }
   .rise--two .device:last-child { left: calc(50% + var(--rise-gap, 12px)); transform: none; }
-  @media (max-width: 639px) { .hero--centred .hero__window { background-image: url(img/sky-720.webp); } }
 
   /* the feature grid: dark cards on a grained dark ground, one coloured word each.
      The colours are the app's own meanings: red to green is delete to keep, sky blue the decks, green the space freed */
   .feats { position: relative; isolation: isolate; --h: 2; }
-  .feats::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .09; mix-blend-mode: screen;
+  .feats::before, .hero--dark::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .09; mix-blend-mode: screen;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
   @media (max-width: 1023px) { .feats__head { text-align: center; margin-inline: auto; } }
   .feats__grid { row-gap: var(--gutter); }
@@ -269,10 +294,10 @@
 <!-- type: software
      deal: hero centred, nav nav-cards, close close-type, footer footer-dark, rhythm dark-band, buttons solid,
      mark: the client's app icon, palette: the client's own (black and white; red and green only for delete and keep),
-     type reddit, radius round, grounds none, effect none (the hero frame holds the App Store feather sky)
+     type reddit, radius round, grounds none, effect none (a dark hero: grain, a red glow, two phones)
      moments: iris-opens on #bin (the dark band) -->
 
-<header class="nav">
+<header class="nav ground-inverse">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
     <a class="nav__logo" href="#top"><img src="img/app-icon-144.webp" srcset="img/app-icon-56.webp 56w, img/app-icon-96.webp 96w, img/app-icon-144.webp 144w" sizes="28px" alt="" width="28" height="28">Featherly</a>
@@ -315,43 +340,46 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+  <section class="hero hero--centred hero--dark ground-inverse" data-enter="off" aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
-        <a class="pill" href="#pricing"><span>Free on the App Store</span><span class="muted">50 deletions a day</span></a>
-        <h1 id="hero-h">The swipe photo cleaner for iPhone</h1>
-        <p class="hero__lead">Swipe left to delete and right to keep. Featherly gives every month of your camera roll its own deck and shows the space each cleanup frees.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="https://apps.apple.com/app/id6842005652">Download for iPhone</a><a class="btn btn--secondary" href="#swipe">See how swiping works</a></div>
+        <img class="hero__icon" src="img/app-icon-144.webp" srcset="img/app-icon-96.webp 96w, img/app-icon-144.webp 144w" sizes="72px" alt="" width="72" height="72" style="--i: 0">
+        <h1 id="hero-h"><span class="hw" style="--i: 1">The</span> <span class="hw" style="--i: 2">swipe</span> <span class="hw" style="--i: 3">photo</span> <span class="hw" style="--i: 4">cleaner</span> <span class="hw" style="--i: 5">for</span> <span class="hw" style="--i: 6">iPhone</span></h1>
+        <p class="hero__lead" style="--i: 7">Swipe left to delete, right to keep. Free on the App Store, with 50 deletions a day.</p>
+        <div class="btn-row" style="--i: 8"><a class="btn btn--primary" href="https://apps.apple.com/app/id6842005652">Download for iPhone</a><a class="btn btn--secondary" href="#swipe">See how swiping works</a></div>
       </div>
       <div class="hero__window">
         <div class="hero__phones">
-          <div class="device device--side device--left" aria-hidden="true"><div class="device__screen"><img src="img/screen-home-560.webp" srcset="img/screen-home-240.webp 240w, img/screen-home-400.webp 400w, img/screen-home-560.webp 560w" sizes="(max-width: 639px) 240px, 264px" width="560" height="1217" alt="" fetchpriority="high"></div></div>
-          <div class="device"><div class="device__screen">
-            <div class="swipe" data-m-loop data-swipe-demo>
+          <div class="device device--back" data-rate=".1" aria-hidden="true"><div class="device__screen"><img src="img/screen-home-560.webp" srcset="img/screen-home-240.webp 240w, img/screen-home-400.webp 400w, img/screen-home-560.webp 560w" sizes="(max-width: 639px) 200px, 280px" width="560" height="1217" alt="" fetchpriority="high"></div></div>
+          <div class="device device--side" data-rate=".14" aria-hidden="true"><div class="device__screen"><img src="img/screen-memories-560.webp" srcset="img/screen-memories-240.webp 240w, img/screen-memories-400.webp 400w, img/screen-memories-560.webp 560w" sizes="270px" width="560" height="1217" alt="" loading="lazy"></div></div>
+          <div class="device device--front" data-rate=".2"><div class="device__screen">
+            <div class="swipe" data-swipe-demo>
+              <div class="swipe__ambient" aria-hidden="true"><img src="img/photo-concert-480.webp" width="480" height="640" alt=""></div>
               <span class="swipe__tint swipe__tint--del" aria-hidden="true"></span><span class="swipe__tint swipe__tint--keep" aria-hidden="true"></span>
+              <div class="swipe__status" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 54 12"><path d="M1 9h2v2H1zM5 7h2v4H5zM9 5h2v6H9zM13 3h2v8h-2z" fill="#fff"/><path d="M24.5 4.2a7.4 7.4 0 0 1 9.9 0l-1.2 1.3a5.6 5.6 0 0 0-7.5 0zm2.5 2.6a3.8 3.8 0 0 1 4.9 0L29.5 9.4z" fill="#fff"/><rect x="38.5" y="2" width="12.5" height="8" rx="2.4" fill="none" stroke="rgba(255,255,255,.45)"/><rect x="40" y="3.5" width="8" height="5" rx="1.2" fill="#fff"/></svg></div>
               <span class="device__island" aria-hidden="true"></span>
-              <div class="swipe__bar">
-                <span class="swipe__btn" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                <span><span class="swipe__title">December 2026</span><span class="swipe__sub">16 of 27 left · 21.4 MB</span></span>
-                <span class="swipe__btn" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 3.5h8M4.5 3.5V2.5h3v1M3 3.5l.6 6.5h4.8L9 3.5" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div class="swipe__bar" aria-hidden="true">
+                <span class="swipe__btns"><span class="swipe__btn"><svg viewBox="0 0 12 12"><path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="swipe__btn"><svg viewBox="0 0 16 16"><path d="M2 4.5h2.2c1.1 0 2 .5 2.6 1.4l2.4 4.2c.6.9 1.5 1.4 2.6 1.4H14M2 11.5h2.2c.8 0 1.5-.3 2-.8M9.8 5.3c.5-.5 1.2-.8 2-.8H14M12.3 2.8 14 4.5l-1.7 1.7M12.3 9.8l1.7 1.7-1.7 1.7" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+                <span class="swipe__head"><span class="swipe__title">December 2026</span><span class="swipe__sub"><span data-date>12 Dec 2026</span> · <b data-size>3.2 MB</b></span></span>
+                <span class="swipe__bin"><svg viewBox="0 0 16 16"><path d="M3 4.5h10M6.2 4.5V3h3.6v1.5M4.4 4.5l.7 8.5h5.8l.7-8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><i class="swipe__badge">0</i></span>
               </div>
               <div class="swipe__progress" aria-hidden="true"><i></i></div>
-              <span class="swipe__pill" aria-hidden="true"></span>
-              <span class="swipe__label swipe__label--del" aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M5 7.5h16M10 7.5V5.5h6v2M7.5 7.5l1.1 13.5h8.8l1.1-13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>DELETE</span>
+              <span class="swipe__label swipe__label--del" aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M5 7.5h16M10 7.5V5.5h6v2M7.5 7.5l1.1 13.5h8.8l1.1-13.5M11 11v6.5M15 11v6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>DELETE</span>
               <span class="swipe__label swipe__label--keep" aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M8 11.5v10H4.5v-10zM8 12l4-7.5c1.6 0 2.6 1.2 2.3 2.8l-.6 3.2h5.6c1.4 0 2.4 1.3 2 2.7l-1.9 6.6c-.3 1-1.2 1.7-2.2 1.7H8" fill="currentColor"/></svg>KEEP</span>
               <div class="swipe__deck" tabindex="0" role="group" aria-label="Try it: drag the photo left to delete it or right to keep it, or press the left and right arrow keys" aria-keyshortcuts="ArrowLeft ArrowRight">
-                <div class="swipe__card swipe__card--2"><img src="img/photo-beach-480.webp" srcset="img/photo-beach-300.webp 300w, img/photo-beach-480.webp 480w" sizes="(max-width: 639px) 200px, 232px" width="480" height="640" alt="A beach at sunset"></div>
-                <div class="swipe__card swipe__card--1"><img src="img/photo-concert-480.webp" srcset="img/photo-concert-300.webp 300w, img/photo-concert-480.webp 480w" sizes="(max-width: 639px) 200px, 232px" width="480" height="640" alt="A crowd at a concert under stage lights"></div>
+                <span class="swipe__ghost" aria-hidden="true"></span>
+                <div class="swipe__card swipe__card--2 is-under"><img src="img/photo-beach-480.webp" srcset="img/photo-beach-300.webp 300w, img/photo-beach-480.webp 480w" sizes="(max-width: 639px) 200px, 280px" width="480" height="640" alt="A beach at sunset"></div>
+                <div class="swipe__card swipe__card--1"><img src="img/photo-concert-480.webp" srcset="img/photo-concert-300.webp 300w, img/photo-concert-480.webp 480w" sizes="(max-width: 639px) 200px, 280px" width="480" height="640" alt="A crowd at a concert under stage lights"></div>
               </div>
               <div class="swipe__actions" aria-hidden="true">
-                <span class="swipe__act swipe__act--del"><svg viewBox="0 0 18 18"><path d="M3.5 5h11M7 5V3.5h4V5M5 5l.8 9.5h6.4L13 5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="swipe__act swipe__act--del"><svg viewBox="0 0 18 18"><path d="M3.5 5h11M7 5V3.5h4V5M5 5l.8 9.5h6.4L13 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="swipe__act swipe__act--undo"><img src="img/photo-concert-96.webp" width="96" height="128" alt=""><i><svg viewBox="0 0 12 12"><path d="M4.5 3 2.5 5l2 2M2.8 5h4.4a2.3 2.3 0 0 1 0 4.6H5.5" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span>
                 <span class="swipe__act swipe__act--fav"><svg viewBox="0 0 18 18"><path d="m9 2.8 1.9 3.9 4.3.6-3.1 3 .7 4.3L9 12.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z" fill="currentColor"/></svg></span>
                 <span class="swipe__act swipe__act--keep"><svg viewBox="0 0 18 18"><path d="m4 9.5 3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               </div>
             </div>
           </div></div>
           <p class="sr-only" aria-live="polite" data-swipe-status></p>
-          <div class="device device--side device--right" aria-hidden="true"><div class="device__screen"><img src="img/screen-memories-560.webp" srcset="img/screen-memories-240.webp 240w, img/screen-memories-400.webp 400w, img/screen-memories-560.webp 560w" sizes="(max-width: 639px) 240px, 264px" width="560" height="1217" alt=""></div></div>
         </div>
       </div>
     </div></div>
@@ -549,5 +577,6 @@
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
 <script type="module" src="js/swipe-demo.js"></script>
+<script type="module" src="js/hero-parallax.js"></script>
 </body>
 </html>

@@ -1,38 +1,53 @@
-/* The hero's phone: a swipe you can try. Drag the photo (or press the arrow keys, or tap the round
-   buttons): left deletes, right keeps, and the month's count and the space freed update as in the
-   app. Until someone touches it, the CSS loop plays; nine seconds after the last swipe it plays again. */
+/* The hero's phone: Featherly's swipe screen, moving as the app does (from a screen recording of it).
+   A drag leans the card a few degrees, turns the screen red or green, fades in DELETE or KEEP beside it
+   and lights the matching button; let go past 30% of the card and it fades where it is while the next
+   photo grows in from 94%. The same moves play by themselves until someone drags, presses an arrow key
+   or taps a button; six seconds after the last touch the play resumes. It pauses off screen, in a hidden
+   tab and from its pause button, and does not play at all under reduced motion. */
 
 const root = document.querySelector('.swipe[data-swipe-demo]');
 
 if (root) {
   const $ = (s) => root.querySelector(s);
+  const html = document.documentElement;
   const deck = $('.swipe__deck');
-  const c1 = $('.swipe__card--1');
-  const c2 = $('.swipe__card--2');
+  let top = $('.swipe__card--1');
+  let under = $('.swipe__card--2');
   const tint = { del: $('.swipe__tint--del'), keep: $('.swipe__tint--keep') };
   const label = { del: $('.swipe__label--del'), keep: $('.swipe__label--keep') };
-  const act = { del: $('.swipe__act--del'), keep: $('.swipe__act--keep') };
-  const sub = $('.swipe__sub');
+  const act = { del: $('.swipe__act--del'), keep: $('.swipe__act--keep'), undo: $('.swipe__act--undo') };
+  const undoImg = act.undo.querySelector('img');
+  const ambient = $('.swipe__ambient img');
+  const ghost = $('.swipe__ghost');
+  const date = $('[data-date]');
+  const size = $('[data-size]');
   const bar = $('.swipe__progress i');
-  const pill = $('.swipe__pill');
+  const bin = $('.swipe__bin');
+  const badge = $('.swipe__badge');
   const status = document.querySelector('[data-swipe-status]');
 
   const PHOTOS = [
-    { n: 'concert', alt: 'A crowd at a concert under stage lights', mb: 3.2 },
-    { n: 'beach', alt: 'A beach at sunset', mb: 2.6 },
-    { n: 'venice', alt: 'A canal in Venice', mb: 4.1 },
-    { n: 'tram', alt: 'A yellow tram in Lisbon', mb: 2.9 },
-    { n: 'latte', alt: 'Latte art in a cup', mb: 1.8 },
-    { n: 'forest', alt: 'An autumn forest', mb: 3.6 },
-    { n: 'cat', alt: 'A cat at a window', mb: 2.2 },
+    { n: 'concert', alt: 'A crowd at a concert under stage lights', date: '12 Dec 2026', mb: 3.2 },
+    { n: 'beach', alt: 'A beach at sunset', date: '9 Dec 2026', mb: 2.6 },
+    { n: 'venice', alt: 'A canal in Venice', date: '7 Dec 2026', mb: 4.1 },
+    { n: 'tram', alt: 'A yellow tram in Lisbon', date: '5 Dec 2026', mb: 2.9 },
+    { n: 'latte', alt: 'Latte art in a cup', date: '4 Dec 2026', mb: 1.8 },
+    { n: 'forest', alt: 'An autumn forest', date: '2 Dec 2026', mb: 3.6 },
+    { n: 'cat', alt: 'A cat at a window', date: '1 Dec 2026', mb: 2.2 },
   ];
-  const TOTAL = 27, START_LEFT = 16, START_MB = 21.4, IDLE_MS = 9000, FLY_MS = 300;
+  const TOTAL = 27, START_DONE = 11;
+  const LEAN = 12;          // degrees of lean across the card's full width (about 4.5° at the release line)
+  const LINE = 0.3;         // let go past this share of the card's width and the photo is sorted
+  const FULL = 0.35;        // the share of the width at which DELETE or KEEP is fully shown
+  const COMMIT_MS = 240, IDLE_MS = 6000;
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const shot = html.classList.contains('is-shot');
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-  let top = c1, under = c2, i = 0, left = START_LEFT, mb = START_MB, freed = 0;
-  let live = false, busy = false, idle = 0, pillTimer = 0, preloaded = false;
+  let i = 0, done = START_DONE, binned = 0, freed = 0, dx = 0, busy = false, preloaded = false;
 
-  const photo = (k) => PHOTOS[k % PHOTOS.length];
+  const photo = (k) => PHOTOS[((k % PHOTOS.length) + PHOTOS.length) % PHOTOS.length];
   function show(card, k) {
     const p = photo(k), img = card.querySelector('img');
     img.srcset = `img/photo-${p.n}-300.webp 300w, img/photo-${p.n}-480.webp 480w`;
@@ -44,139 +59,173 @@ if (root) {
     preloaded = true;
     PHOTOS.forEach((p) => { const im = new Image(); im.src = `img/photo-${p.n}-${innerWidth < 640 ? 300 : 480}.webp`; });
   }
-  function render() {
-    sub.textContent = `${left} of ${TOTAL} left · ${mb.toFixed(1)} MB`;
-    bar.style.width = `${((TOTAL - left) / TOTAL) * 100}%`;
+  function head() {
+    const p = photo(i);
+    date.textContent = p.date;
+    size.textContent = `${p.mb.toFixed(1)} MB`;
+    size.classList.toggle('is-big', p.mb >= 100);
+    ambient.src = `img/photo-${p.n}-480.webp`;
+    bar.style.width = `${(done / TOTAL) * 100}%`;
+    bin.classList.toggle('is-on', binned > 0);
+    badge.textContent = String(binned);
   }
-  function feedback(dx) {
-    const w = Math.max(80, deck.offsetWidth * 0.45);
-    const d = Math.min(1, Math.max(0, -dx / w)), k = Math.min(1, Math.max(0, dx / w));
+
+  // the drag's look at an offset: the lean, the screen's colour, the word and the button
+  function lean(x) {
+    dx = x;
+    const w = deck.offsetWidth || 1;
+    top.style.transform = x ? `translateX(${x}px) rotate(${(x / w) * LEAN}deg)` : '';
+    const d = clamp(-x / (w * FULL)), k = clamp(x / (w * FULL));
     tint.del.style.opacity = label.del.style.opacity = d;
     tint.keep.style.opacity = label.keep.style.opacity = k;
-    act.del.style.transform = `scale(${1 + d * 0.12})`;
-    act.keep.style.transform = `scale(${1 + k * 0.12})`;
-    act.keep.classList.toggle('is-on', k > 0.6);
+    act.del.classList.toggle('is-hot', d > 0.5);
+    act.keep.classList.toggle('is-hot', k > 0.5);
+    act.del.style.transform = `scale(${1 + d * 0.08})`;
+    act.keep.style.transform = `scale(${1 + k * 0.08})`;
+    // the next card peeking above goes while the card is held away from its place
+    ghost.style.opacity = 1 - clamp(Math.abs(x) / (w * 0.12));
   }
-  function place(card, z, transform, animate) {
-    card.classList.toggle('is-still', !animate);
-    card.style.zIndex = z;
-    card.style.transform = transform;
-  }
+  function dragging(on) { root.classList.toggle('is-dragging', on); }
 
-  function goLive() {
-    if (live) return;
-    live = true;
-    preload();
-    root.classList.add('is-live');
-    place(top, 2, 'none', false);
-    place(under, 1, 'none', false);
-    feedback(0);
-  }
-  function goIdle() {
-    if (busy) { idle = setTimeout(goIdle, 1000); return; }
-    live = false;
-    i = 0; left = START_LEFT; mb = START_MB; freed = 0;
-    top = c1; under = c2;
-    show(c1, 0); show(c2, 1);
-    [c1, c2].forEach((c) => { c.style.zIndex = ''; c.style.transform = ''; c.classList.remove('is-still', 'is-dragging'); });
-    [tint.del, tint.keep, label.del, label.keep].forEach((e) => { e.style.opacity = ''; });
-    [act.del, act.keep].forEach((e) => { e.style.transform = ''; e.classList.remove('is-on'); });
-    pill.classList.remove('is-on');
-    root.classList.remove('is-live');
-    sub.textContent = `${START_LEFT} of ${TOTAL} left · ${START_MB.toFixed(1)} MB`;
-    bar.style.width = '';
-  }
-  function poke() { clearTimeout(idle); idle = setTimeout(goIdle, IDLE_MS); }
-
-  function fling(dir) {
-    if (busy) return;
-    goLive(); poke();
+  // let go past the line: the card fades a little further on while the next grows in under it
+  async function commit(dir) {
     busy = true;
-    const p = photo(i), gone = top;
-    feedback(dir * deck.offsetWidth);
-    place(gone, 2, `translateX(${dir * 150}%) rotate(${dir * 22}deg)`, true);
-    setTimeout(() => {
-      top = under; under = gone;
-      place(top, 2, 'none', false);
-      place(under, 1, 'none', false);
-      show(under, i + 2);
-      i += 1; left -= 1; mb = Math.max(0, mb - p.mb);
-      if (dir < 0) {
-        freed += p.mb;
-        pill.textContent = `${freed.toFixed(1)} MB freed`;
-        pill.classList.add('is-on');
-        clearTimeout(pillTimer);
-        pillTimer = setTimeout(() => pill.classList.remove('is-on'), 1600);
-      }
-      if (left <= 0) { left = START_LEFT; mb = START_MB; }
-      render();
-      feedback(0);
-      status.textContent = `${dir < 0 ? 'Deleted' : 'Kept'}. ${left} of ${TOTAL} left, ${freed.toFixed(1)} MB freed.`;
-      busy = false;
-    }, reduced() ? 60 : FLY_MS);
+    preload();
+    dragging(false);
+    const gone = top, w = deck.offsetWidth || 1, p = photo(i);
+    const x = dx + dir * w * 0.12;
+    gone.classList.add('is-gone');
+    gone.style.transform = `translateX(${x}px) rotate(${(x / w) * LEAN}deg)`;
+    under.classList.remove('is-under');
+    top = under; under = gone; dx = 0;
+    lean(0);
+    i += 1; done = done >= TOTAL - 1 ? START_DONE : done + 1;
+    if (dir < 0) { binned += 1; freed += p.mb; }
+    undoImg.src = `img/photo-${p.n}-300.webp`;
+    act.undo.classList.add('is-on');
+    head();
+    status.textContent = `${dir < 0 ? 'Moved to the bin' : 'Kept'}. ${binned} in the bin, ${freed.toFixed(1)} MB to free.`;
+    await wait(reduced() ? 60 : COMMIT_MS);
+    // the card that left goes back under the deck with the photo after next, out of sight
+    under.classList.add('is-still');
+    under.classList.remove('is-gone');
+    under.classList.add('is-under');
+    under.style.transform = '';
+    top.style.zIndex = 2; under.style.zIndex = 1;
+    show(under, i + 1);
+    void under.offsetWidth;
+    under.classList.remove('is-still');
+    busy = false;
   }
 
-  // dragging: horizontal moves drag the photo; a vertical move is left to the page's scroll
-  let sx = 0, sy = 0, dx = 0, drag = false, down = false;
+  // ---- the idle play: the same moves, eased as a thumb would make them
+  let run = 0, paused = false, userAt = 0;
+  const canPlay = () => !paused && !document.hidden && !root.classList.contains('is-m-off') && !busy && Date.now() - userAt > IDLE_MS;
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+  function tween(from, to, ms, my) {
+    return new Promise((resolve) => {
+      const t0 = performance.now();
+      const step = (now) => {
+        if (my !== run) return resolve(false);
+        const t = Math.min(1, (now - t0) / ms);
+        lean(from + (to - from) * ease(t));
+        if (t < 1) requestAnimationFrame(step); else resolve(true);
+      };
+      requestAnimationFrame(step);
+    });
+  }
+  async function play(my) {
+    let dir = -1;
+    while (my === run) {
+      await wait(1100);
+      if (my !== run) return;
+      if (!canPlay()) continue;
+      const w = deck.offsetWidth || 1;
+      dragging(true);
+      if (!(await tween(0, dir * w * 0.42, 680, my))) return;
+      await wait(260);
+      if (my !== run) return;
+      await commit(dir);
+      dir = -dir;
+    }
+  }
+  const startPlay = () => { if (!reduced() && !shot) play(++run); };
+  const stopPlay = () => { run += 1; };
+  function touched() {
+    userAt = Date.now();
+    stopPlay();
+    preload();
+    clearTimeout(touched.t);
+    touched.t = setTimeout(startPlay, IDLE_MS);
+  }
+
+  // ---- by hand: a sideways drag moves the photo; a vertical one is left to the page's scroll
+  let sx = 0, sy = 0, down = false, drag = false;
   deck.addEventListener('pointerdown', (e) => {
     if (busy || e.button > 0) return;
-    down = true; drag = false; sx = e.clientX; sy = e.clientY; dx = 0;
+    down = true; drag = false; sx = e.clientX; sy = e.clientY;
     try { deck.setPointerCapture(e.pointerId); } catch { /* the pointer is gone already */ }
   });
   deck.addEventListener('pointermove', (e) => {
     if (!down) return;
-    dx = e.clientX - sx;
-    const dy = e.clientY - sy;
+    const x = e.clientX - sx, y = e.clientY - sy;
     if (!drag) {
-      if (Math.abs(dx) < 6) return;
-      if (Math.abs(dy) > Math.abs(dx)) { down = false; return; }
+      if (Math.abs(x) < 6) return;
+      if (Math.abs(y) > Math.abs(x)) { down = false; return; }
       drag = true;
-      goLive(); poke();
+      touched();
+      dragging(true);
     }
-    place(top, 2, `translateX(${dx}px) rotate(${dx * 0.06}deg)`, false);
-    feedback(dx);
+    lean(x);
   });
   const release = () => {
     if (!down) return;
     down = false;
     if (!drag) return;
     drag = false;
-    if (Math.abs(dx) > deck.offsetWidth * 0.3) fling(dx < 0 ? -1 : 1);
-    else { place(top, 2, 'none', true); feedback(0); poke(); }
+    touched();
+    if (Math.abs(dx) > (deck.offsetWidth || 1) * LINE) commit(dx < 0 ? -1 : 1);
+    else { dragging(false); lean(0); }
   };
   deck.addEventListener('pointerup', release);
   deck.addEventListener('pointercancel', release);
   deck.addEventListener('lostpointercapture', release);
 
+  // the arrow keys and the round buttons: a quick lean, then the same commit
+  async function quick(dir) {
+    if (busy) return;
+    touched();
+    const my = run, w = deck.offsetWidth || 1;
+    dragging(true);
+    await tween(dx, dir * w * 0.36, reduced() ? 1 : 170, my);
+    commit(dir);
+  }
   deck.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') { e.preventDefault(); fling(-1); }
-    else if (e.key === 'ArrowRight') { e.preventDefault(); fling(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); quick(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); quick(1); }
   });
-  // phones: the kit's motion layer holds card loops on one still frame below 640px. The hero's loop is
-  // the product itself, so it plays there too: paused off screen, with its own pause button (WCAG 2.2.2)
-  const phone = matchMedia('(max-width: 639px)');
-  if (phone.matches && !reduced()) {
-    root.classList.add('is-phone-play');
-    new IntersectionObserver((es) => es.forEach((e) => root.classList.toggle('is-m-off', !e.isIntersecting)), { rootMargin: '48px' }).observe(root);
-    const win = root.closest('.hero__window');
-    if (win && !win.querySelector(':scope > .loop-pause')) {
-      const PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="3.25" width="2.75" height="9.5" rx="0.9"/><rect x="9" y="3.25" width="2.75" height="9.5" rx="0.9"/></svg>';
-      const PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.25 3.7v8.6c0 .62.68 1 1.2.66l6.5-4.3c.47-.31.47-1 0-1.32l-6.5-4.3c-.52-.34-1.2.04-1.2.66Z"/></svg>';
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'loop-pause swipe__pause';
-      const showBtn = (paused) => {
-        btn.innerHTML = paused ? PLAY : PAUSE;
-        btn.setAttribute('aria-label', `${paused ? 'Play' : 'Pause'} animation`);
-        btn.classList.toggle('is-paused', paused);
-      };
-      showBtn(false);
-      // motion.js reads .is-paused after this click and pauses the loop in the frame to match
-      btn.addEventListener('click', () => showBtn(!btn.classList.contains('is-paused')));
-      win.append(btn);
-    }
+  act.del.addEventListener('click', () => quick(-1));
+  act.keep.addEventListener('click', () => quick(1));
+
+  // ---- pausing: off screen, and from its own button (it moves for longer than 5 s, WCAG 2.2.2)
+  new IntersectionObserver((es) => es.forEach((e) => root.classList.toggle('is-m-off', !e.isIntersecting)), { rootMargin: '48px' }).observe(root);
+  if (!reduced() && !shot) {
+    const PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="3.25" width="2.75" height="9.5" rx="0.9"/><rect x="9" y="3.25" width="2.75" height="9.5" rx="0.9"/></svg>';
+    const PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.25 3.7v8.6c0 .62.68 1 1.2.66l6.5-4.3c.47-.31.47-1 0-1.32l-6.5-4.3c-.52-.34-1.2.04-1.2.66Z"/></svg>';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'loop-pause swipe__pause';
+    const showBtn = () => {
+      btn.innerHTML = paused ? PLAY : PAUSE;
+      btn.setAttribute('aria-label', `${paused ? 'Play' : 'Pause'} animation`);
+      btn.classList.toggle('is-paused', paused);
+    };
+    showBtn();
+    btn.addEventListener('click', () => { paused = !paused; showBtn(); });
+    (root.closest('.hero__window') || root).append(btn);
   }
 
-  act.del.addEventListener('click', () => fling(-1));
-  act.keep.addEventListener('click', () => fling(1));
+  head();
+  bar.style.width = `${(done / TOTAL) * 100}%`;
+  startPlay();
 }
