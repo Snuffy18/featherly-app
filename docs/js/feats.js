@@ -102,22 +102,11 @@ if (sec && !reduced && !html.classList.contains('is-shot')) {
     };
   }
 
-  // ---- Freed: twelve icons in the sprite, four columns by three rows; the default red one first
+  // ---- Freed: the icon strip behind the phone runs (CSS) while the card may play, and rests otherwise
   function freedLoop(card) {
-    const layers = [...card.querySelectorAll('.ficon i')];
-    let n = 0, cur = 0;
     return {
-      card, auto: false, rest: 1300,
-      async step() {
-        n = (n + 1) % 12;
-        const inc = layers[1 - cur];
-        inc.style.setProperty('--x', n % 4);
-        inc.style.setProperty('--y', Math.floor(n / 4));
-        inc.classList.add('is-on');
-        layers[cur].classList.remove('is-on');
-        cur = 1 - cur;
-        await wait(320);
-      },
+      card, auto: true, rest: 400, marquee: true,
+      async step() { await wait(400); },
     };
   }
 
@@ -127,6 +116,9 @@ if (sec && !reduced && !html.classList.contains('is-shot')) {
     const f = make[card.dataset.feat];
     if (f) loops.push(Object.assign(f(card), { ratio: 0, hover: false, since: 0 }));
   }
+
+  // the Freed strip follows the same rule as every other loop: on screen, not paused, hero out of view
+  setInterval(() => { for (const L of loops) if (L.marquee) L.card.classList.toggle('is-run', allowed(L)); }, 250);
 
   // how much of each card is on screen, and the pointer or focus resting on it
   const io = new IntersectionObserver((es) => {

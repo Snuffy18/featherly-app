@@ -286,7 +286,7 @@
     border-radius: 28px; color: #fff;
     box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 30px 60px -24px rgba(0,0,0,.8);
     transform-origin: 50% 0; transition: transform .3s cubic-bezier(.2,.8,.2,1), opacity .3s cubic-bezier(.2,.8,.2,1), filter .3s; }
-  .section:not(.is-near) .fdeck::before, .section:not(.is-near) .ficon i { background-image: none !important; }
+  .section:not(.is-near) .fdeck::before, .section:not(.is-near) .fmarq__row span { background-image: none !important; }
   .fdeck::before { content: ""; position: absolute; inset: -25%; z-index: -1; background: var(--deck) center / cover no-repeat; filter: blur(26px) brightness(.46) saturate(1.3); }
   .fdeck--shots::before { filter: blur(26px) brightness(.4) saturate(1.1); }
   /* only the front deck shows its face; the ones behind show their top edge, and their face comes up as they come forward */
@@ -308,14 +308,9 @@
   .fdeck[data-pos="out"] { z-index: 5; transform: translateY(26px); opacity: 0; transition-duration: .28s; transition-timing-function: ease-out; }
   .fdeck.is-still { transition: none; }
 
-  /* Freed: the real summary screen, and the icon that feathers unlock */
+  /* Freed: the real summary screen, centred, with the unlockable icons passing behind it */
   .ffreed { --dw: 200px; }
-  .ffreed .device { --dw: inherit; translate: -28px 0; box-shadow: 0 0 0 1px rgba(255,255,255,.1) inset, 0 30px 60px -20px rgba(0,0,0,.75); }
-  .ficon { position: absolute; top: 56%; left: calc(50% + var(--dw) / 2 - 64px); width: 112px; aspect-ratio: 164 / 165; }
-  .ficon i { position: absolute; inset: 0; opacity: 0; transform: scale(.92); background: url("img/icons-grid.webp") no-repeat;
-    background-size: 400% 300%; background-position: calc(var(--x) * 33.333%) calc(var(--y) * 50%);
-    transition: opacity .3s cubic-bezier(.2,.8,.2,1), transform .3s cubic-bezier(.2,.8,.2,1); }
-  .ficon i.is-on { opacity: 1; transform: none; }
+  .ffreed .device { --dw: inherit; position: relative; z-index: 1; box-shadow: 0 0 0 1px rgba(255,255,255,.1) inset, 0 30px 60px -20px rgba(0,0,0,.75); }
 
   .feat--wide { display: grid; grid-template-columns: calc(50% - 12px) 1fr; column-gap: 24px; align-items: center; text-align: left; padding: var(--s-7) var(--s-7); }
   .feat--wide .fswipe { --sw: 264px; }
@@ -330,14 +325,14 @@
     .feat { padding-inline: var(--s-5); }
     .feat__line, .feat--wide .feat__line { font-size: 18px; }
     .fswipe { margin-top: var(--s-6); }
-    .ffreed { --dw: 170px; } .ficon { width: 92px; } }
+    .ffreed { --dw: 170px; } }
   /* a short desktop or tablet screen (1024x768): smaller visuals keep the section to two screens */
   @media (min-width: 640px) and (max-height: 820px) {
     .feat { padding-top: var(--s-7); padding-bottom: var(--s-6); }
     .feat__vis { margin-top: var(--s-5); }
     .feat--wide .fswipe { --sw: 232px; }
     .fdecks { --w: min(300px, 100%); }
-    .ffreed { --dw: 170px; } .ficon { width: 92px; } }
+    .ffreed { --dw: 170px; } }
   /* a phone: every card whole on one screen, its visual in normal flow under the words */
   @media (max-width: 639px) {
     .feat, .feat--wide { display: flex; text-align: center; padding: var(--s-8) var(--s-5) var(--s-7); }
@@ -351,8 +346,7 @@
     .fswipe__act { width: 54px; height: 54px; } .fswipe__act--fav { width: 40px; height: 40px; }
     .feat__vis { margin-top: var(--s-6); }
     .fdecks { --w: min(300px, 100%); } .fdeck { border-radius: 24px; }
-    .ffreed { --dw: min(190px, 50vw); } .ffreed .device { translate: -24px 0; }
-    .ficon { width: 88px; left: calc(50% + var(--dw) / 2 - 52px); }
+    .ffreed { --dw: min(190px, 50vw); }
     .feat > .loop-pause { right: 10px; bottom: 10px; } }
   /* a desktop plays only the Swipe card by itself; Decks and Freed play while the pointer rests on them */
   @media (min-width: 640px) { .feat:not(.feat--wide) > .loop-pause { display: none; } }
@@ -539,6 +533,20 @@
   html.rv-js .rv.is-in { opacity: 1; translate: 0 0; }
   html.rv-js .facts-row > .rv svg { scale: .8; transition: scale 560ms var(--e-out); transition-delay: calc(var(--rv-i, 0) * 70ms + 120ms); }
   html.rv-js .facts-row > .rv.is-in svg { scale: 1; }
+
+  /* Freed: the twelve icons feathers unlock pass slowly behind the phone, while the card plays (js/feats.js) */
+  .ffreed { position: relative; }
+  .fmarq { position: absolute; left: calc(-1 * var(--s-6)); right: calc(-1 * var(--s-6)); top: 50%; translate: 0 -50%; overflow: hidden; z-index: 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+  .fmarq__row { display: flex; gap: 20px; width: max-content; padding-right: 20px; animation: fmarq 40s linear infinite; animation-play-state: paused; }
+  .feat.is-run .fmarq__row { animation-play-state: running; }
+  .fmarq__row span { flex: none; width: 88px; aspect-ratio: 164 / 165; background: url("img/icons-grid.webp") no-repeat; background-size: 400% 300%; background-position: calc(var(--x) * 33.333%) calc(var(--y) * 50%); filter: drop-shadow(0 10px 18px rgba(0,0,0,.45)); }
+  @keyframes fmarq { to { transform: translateX(-50%); } }
+  @media (max-width: 639px) { .fmarq__row span { width: 72px; } .fmarq__row { gap: 16px; padding-right: 16px; } }
+  /* Safari lets a blurred or filtered layer spill past a rounded box's corners: clip to the radius itself */
+  .device__screen { clip-path: inset(0 round calc(var(--dw) * .128)); }
+  .fdeck { clip-path: inset(0 round 28px); }
+  @media (max-width: 639px) { .fdeck { clip-path: inset(0 round 24px); } }
   @keyframes ease-open { from { opacity: 0; translate: 0 -6px; } to { opacity: 1; translate: 0 0; } }
 </style>
 </head>
@@ -690,9 +698,10 @@
             <p class="feat__line">Each cleanup ends with <b>the space you got back.</b> Streaks earn <b>feathers for 13 app icons.</b></p>
           </div>
           <!-- the real cleanup summary; feats.js tries on the app icons that feathers unlock -->
-          <div class="feat__vis ffreed" role="img" aria-label="The cleanup summary, You freed 213.2 MB, beside the app icon changing through the icons that feathers unlock">
+          <div class="feat__vis ffreed" role="img" aria-label="The cleanup summary, You freed 213.2 MB, with the twelve app icons that feathers unlock passing behind the phone">
+            <div class="fmarq" aria-hidden="true"><div class="fmarq__row"><span style="--x: 0; --y: 0"></span><span style="--x: 1; --y: 0"></span><span style="--x: 2; --y: 0"></span><span style="--x: 3; --y: 0"></span><span style="--x: 0; --y: 1"></span><span style="--x: 1; --y: 1"></span><span style="--x: 2; --y: 1"></span><span style="--x: 3; --y: 1"></span><span style="--x: 0; --y: 2"></span><span style="--x: 1; --y: 2"></span><span style="--x: 2; --y: 2"></span><span style="--x: 3; --y: 2"></span><span style="--x: 0; --y: 0"></span><span style="--x: 1; --y: 0"></span><span style="--x: 2; --y: 0"></span><span style="--x: 3; --y: 0"></span><span style="--x: 0; --y: 1"></span><span style="--x: 1; --y: 1"></span><span style="--x: 2; --y: 1"></span><span style="--x: 3; --y: 1"></span><span style="--x: 0; --y: 2"></span><span style="--x: 1; --y: 2"></span><span style="--x: 2; --y: 2"></span><span style="--x: 3; --y: 2"></span></div></div>
             <div class="device"><div class="device__screen"><img data-src="img/screen-freed-400.webp" data-srcset="img/screen-freed-240.webp 240w, img/screen-freed-400.webp 400w, img/screen-freed-560.webp 560w" sizes="200px" width="560" height="1217" alt=""></div></div>
-            <span class="ficon" aria-hidden="true"><i class="is-on" style="--x: 0; --y: 0"></i><i style="--x: 1; --y: 0"></i></span>
+            
           </div>
         </article>
       </div>
