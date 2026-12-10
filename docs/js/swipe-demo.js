@@ -17,7 +17,7 @@ if (root) {
   const label = { del: $('.swipe__label--del'), keep: $('.swipe__label--keep') };
   const act = { del: $('.swipe__act--del'), keep: $('.swipe__act--keep'), undo: $('.swipe__act--undo') };
   const undoImg = act.undo.querySelector('img');
-  const ambient = $('.swipe__ambient img');
+  const ambient = $('.swipe__ambient');
   const ghost = $('.swipe__ghost');
   const date = $('[data-date]');
   const size = $('[data-size]');
@@ -64,7 +64,7 @@ if (root) {
     date.textContent = p.date;
     size.textContent = `${p.mb.toFixed(1)} MB`;
     size.classList.toggle('is-big', p.mb >= 100);
-    ambient.src = `img/photo-${p.n}-480.webp`;
+    ambient.style.setProperty('--amb', `url(img/photo-${p.n}-480.webp)`);
     bar.style.width = `${(done / TOTAL) * 100}%`;
     bin.classList.toggle('is-on', binned > 0);
     badge.textContent = String(binned);

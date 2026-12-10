@@ -112,11 +112,11 @@
     .hero__icon { width: 60px; height: 60px; border-radius: 14px; }
     @media (max-height: 700px) { .hero__icon { display: none; } }
     /* the swipe phone stands whole and centred, so its card and Delete and Keep buttons all show while it
-       plays; the home screen is tucked behind it on the left. Nothing drifts with the scroll here. */
+       plays, alone. Nothing drifts with the scroll here. */
     .hero--dark .hero__window { margin-bottom: 0; clip-path: none; flex: none; height: auto; min-height: 0; }
     .hero--dark .hero__phones { position: relative; inset: auto; padding: 8px 0 var(--s-6); -webkit-mask-image: none; mask-image: none; }
     .hero--dark .hero__phones > .device { margin-top: 0; transform: none; will-change: auto; }
-    .hero__phones .device--back { --dw: min(150px, 40vw); top: 52px; left: calc(50% - min(170px, 45vw)); opacity: .55; }
+    .hero__phones .device--back { display: none; }
     .hero__phones .device--front { --dw: min(236px, 63vw); position: relative; top: auto; left: auto; margin-inline: auto; }
     .hero__window > .swipe__pause { bottom: var(--s-6); } }
   @media screen and (prefers-reduced-motion: no-preference) {
@@ -136,9 +136,9 @@
      screen's own width */
   .swipe { position: absolute; inset: 0; overflow: hidden; container-type: size; color: #fff; background: #141416;
     font-family: -apple-system, "SF Pro Text", var(--font-text); -webkit-font-smoothing: antialiased; }
-  .swipe__ambient { position: absolute; inset: -12% -25% 35%; opacity: .55; filter: blur(30px) saturate(1.5); pointer-events: none; transition: opacity .3s; }
-  .swipe__ambient img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .swipe__ambient::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 30%, #141416 100%); }
+  .swipe__ambient { position: absolute; inset: -12% -25% 0; opacity: .55; filter: blur(30px) saturate(1.5); pointer-events: none; transition: opacity .3s; }
+  .swipe__ambient::before { content: ""; position: absolute; inset: 0; background: var(--amb) center / cover no-repeat; }
+  .swipe__ambient::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 20%, #141416 59%); }
   .swipe__tint { position: absolute; inset: 0; opacity: 0; transition: opacity .24s ease-out; }
   .swipe__tint--del { background: linear-gradient(180deg, #341412 0%, #5c2320 40%, #4c1c1a 72%, #2c1110 100%); }
   .swipe__tint--keep { background: linear-gradient(180deg, #172a1f 0%, #2a573b 40%, #20462f 72%, #122017 100%); }
@@ -205,16 +205,20 @@
   .rise--two .device:first-child { left: calc(50% - var(--dw) - var(--rise-gap, 12px)); transform: none; }
   .rise--two .device:last-child { left: calc(50% + var(--rise-gap, 12px)); transform: none; }
 
-  /* the feature grid: dark cards on a grained dark ground, one coloured word each.
-     The colours are the app's own meanings: red to green is delete to keep, sky blue the decks, green the space freed */
-  .feats { position: relative; isolation: isolate; --h: 2; }
-  .feats::before, .hero--dark::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .09; mix-blend-mode: screen;
+  /* the feature grid: dark grained cards, one coloured word each, and in each card the app doing that
+     job. The colours are the app's own meanings: red to green is delete to keep, sky blue the decks,
+     green the space freed. feats.js plays one card at a time; with no script or under reduced motion
+     every card rests on the still written in its markup. */
+  .feats { position: relative; isolation: isolate; --h: 2; scroll-margin-top: 72px; }
+  .feats::before, .hero--dark::before, .feat::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .09; mix-blend-mode: screen;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .feat::before { opacity: .05; }
   @media (max-width: 1023px) { .feats__head { text-align: center; margin-inline: auto; } }
   .feats__grid { row-gap: var(--gutter); }
-  .feat { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; text-align: center;
-    padding: var(--s-8) var(--s-6) 0; border-radius: var(--r-lg);
-    background: color-mix(in oklab, var(--ink) 6%, var(--bg)); border: 1px solid color-mix(in oklab, var(--ink) 8%, transparent); }
+  .feat { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: var(--s-8) var(--s-6) var(--s-7); border-radius: var(--r-lg);
+    background: #18181a linear-gradient(180deg, #1c1c1f, #131315); border: 1px solid color-mix(in oklab, var(--ink) 8%, transparent);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
   .feat__text { max-width: 400px; }
   .feat__word { margin: 0 0 var(--s-4); font-size: clamp(56px, 7vw, 88px); font-weight: 700; line-height: 1; letter-spacing: -.045em; padding-bottom: .06em;
     color: var(--ink); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
@@ -223,41 +227,135 @@
   .feat__word--freed { background-image: linear-gradient(95deg, #c6f36b 0%, #3ddc84 55%, #2bc7b4 100%); }
   .feat__line { margin: 0; font-size: 20px; line-height: 1.4; font-weight: 500; letter-spacing: -.01em; color: #b0b0b2; text-wrap: balance; }
   .feat__line b { color: var(--ink); font-weight: 500; }
-  /* two phones rise out of the card's foot, the second a step higher */
-  .feat__phones { --dw: min(250px, calc((100vh - 400px) * .5)); position: relative; width: 100%; height: min(500px, calc(100vh - 400px)); margin-top: var(--s-8); }
-  .feat__phones > * { position: absolute; }
-  .feat__phones .device { --dw: inherit; box-shadow: 0 0 0 1px rgba(255,255,255,.1) inset, 0 30px 60px -20px rgba(0,0,0,.7); }
-  .feat__phones > :first-child { top: 56px; right: calc(50% - 10px); }
-  .feat__phones > :last-child { top: 0; left: calc(50% - 10px); z-index: 1; }
-  .feat__phones--icons > .feat__icons { top: 84px; left: calc(50% + 4px); width: calc(var(--dw) * 1.1); height: auto; }
-  .feat--wide { display: grid; grid-template-columns: calc(50% - 12px) 1fr; column-gap: 24px; align-items: start; text-align: left; padding: var(--s-9) var(--s-7) 0; }
+  .feat__vis { position: relative; flex: 1 0 auto; width: 100%; margin-top: var(--s-7); display: grid; place-items: center; }
+  .feat > .loop-pause { z-index: 7; }
+
+  /* the gestures, lit in step with the photo */
+  .feat__keys { display: flex; flex-wrap: wrap; gap: 10px; margin: var(--s-6) 0 0; padding: 0; list-style: none; }
+  .feat__key { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 12px; border-radius: 99px; font-size: 15px; font-weight: 500; color: #b0b0b2;
+    border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.03); transition: color .2s, background .2s, border-color .2s; }
+  .feat__key svg { width: 16px; height: 16px; }
+  .feat__key--del.is-on { color: #ff6961; border-color: rgba(255,69,58,.45); background: rgba(255,69,58,.12); }
+  .feat__key--fav.is-on { color: #ffd60a; border-color: rgba(255,214,10,.4); background: rgba(255,214,10,.1); }
+  .feat__key--keep.is-on { color: #4fd483; border-color: rgba(48,209,88,.45); background: rgba(48,209,88,.12); }
+
+  /* Swipe: the app's photo card, large, in the glow of its own colours */
+  .fswipe { position: relative; display: grid; justify-items: center; gap: 22px; padding: 28px 0 4px; --sw: 280px; }
+  .fswipe__glow { position: absolute; inset: -12% -30%; pointer-events: none; opacity: .5; filter: blur(44px) saturate(1.4);
+    -webkit-mask-image: radial-gradient(closest-side, #000 35%, transparent); mask-image: radial-gradient(closest-side, #000 35%, transparent); }
+  .fswipe__glow img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .3s ease-out; }
+  .fswipe__glow img:first-child { opacity: 1; }
+  .fswipe__glow.is-b img:first-child { opacity: 0; } .fswipe__glow.is-b img:last-child { opacity: 1; }
+  .fswipe__wash { position: absolute; inset: -15% -40%; pointer-events: none; opacity: 0; transition: opacity .24s ease-out;
+    -webkit-mask-image: radial-gradient(closest-side, #000 25%, transparent); mask-image: radial-gradient(closest-side, #000 25%, transparent); }
+  .fswipe__wash--del { background: #8a2a24; } .fswipe__wash--keep { background: #2a6b44; }
+  .fswipe__stack { position: relative; width: var(--sw); aspect-ratio: 3 / 4; container-type: inline-size; }
+  .fswipe__ghost { position: absolute; top: -18px; left: 9%; right: 9%; height: 30%; border-radius: 6.4cqw; background: #26262a; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); transition: opacity .2s; }
+  .fswipe__card { position: absolute; inset: 0; z-index: 2; border-radius: 6.6cqw; overflow: hidden; background: #2a2a2d; transform-origin: 50% 60%;
+    box-shadow: 0 2px 0 rgba(255,255,255,.04) inset, 0 28px 56px -18px rgba(0,0,0,.75);
+    transition: transform .36s cubic-bezier(.3,.7,.25,1), opacity .24s ease-out; }
+  .fswipe__card img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .24s var(--ease, ease); }
+  .fswipe__card.is-under { z-index: 1; opacity: 0; transform: scale(.94); transition: transform .3s cubic-bezier(.2,.8,.2,1), opacity .3s cubic-bezier(.2,.8,.2,1); }
+  .fswipe__card.is-still { transition: none; }
+  .fswipe__label { position: absolute; z-index: 1; top: 30%; display: grid; justify-items: center; gap: 2.5cqw; opacity: 0; transition: opacity .2s ease-out;
+    font: 900 11cqw/1 ui-rounded, "SF Pro Rounded", var(--font-display); letter-spacing: .02em; }
+  .fswipe__label svg { width: 13cqw; height: 13cqw; }
+  .fswipe__label--del { right: -14%; width: 52%; color: #ff5a50; }
+  .fswipe__label--keep { left: -14%; width: 52%; color: #4fd483; }
+  .fswipe__acts { position: relative; z-index: 3; display: flex; align-items: center; gap: 14px; }
+  .fswipe__act { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; transition: background .2s, color .2s, transform .2s cubic-bezier(.2,.8,.2,1); }
+  .fswipe__act svg { width: 38%; height: 38%; }
+  .fswipe__act--del { background: rgba(255,59,48,.2); color: #ff453a; }
+  .fswipe__act--keep { background: rgba(48,209,88,.17); color: #30d158; }
+  .fswipe__act--fav { width: 44px; height: 44px; background: rgba(255,214,10,.15); color: #ffd60a; }
+  .fswipe__act--fav svg { width: 46%; height: 46%; }
+  .fswipe__act--del.is-hot { background: #ff3b30; color: #fff; transform: scale(1.08); }
+  .fswipe__act--keep.is-hot { background: #30d158; color: #fff; transform: scale(1.08); }
+  .fswipe__act--fav.is-hot { background: #ffd60a; color: #1c1c1e; transform: scale(1.1); }
+  /* the still, as written: leaning left to delete */
+  .fswipe.is-still-del .fswipe__card.is-top { transform: translateX(-36%) rotate(-4.3deg); }
+  .fswipe.is-still-del :is(.fswipe__wash--del, .fswipe__label--del) { opacity: 1; }
+  .fswipe.is-still-del .fswipe__ghost { opacity: 0; }
+  .fswipe.is-still-del .fswipe__act--del { background: #ff3b30; color: #fff; transform: scale(1.08); }
+  @media (hover: hover) { .fswipe__stack:hover .fswipe__card.is-top img { transform: scale(1.03); } }
+
+  /* Decks: the Home screen's Up next card, with the next months stacked behind it */
+  .fdecks { --w: min(340px, 100%); padding-top: 44px; }
+  .fdecks::before { content: ""; width: var(--w); aspect-ratio: 340 / 290; }
+  .fdeck { position: absolute; top: 44px; left: 50%; margin-left: calc(var(--w) / -2); width: var(--w); aspect-ratio: 340 / 290; container-type: inline-size; overflow: hidden; isolation: isolate;
+    border-radius: 28px; color: #fff;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 30px 60px -24px rgba(0,0,0,.8);
+    transform-origin: 50% 0; transition: transform .3s cubic-bezier(.2,.8,.2,1), opacity .3s cubic-bezier(.2,.8,.2,1), filter .3s; }
+  .fdeck::before { content: ""; position: absolute; inset: -25%; z-index: -1; background: var(--deck) center / cover no-repeat; filter: blur(26px) brightness(.46) saturate(1.3); }
+  .fdeck--shots::before { filter: blur(26px) brightness(.4) saturate(1.1); }
+  /* only the front deck shows its face; the ones behind show their top edge, and their face comes up as they come forward */
+  .fdeck__in { transition: opacity .3s cubic-bezier(.2,.8,.2,1), visibility .3s; }
+  .fdeck:not([data-pos="0"]) .fdeck__in { opacity: 0; visibility: hidden; }
+  .fdeck[data-pos="out"] .fdeck__in { opacity: 1; visibility: visible; transition: none; }
+  .fdeck__in { display: grid; justify-items: center; padding: 6cqw 6cqw 6.5cqw; }
+  .fdeck__pill { padding: 1.4cqw 3.6cqw; border-radius: 99px; background: rgba(255,255,255,.16); font-size: 3.4cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .fdeck__title { margin-top: 3.6cqw; font-size: 8.6cqw; font-weight: 700; letter-spacing: -.01em; line-height: 1.1; }
+  .fdeck__sub { margin-top: 1.6cqw; font-size: 4.2cqw; color: rgba(255,255,255,.8); font-variant-numeric: tabular-nums; }
+  .fdeck__thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.6cqw; width: 100%; margin-top: 5cqw; }
+  .fdeck__thumbs img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4cqw; box-shadow: 0 1cqw 3cqw rgba(0,0,0,.3); }
+  .fdeck--shots .fdeck__thumbs img { object-position: top; }
+  .fdeck__btn { display: grid; place-items: center; width: 100%; height: 13cqw; margin-top: 5.5cqw; border-radius: 99px; background: #fff; color: #111; font-size: 4.6cqw; font-weight: 600; }
+  .fdeck[data-pos="0"] { z-index: 4; }
+  .fdeck[data-pos="1"] { z-index: 3; transform: translateY(-18px) scale(.94); filter: brightness(.62); }
+  .fdeck[data-pos="2"] { z-index: 2; transform: translateY(-34px) scale(.88); filter: brightness(.4); }
+  .fdeck[data-pos="3"] { z-index: 1; transform: translateY(-48px) scale(.82); opacity: 0; }
+  .fdeck[data-pos="out"] { z-index: 5; transform: translateY(26px); opacity: 0; transition-duration: .28s; transition-timing-function: ease-out; }
+  .fdeck.is-still { transition: none; }
+
+  /* Freed: the real summary screen, and the icon that feathers unlock */
+  .ffreed { --dw: 200px; }
+  .ffreed .device { --dw: inherit; translate: -28px 0; box-shadow: 0 0 0 1px rgba(255,255,255,.1) inset, 0 30px 60px -20px rgba(0,0,0,.75); }
+  .ficon { position: absolute; top: 56%; left: calc(50% + var(--dw) / 2 - 64px); width: 112px; aspect-ratio: 164 / 165; }
+  .ficon i { position: absolute; inset: 0; opacity: 0; transform: scale(.92); background: url("img/icons-grid.webp") no-repeat;
+    background-size: 400% 300%; background-position: calc(var(--x) * 33.333%) calc(var(--y) * 50%);
+    transition: opacity .3s cubic-bezier(.2,.8,.2,1), transform .3s cubic-bezier(.2,.8,.2,1); }
+  .ficon i.is-on { opacity: 1; transform: none; }
+
+  .feat--wide { display: grid; grid-template-columns: calc(50% - 12px) 1fr; column-gap: 24px; align-items: center; text-align: left; padding: var(--s-7) var(--s-7); }
+  .feat--wide .fswipe { --sw: 264px; }
   .feat--wide .feat__text { justify-self: stretch; max-width: none; }
-  .feat--wide .feat__line { max-width: 460px; }
-  .feat--wide .feat__line { font-size: 24px; text-wrap: pretty; }
+  .feat--wide .feat__line { max-width: 460px; font-size: 24px; text-wrap: pretty; }
   .feat--wide .feat__word { font-size: clamp(72px, 9vw, 120px); }
-  .feat--wide .feat__phones { height: min(560px, calc(100vh - 340px)); margin-top: 0; --dw: min(270px, calc((100vh - 340px) * .48)); }
   @media (min-width: 640px) and (max-width: 1023px) {
-    .feat--wide { display: flex; text-align: center; padding: var(--s-8) var(--s-6) 0; }
+    .feat--wide { display: flex; text-align: center; padding: var(--s-8) var(--s-6); }
     .feat--wide .feat__text { justify-self: auto; }
+    .feat--wide .feat__keys { justify-content: center; }
     .feats__grid > .feat:not(.feat--wide) { grid-column: span 6; }
     .feat { padding-inline: var(--s-5); }
     .feat__line, .feat--wide .feat__line { font-size: 18px; }
-    .feat__phones { height: 340px; --dw: 160px; }
-    .feat--wide .feat__phones { height: 380px; --dw: 210px; } }
-  /* a phone: one card a screen, the word large, two phones side by side at the foot */
+    .fswipe { margin-top: var(--s-6); }
+    .ffreed { --dw: 170px; } .ficon { width: 92px; } }
+  /* a short desktop or tablet screen (1024x768): smaller visuals keep the section to two screens */
+  @media (min-width: 640px) and (max-height: 820px) {
+    .feat { padding-top: var(--s-7); padding-bottom: var(--s-6); }
+    .feat__vis { margin-top: var(--s-5); }
+    .feat--wide .fswipe { --sw: 232px; }
+    .fdecks { --w: min(300px, 100%); }
+    .ffreed { --dw: 170px; } .ficon { width: 92px; } }
+  /* a phone: every card whole on one screen, its visual in normal flow under the words */
   @media (max-width: 639px) {
-    /* three cards fill three screens: each a screen less its share of the heading and gaps */
-    .feats { --hm: 3; }
-    .feat, .feat--wide { display: flex; text-align: center; padding: var(--s-7) var(--s-5) 0; height: calc(100lvh - 90px); padding-top: var(--s-9); }
+    .feat, .feat--wide { display: flex; text-align: center; padding: var(--s-8) var(--s-5) var(--s-7); }
     .feat--wide .feat__text { justify-self: auto; }
-    .feat__word, .feat--wide .feat__word { font-size: 64px; }
-    .feat__line { font-size: 19px; }
-    .feat__phones, .feat--wide .feat__phones { --dw: min(170px, calc(50vw - 30px)); flex: 1 1 auto; height: auto; min-height: 200px; margin-top: var(--s-6); }
-    .feat__phones, .feat--wide .feat__phones { --dw: min(200px, calc(50vw - 8px)); }
-    /* anchored to the card's foot, they bleed off its bottom and sides */
-    .feat__phones > :first-child { top: auto; bottom: -64px; right: calc(50% - 14px); }
-    .feat__phones > :last-child { top: auto; bottom: -12px; left: calc(50% - 14px); }
-    .feat__phones--icons > .feat__icons { top: auto; bottom: 170px; left: calc(50% + 4px); width: min(168px, calc(50vw - 28px)); } }
+    .feat__word, .feat--wide .feat__word { font-size: 60px; }
+    .feat__line, .feat--wide .feat__line { font-size: 17px; line-height: 1.45; }
+    .feat__keys { justify-content: center; flex-wrap: nowrap; gap: 6px; margin-top: var(--s-5); }
+    .feat__key { height: 34px; padding: 0 11px 0 8px; font-size: 13.5px; gap: 5px; }
+    .feat__key svg { width: 14px; height: 14px; }
+    .fswipe { --sw: min(226px, 60vw); margin-top: var(--s-5); padding-top: 24px; gap: 18px; }
+    .fswipe__act { width: 54px; height: 54px; } .fswipe__act--fav { width: 40px; height: 40px; }
+    .feat__vis { margin-top: var(--s-6); }
+    .fdecks { --w: min(300px, 100%); } .fdeck { border-radius: 24px; }
+    .ffreed { --dw: min(190px, 50vw); } .ffreed .device { translate: -24px 0; }
+    .ficon { width: 88px; left: calc(50% + var(--dw) / 2 - 52px); }
+    .feat > .loop-pause { right: 10px; bottom: 10px; } }
+  /* a desktop plays only the Swipe card by itself; Decks and Freed play while the pointer rests on them */
+  @media (min-width: 640px) { .feat:not(.feat--wide) > .loop-pause { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .feat * { transition-duration: .01s !important; } }
 
   /* the bin steps on the dark band: a red light, as the app's own delete screen */
   #bin .panel { --p-h: 380px; background: radial-gradient(120% 90% at 50% 100%, #3a1513 0%, #1a1214 60%, #141416 100%); }
@@ -359,7 +457,7 @@
           <div class="device device--side" data-rate=".14" aria-hidden="true"><div class="device__screen"><img src="img/screen-memories-560.webp" srcset="img/screen-memories-240.webp 240w, img/screen-memories-400.webp 400w, img/screen-memories-560.webp 560w" sizes="270px" width="560" height="1217" alt="" loading="lazy"></div></div>
           <div class="device device--front" data-rate=".2"><div class="device__screen">
             <div class="swipe" data-swipe-demo>
-              <div class="swipe__ambient" aria-hidden="true"><img src="img/photo-concert-480.webp" width="480" height="640" alt=""></div>
+              <div class="swipe__ambient" aria-hidden="true" style="--amb: url(img/photo-concert-480.webp)"></div>
               <span class="swipe__tint swipe__tint--del" aria-hidden="true"></span><span class="swipe__tint swipe__tint--keep" aria-hidden="true"></span>
               <div class="swipe__status" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 54 12"><path d="M1 9h2v2H1zM5 7h2v4H5zM9 5h2v6H9zM13 3h2v8h-2z" fill="#fff"/><path d="M24.5 4.2a7.4 7.4 0 0 1 9.9 0l-1.2 1.3a5.6 5.6 0 0 0-7.5 0zm2.5 2.6a3.8 3.8 0 0 1 4.9 0L29.5 9.4z" fill="#fff"/><rect x="38.5" y="2" width="12.5" height="8" rx="2.4" fill="none" stroke="rgba(255,255,255,.45)"/><rect x="40" y="3.5" width="8" height="5" rx="1.2" fill="#fff"/></svg></div>
               <div class="swipe__bar" aria-hidden="true">
@@ -395,34 +493,56 @@
         <h2 id="feats-h">How Featherly clears your camera roll</h2>
       </div>
       <div class="grid feats__grid">
-        <article class="feat feat--wide span-12">
+        <article class="feat feat--wide span-12" data-feat="swipe">
           <div class="feat__text">
             <p class="feat__word feat__word--swipe">Swipe</p>
             <p class="feat__line"><b>Left to delete,</b> right to keep and <b>up for Favorites.</b> One photo at a time, with <b>Undo</b> for the last one.</p>
+            <ul class="feat__keys" aria-hidden="true">
+              <li class="feat__key feat__key--del is-on"><svg viewBox="0 0 16 16"><path d="M13 8H3.5M7.5 3.5 3 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Delete</li>
+              <li class="feat__key feat__key--fav"><svg viewBox="0 0 16 16"><path d="M8 13V3.5M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Favorites</li>
+              <li class="feat__key feat__key--keep"><svg viewBox="0 0 16 16"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Keep</li>
+            </ul>
           </div>
-          <div class="feat__phones" role="img" aria-label="Featherly's swipe screen: red while a concert photo is swiped left to delete, green while a dog on a beach is swiped right to keep">
-            <div class="device"><div class="device__screen"><img src="img/screen-swipe-400.webp" srcset="img/screen-swipe-240.webp 240w, img/screen-swipe-400.webp 400w, img/screen-swipe-560.webp 560w" sizes="(max-width: 639px) 170px, 240px" width="560" height="1217" alt="" loading="lazy"></div></div>
-            <div class="device"><div class="device__screen"><img src="img/screen-swipe-2-400.webp" srcset="img/screen-swipe-2-240.webp 240w, img/screen-swipe-2-400.webp 400w, img/screen-swipe-2-560.webp 560w" sizes="(max-width: 639px) 170px, 240px" width="560" height="1217" alt="" loading="lazy"></div></div>
+          <!-- written as its still: a Venice photo leaning left to delete; feats.js plays Delete, Favorites and Keep in turn -->
+          <div class="fswipe is-still-del" role="img" aria-label="A photo in Featherly swiped left to delete, up to Favorites and right to keep, one after another">
+            <div class="fswipe__glow" aria-hidden="true"><img src="img/photo-venice-480.webp" alt="" width="480" height="640" loading="lazy"><img src="img/photo-latte-480.webp" alt="" width="480" height="640" loading="lazy"></div>
+            <span class="fswipe__wash fswipe__wash--del"></span><span class="fswipe__wash fswipe__wash--keep"></span>
+            <div class="fswipe__stack">
+              <span class="fswipe__ghost"></span>
+              <span class="fswipe__label fswipe__label--del"><svg viewBox="0 0 26 26"><path d="M5 7.5h16M10 7.5V5.5h6v2M7.5 7.5l1.1 13.5h8.8l1.1-13.5M11 11v6.5M15 11v6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>DELETE</span>
+              <span class="fswipe__label fswipe__label--keep"><svg viewBox="0 0 26 26"><path d="M8 11.5v10H4.5v-10zM8 12l4-7.5c1.6 0 2.6 1.2 2.3 2.8l-.6 3.2h5.6c1.4 0 2.4 1.3 2 2.7l-1.9 6.6c-.3 1-1.2 1.7-2.2 1.7H8" fill="currentColor"/></svg>KEEP</span>
+              <div class="fswipe__card is-under"><img src="img/photo-latte-480.webp" alt="" width="480" height="640" loading="lazy"></div>
+              <div class="fswipe__card is-top"><img src="img/photo-venice-480.webp" alt="" width="480" height="640" loading="lazy"></div>
+            </div>
+            <div class="fswipe__acts">
+              <span class="fswipe__act fswipe__act--del"><svg viewBox="0 0 18 18"><path d="M3.5 5h11M7 5V3.5h4V5M5 5l.8 9.5h6.4L13 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="fswipe__act fswipe__act--fav"><svg viewBox="0 0 18 18"><path d="m9 2.8 1.9 3.9 4.3.6-3.1 3 .7 4.3L9 12.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z" fill="currentColor"/></svg></span>
+              <span class="fswipe__act fswipe__act--keep"><svg viewBox="0 0 18 18"><path d="m4 9.5 3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
           </div>
         </article>
-        <article class="feat span-6" id="decks">
+        <article class="feat span-6" id="decks" data-feat="decks">
           <div class="feat__text">
             <p class="feat__word feat__word--decks">Decks</p>
             <p class="feat__line"><b>Every month</b> gets a deck of its own, with the space it takes. <b>Screenshots</b> get one too.</p>
           </div>
-          <div class="feat__phones" role="img" aria-label="Featherly's Home screen with December 2026 up next, and the Screenshots deck">
-            <div class="device"><div class="device__screen"><img src="img/screen-home-400.webp" srcset="img/screen-home-240.webp 240w, img/screen-home-400.webp 400w, img/screen-home-560.webp 560w" sizes="(max-width: 639px) 170px, 240px" width="560" height="1217" alt="" loading="lazy"></div></div>
-            <div class="device"><div class="device__screen"><img src="img/screen-screenshots-400.webp" srcset="img/screen-screenshots-240.webp 240w, img/screen-screenshots-400.webp 400w, img/screen-screenshots-560.webp 560w" sizes="(max-width: 639px) 170px, 240px" width="560" height="1217" alt="" loading="lazy"></div></div>
+          <!-- the Home screen's Up next card, rebuilt; feats.js deals the next deck to the front -->
+          <div class="feat__vis fdecks" role="img" aria-label="Featherly's Up next deck, December 2026 with 16 of 27 photos left, and the November, October and Screenshots decks stacked behind it">
+            <div class="fdeck" data-pos="0" style="--deck: url(img/thumb-latte-200.webp)"><span class="fdeck__in"><span class="fdeck__pill">Up next</span><b class="fdeck__title">December 2026</b><span class="fdeck__sub">16 of 27 left · 21.4 MB</span><span class="fdeck__thumbs"><img src="img/thumb-latte-200.webp" alt="" width="200" height="200" loading="lazy"><img src="img/thumb-tram-200.webp" alt="" width="200" height="200" loading="lazy"><img src="img/thumb-lake-200.webp" alt="" width="200" height="200" loading="lazy"><img src="img/thumb-pasta-200.webp" alt="" width="200" height="200" loading="lazy"></span><span class="fdeck__btn">Start swiping</span></span></div>
+            <div class="fdeck" data-pos="1" style="--deck: url(img/thumb-forest-200.webp)"><span class="fdeck__in"><span class="fdeck__pill">Up next</span><b class="fdeck__title">November 2026</b><span class="fdeck__sub">31 of 31 left · 48.7 MB</span><span class="fdeck__thumbs"><img src="img/thumb-forest-200.webp" alt="" width="200" height="200" loading="lazy"><img src="img/thumb-cat-200.webp" alt="" width="200" height="200" loading="lazy"><img src="img/thumb-concert-200.webp" alt="" width="200" height="200" loading="lazy"><img src="img/thumb-beach-200.webp" alt="" width="200" height="200" loading="lazy"></span><span class="fdeck__btn">Start swiping</span></span></div>
+            <div class="fdeck" data-pos="2" style="--deck: url(img/thumb-venice-200.webp)"><span class="fdeck__in"><span class="fdeck__pill">Up next</span><b class="fdeck__title">October 2026</b><span class="fdeck__sub">22 of 30 left · 36.1 MB</span><span class="fdeck__thumbs"><img src="img/thumb-venice-200.webp" alt="" width="200" height="200" loading="lazy"><img src="img/thumb-beach-200.webp" alt="" width="200" height="200" loading="lazy"><img src="img/thumb-lake-200.webp" alt="" width="200" height="200" loading="lazy"><img src="img/thumb-tram-200.webp" alt="" width="200" height="200" loading="lazy"></span><span class="fdeck__btn">Start swiping</span></span></div>
+            <div class="fdeck fdeck--shots" data-pos="3" style="--deck: url(img/screen-memories-240.webp)"><span class="fdeck__in"><span class="fdeck__pill">Up next</span><b class="fdeck__title">Screenshots</b><span class="fdeck__sub">118 of 140 left · 61.2 MB</span><span class="fdeck__thumbs"><img src="img/screen-bin-240.webp" alt="" width="240" height="522" loading="lazy"><img src="img/screen-memories-240.webp" alt="" width="240" height="522" loading="lazy"><img src="img/screen-home-240.webp" alt="" width="240" height="522" loading="lazy"><img src="img/screen-freed-240.webp" alt="" width="240" height="522" loading="lazy"></span><span class="fdeck__btn">Start swiping</span></span></div>
           </div>
         </article>
-        <article class="feat span-6">
+        <article class="feat span-6" data-feat="freed">
           <div class="feat__text">
             <p class="feat__word feat__word--freed">Freed</p>
             <p class="feat__line">Each cleanup ends with <b>the space you got back.</b> Streaks earn <b>feathers for 13 app icons.</b></p>
           </div>
-          <div class="feat__phones feat__phones--icons" role="img" aria-label="The cleanup summary, You freed 213.2 MB, beside twelve of Featherly's app icons">
-            <div class="device"><div class="device__screen"><img src="img/screen-freed-400.webp" srcset="img/screen-freed-240.webp 240w, img/screen-freed-400.webp 400w, img/screen-freed-560.webp 560w" sizes="(max-width: 639px) 170px, 240px" width="560" height="1217" alt="" loading="lazy"></div></div>
-            <img class="feat__icons" src="img/icons-grid-400.webp" srcset="img/icons-grid-400.webp 400w, img/icons-grid.webp 656w" sizes="(max-width: 639px) 170px, 260px" alt="" width="656" height="496" loading="lazy">
+          <!-- the real cleanup summary; feats.js tries on the app icons that feathers unlock -->
+          <div class="feat__vis ffreed" role="img" aria-label="The cleanup summary, You freed 213.2 MB, beside the app icon changing through the icons that feathers unlock">
+            <div class="device"><div class="device__screen"><img src="img/screen-freed-400.webp" srcset="img/screen-freed-240.webp 240w, img/screen-freed-400.webp 400w, img/screen-freed-560.webp 560w" sizes="200px" width="560" height="1217" alt="" loading="lazy"></div></div>
+            <span class="ficon" aria-hidden="true"><i class="is-on" style="--x: 0; --y: 0"></i><i style="--x: 1; --y: 0"></i></span>
           </div>
         </article>
       </div>
@@ -570,7 +690,7 @@
       <div class="footer__legal">
         <span>&copy; 2026 Isolvex Group</span>
         <details class="credits"><summary>Photographs via Unsplash</summary>
-          <p>Photographs on the cards (a concert, a beach, Venice, a Lisbon tram, latte art, an autumn forest and a cat): Unsplash License. Feather photographs in the backgrounds: Unsplash and Pexels Licenses. App Store and the Apple logo are trademarks of Apple Inc.</p>
+          <p>Photographs on the cards (a concert, a beach, Venice, a Lisbon tram, latte art, an autumn forest, a cat, an alpine lake and a bowl of pasta): Unsplash License. Feather photographs in the backgrounds: Unsplash and Pexels Licenses. App Store and the Apple logo are trademarks of Apple Inc.</p>
         </details>
       </div>
     </div>
@@ -582,5 +702,6 @@
 <script type="module" src="assets/layout/layout.js"></script>
 <script type="module" src="js/swipe-demo.js"></script>
 <script type="module" src="js/hero-parallax.js"></script>
+<script type="module" src="js/feats.js"></script>
 </body>
 </html>
