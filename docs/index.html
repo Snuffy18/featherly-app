@@ -149,6 +149,13 @@
   .swipe__deck:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
   .swipe.is-live, .swipe.is-live * { animation-name: none !important; }
   .swipe.is-live > .loop-pause { display: none; }
+  /* phones: the hero loop plays (js/swipe-demo.js sets .is-phone-play), unless paused or off screen */
+  @media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
+    .swipe.is-phone-play * { animation-play-state: running !important; }
+    .swipe.is-phone-play:is(.is-m-off, .is-m-paused) * { animation-play-state: paused !important; }
+  }
+  .hero__window > .swipe__pause { top: 12px; bottom: auto; }
+  .hero__window:has(.swipe.is-live) > .swipe__pause { display: none; }
   .swipe.is-live .swipe__card { opacity: 1; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
   .swipe.is-live .swipe__card.is-still { transition: none; }
   .swipe.is-live :is(.swipe__tint, .swipe__label) { transition: opacity .18s linear; }
@@ -166,31 +173,61 @@
   .rise .device { position: absolute; top: var(--rise-top, 48px); left: 50%; transform: translateX(-50%); }
   .rise--two .device:first-child { left: calc(50% - var(--dw) - var(--rise-gap, 12px)); transform: none; }
   .rise--two .device:last-child { left: calc(50% + var(--rise-gap, 12px)); transform: none; }
-  .frame--sky { background: #dcebfa url(img/sky-1280.webp) center / cover no-repeat; }
-  #swipe .frame { aspect-ratio: 1; position: relative; overflow: hidden; border-radius: var(--r-lg); }
-  #swipe .frame > .rise { position: absolute; inset: 0; }
-  #swipe .rise { --rise-top: 44px; --rise-gap: 14px; } #swipe .rise .device { --dw: 256px; }
-  @media (min-width: 640px) and (max-width: 1023px) { #swipe .frame { aspect-ratio: 16 / 9; } }
-  /* a phone: one larger phone (the keep, the hero already shows a delete) instead of two small ones */
-  @media (max-width: 639px) { #swipe .frame { aspect-ratio: 1; } .gestures li { padding: var(--s-3) 0; } #swipe .rise { --rise-top: 28px; } #swipe .rise .device { --dw: 210px; }
-    #swipe .rise--two .device:first-child { display: none; } #swipe .rise--two .device:last-child { left: 50%; transform: translateX(-50%); } }
+  @media (max-width: 639px) { .hero--centred .hero__window { background-image: url(img/sky-720.webp); } }
 
-  /* the swipe rows: the colour of each word is the app's own */
-  .gestures { list-style: none; margin: var(--s-5) 0 0; padding: 0; }
-  .gestures li { display: grid; grid-template-columns: 88px 1fr; gap: var(--s-4); padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
-  .gestures li:first-child { border-top: 1px solid var(--line); }
-  .gestures b { font-weight: 500; }
-  .is-del { color: #d70015; } .is-keep { color: #18793a; } .is-fav { color: #a05a00; }
-
-  /* the decks bento */
-  #decks .panel { --p-h: 300px; }
-  #decks .panel { background: #cde3f8 url(img/sky-1280.webp) center 30% / cover no-repeat; }
-  @media (max-width: 639px) { #decks .panel, #swipe .frame--sky, .hero--centred .hero__window { background-image: url(img/sky-720.webp); } }
-  #decks .rise { --rise-top: 32px; }
-  #decks .rise .device { --dw: 240px; }
-  .icons { position: absolute; left: 50%; top: 50%; width: 328px; height: auto; transform: translate(-50%, -50%); }
-  @media (min-width: 640px) and (max-width: 1023px) { #decks .panel { --p-h: 220px; } #decks .rise .device { --dw: 200px; } }
-  @media (max-width: 639px) { #decks .panel { --p-h: max(150px, calc(222px - (844px - 100lvh) * .66)); } #decks .rise { --rise-top: 24px; } #decks .rise .device { --dw: 150px; } .icons { width: 230px; } }
+  /* the feature grid: dark cards on a grained dark ground, one coloured word each.
+     The colours are the app's own meanings: red to green is delete to keep, sky blue the decks, green the space freed */
+  .feats { position: relative; isolation: isolate; --h: 2; }
+  .feats::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .09; mix-blend-mode: screen;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  @media (max-width: 1023px) { .feats__head { text-align: center; margin-inline: auto; } }
+  .feats__grid { row-gap: var(--gutter); }
+  .feat { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: var(--s-8) var(--s-6) 0; border-radius: var(--r-lg);
+    background: color-mix(in oklab, var(--ink) 6%, var(--bg)); border: 1px solid color-mix(in oklab, var(--ink) 8%, transparent); }
+  .feat__text { max-width: 400px; }
+  .feat__word { margin: 0 0 var(--s-4); font-size: clamp(56px, 7vw, 88px); font-weight: 700; line-height: 1; letter-spacing: -.045em; padding-bottom: .06em;
+    color: var(--ink); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .feat__word--swipe { background-image: linear-gradient(95deg, #ff4d4f 0%, #ff9f43 48%, #3ddc84 100%); }
+  .feat__word--decks { background-image: linear-gradient(95deg, #8fd8ff 0%, #4a9dff 100%); }
+  .feat__word--freed { background-image: linear-gradient(95deg, #c6f36b 0%, #3ddc84 55%, #2bc7b4 100%); }
+  .feat__line { margin: 0; font-size: 20px; line-height: 1.4; font-weight: 500; letter-spacing: -.01em; color: #b0b0b2; text-wrap: balance; }
+  .feat__line b { color: var(--ink); font-weight: 500; }
+  /* two phones rise out of the card's foot, the second a step higher */
+  .feat__phones { --dw: min(250px, calc((100vh - 400px) * .5)); position: relative; width: 100%; height: min(500px, calc(100vh - 400px)); margin-top: var(--s-8); }
+  .feat__phones > * { position: absolute; }
+  .feat__phones .device { --dw: inherit; box-shadow: 0 0 0 1px rgba(255,255,255,.1) inset, 0 30px 60px -20px rgba(0,0,0,.7); }
+  .feat__phones > :first-child { top: 56px; right: calc(50% - 10px); }
+  .feat__phones > :last-child { top: 0; left: calc(50% - 10px); z-index: 1; }
+  .feat__phones--icons > .feat__icons { top: 84px; left: calc(50% + 4px); width: calc(var(--dw) * 1.1); height: auto; }
+  .feat--wide { display: grid; grid-template-columns: calc(50% - 12px) 1fr; column-gap: 24px; align-items: start; text-align: left; padding: var(--s-9) var(--s-7) 0; }
+  .feat--wide .feat__text { justify-self: stretch; max-width: none; }
+  .feat--wide .feat__line { max-width: 460px; }
+  .feat--wide .feat__line { font-size: 24px; text-wrap: pretty; }
+  .feat--wide .feat__word { font-size: clamp(72px, 9vw, 120px); }
+  .feat--wide .feat__phones { height: min(560px, calc(100vh - 340px)); margin-top: 0; --dw: min(270px, calc((100vh - 340px) * .48)); }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .feat--wide { display: flex; text-align: center; padding: var(--s-8) var(--s-6) 0; }
+    .feat--wide .feat__text { justify-self: auto; }
+    .feats__grid > .feat:not(.feat--wide) { grid-column: span 6; }
+    .feat { padding-inline: var(--s-5); }
+    .feat__line, .feat--wide .feat__line { font-size: 18px; }
+    .feat__phones { height: 340px; --dw: 160px; }
+    .feat--wide .feat__phones { height: 380px; --dw: 210px; } }
+  /* a phone: one card a screen, the word large, two phones side by side at the foot */
+  @media (max-width: 639px) {
+    /* three cards fill three screens: each a screen less its share of the heading and gaps */
+    .feats { --hm: 3; }
+    .feat, .feat--wide { display: flex; text-align: center; padding: var(--s-7) var(--s-5) 0; height: calc(100lvh - 90px); padding-top: var(--s-9); }
+    .feat--wide .feat__text { justify-self: auto; }
+    .feat__word, .feat--wide .feat__word { font-size: 64px; }
+    .feat__line { font-size: 19px; }
+    .feat__phones, .feat--wide .feat__phones { --dw: min(170px, calc(50vw - 30px)); flex: 1 1 auto; height: auto; min-height: 200px; margin-top: var(--s-6); }
+    .feat__phones, .feat--wide .feat__phones { --dw: min(200px, calc(50vw - 8px)); }
+    /* anchored to the card's foot, they bleed off its bottom and sides */
+    .feat__phones > :first-child { top: auto; bottom: -64px; right: calc(50% - 14px); }
+    .feat__phones > :last-child { top: auto; bottom: -12px; left: calc(50% - 14px); }
+    .feat__phones--icons > .feat__icons { top: auto; bottom: 170px; left: calc(50% + 4px); width: min(168px, calc(50vw - 28px)); } }
 
   /* the bin steps on the dark band: a red light, as the app's own delete screen */
   #bin .panel { --p-h: 380px; background: radial-gradient(120% 90% at 50% 100%, #3a1513 0%, #1a1214 60%, #141416 100%); }
@@ -320,71 +357,40 @@
     </div></div>
   </section>
 
-  <section class="section" id="swipe" aria-labelledby="swipe-h">
+  <section class="section ground-inverse feats" id="swipe" aria-labelledby="feats-h">
     <div class="wrap">
-      <div class="grid">
-        <div class="span-5 stack-6">
-          <h2 id="swipe-h">Sort each photo with one swipe</h2>
-          <p class="t-lead">Featherly shows one photo at a time, full screen, with its date and size. You decide, and the next one is already loaded.</p>
-          <ul class="gestures">
-            <li><b class="is-del">Left</b><span>Moves the photo to the bin</span></li>
-            <li><b class="is-keep">Right</b><span>Keeps it, and it never comes back</span></li>
-            <li><b class="is-fav">Up</b><span>Adds it to your Favorites</span></li>
-            <li><b>Undo</b><span>Brings back the last photo you swiped</span></li>
-          </ul>
-        </div>
-        <div class="frame frame--sky span-6 start-7" role="img" aria-label="Featherly's swipe screen: red while a photo is swiped left to delete, green while one is swiped right to keep">
-          <div class="rise rise--two" aria-hidden="true">
-            <div class="device"><div class="device__screen"><img src="img/screen-swipe-560.webp" srcset="img/screen-swipe-240.webp 240w, img/screen-swipe-400.webp 400w, img/screen-swipe-560.webp 560w" sizes="(max-width: 639px) 240px, 264px" width="560" height="1217" alt="" loading="lazy"></div></div>
-            <div class="device"><div class="device__screen"><img src="img/screen-swipe-2-560.webp" srcset="img/screen-swipe-2-240.webp 240w, img/screen-swipe-2-400.webp 400w, img/screen-swipe-2-560.webp 560w" sizes="(max-width: 639px) 240px, 264px" width="560" height="1217" alt="" loading="lazy"></div></div>
+      <div class="section-head feats__head">
+        <h2 id="feats-h">How Featherly clears your camera roll</h2>
+      </div>
+      <div class="grid feats__grid">
+        <article class="feat feat--wide span-12">
+          <div class="feat__text">
+            <p class="feat__word feat__word--swipe">Swipe</p>
+            <p class="feat__line"><b>Left to delete,</b> right to keep and <b>up for Favorites.</b> One photo at a time, with <b>Undo</b> for the last one.</p>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section g2" id="decks" aria-labelledby="decks-h">
-    <div class="wrap">
-      <div class="group">
-        <div class="section-head">
-          <h2 id="decks-h">Every month of photos gets its own deck. <span class="muted">Finish one, then start the next.</span></h2>
-        </div>
-        <div class="grid">
-          <article class="card card--row card--open m-nolift span-6">
-            <h3>Your photos, split by month</h3>
-            <p>Each month shows the photos left and the space they take.</p>
-            <div class="panel" role="img" aria-label="Featherly's Home screen with December 2026 up next, 16 of 27 photos left, and the Shuffle anything deck">
-              <div class="rise" aria-hidden="true">
-                <div class="device"><div class="device__screen"><img src="img/screen-home-560.webp" srcset="img/screen-home-240.webp 240w, img/screen-home-400.webp 400w, img/screen-home-560.webp 560w" sizes="(max-width: 639px) 240px, 264px" width="560" height="1217" alt="" loading="lazy"></div></div>
-              </div>
-            </div>
-          </article>
-          <article class="card card--row card--open m-nolift span-6">
-            <h3>Screenshots, kept apart from your photos</h3>
-            <p>Screenshots you forgot you took, in a deck of their own.</p>
-            <div class="panel" role="img" aria-label="The Screenshots deck with a screenshot leaning left to delete">
-              <div class="rise" aria-hidden="true">
-                <div class="device"><div class="device__screen"><img src="img/screen-screenshots-560.webp" srcset="img/screen-screenshots-240.webp 240w, img/screen-screenshots-400.webp 400w, img/screen-screenshots-560.webp 560w" sizes="(max-width: 639px) 240px, 264px" width="560" height="1217" alt="" loading="lazy"></div></div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-      <div class="grid">
-        <article class="card card--row card--open m-nolift span-6">
-          <h3>The space your deleted photos freed</h3>
-          <p>Every cleanup ends with the megabytes you got back.</p>
-          <div class="panel" role="img" aria-label="The cleanup summary: You freed 213.2 MB, 260.49 GB of free space">
-            <div class="rise" aria-hidden="true">
-              <div class="device"><div class="device__screen"><img src="img/screen-freed-560.webp" srcset="img/screen-freed-240.webp 240w, img/screen-freed-400.webp 400w, img/screen-freed-560.webp 560w" sizes="(max-width: 639px) 240px, 264px" width="560" height="1217" alt="" loading="lazy"></div></div>
-            </div>
+          <div class="feat__phones" role="img" aria-label="Featherly's swipe screen: red while a concert photo is swiped left to delete, green while a dog on a beach is swiped right to keep">
+            <div class="device"><div class="device__screen"><img src="img/screen-swipe-400.webp" srcset="img/screen-swipe-240.webp 240w, img/screen-swipe-400.webp 400w, img/screen-swipe-560.webp 560w" sizes="(max-width: 639px) 170px, 240px" width="560" height="1217" alt="" loading="lazy"></div></div>
+            <div class="device"><div class="device__screen"><img src="img/screen-swipe-2-400.webp" srcset="img/screen-swipe-2-240.webp 240w, img/screen-swipe-2-400.webp 400w, img/screen-swipe-2-560.webp 560w" sizes="(max-width: 639px) 170px, 240px" width="560" height="1217" alt="" loading="lazy"></div></div>
           </div>
         </article>
-        <article class="card card--row card--open m-nolift span-6">
-          <h3>Earns you 13 app icons</h3>
-          <p>Streaks and medals earn feathers to spend on icons.</p>
-          <div class="panel" role="img" aria-label="Twelve of Featherly's app icons: red, cream, ember, flurry, frost, gold, holo, ink, night, retro, silver and sunset">
-            <img class="icons" src="img/icons-grid.webp" srcset="img/icons-grid-400.webp 400w, img/icons-grid.webp 656w" sizes="(max-width: 639px) 230px, 328px" alt="" width="656" height="496" loading="lazy">
+        <article class="feat span-6" id="decks">
+          <div class="feat__text">
+            <p class="feat__word feat__word--decks">Decks</p>
+            <p class="feat__line"><b>Every month</b> gets a deck of its own, with the space it takes. <b>Screenshots</b> get one too.</p>
+          </div>
+          <div class="feat__phones" role="img" aria-label="Featherly's Home screen with December 2026 up next, and the Screenshots deck">
+            <div class="device"><div class="device__screen"><img src="img/screen-home-400.webp" srcset="img/screen-home-240.webp 240w, img/screen-home-400.webp 400w, img/screen-home-560.webp 560w" sizes="(max-width: 639px) 170px, 240px" width="560" height="1217" alt="" loading="lazy"></div></div>
+            <div class="device"><div class="device__screen"><img src="img/screen-screenshots-400.webp" srcset="img/screen-screenshots-240.webp 240w, img/screen-screenshots-400.webp 400w, img/screen-screenshots-560.webp 560w" sizes="(max-width: 639px) 170px, 240px" width="560" height="1217" alt="" loading="lazy"></div></div>
+          </div>
+        </article>
+        <article class="feat span-6">
+          <div class="feat__text">
+            <p class="feat__word feat__word--freed">Freed</p>
+            <p class="feat__line">Each cleanup ends with <b>the space you got back.</b> Streaks earn <b>feathers for 13 app icons.</b></p>
+          </div>
+          <div class="feat__phones feat__phones--icons" role="img" aria-label="The cleanup summary, You freed 213.2 MB, beside twelve of Featherly's app icons">
+            <div class="device"><div class="device__screen"><img src="img/screen-freed-400.webp" srcset="img/screen-freed-240.webp 240w, img/screen-freed-400.webp 400w, img/screen-freed-560.webp 560w" sizes="(max-width: 639px) 170px, 240px" width="560" height="1217" alt="" loading="lazy"></div></div>
+            <img class="feat__icons" src="img/icons-grid-400.webp" srcset="img/icons-grid-400.webp 400w, img/icons-grid.webp 656w" sizes="(max-width: 639px) 170px, 260px" alt="" width="656" height="496" loading="lazy">
           </div>
         </article>
       </div>

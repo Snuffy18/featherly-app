@@ -152,6 +152,31 @@ if (root) {
     if (e.key === 'ArrowLeft') { e.preventDefault(); fling(-1); }
     else if (e.key === 'ArrowRight') { e.preventDefault(); fling(1); }
   });
+  // phones: the kit's motion layer holds card loops on one still frame below 640px. The hero's loop is
+  // the product itself, so it plays there too: paused off screen, with its own pause button (WCAG 2.2.2)
+  const phone = matchMedia('(max-width: 639px)');
+  if (phone.matches && !reduced()) {
+    root.classList.add('is-phone-play');
+    new IntersectionObserver((es) => es.forEach((e) => root.classList.toggle('is-m-off', !e.isIntersecting)), { rootMargin: '48px' }).observe(root);
+    const win = root.closest('.hero__window');
+    if (win && !win.querySelector(':scope > .loop-pause')) {
+      const PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="3.25" width="2.75" height="9.5" rx="0.9"/><rect x="9" y="3.25" width="2.75" height="9.5" rx="0.9"/></svg>';
+      const PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.25 3.7v8.6c0 .62.68 1 1.2.66l6.5-4.3c.47-.31.47-1 0-1.32l-6.5-4.3c-.52-.34-1.2.04-1.2.66Z"/></svg>';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'loop-pause swipe__pause';
+      const showBtn = (paused) => {
+        btn.innerHTML = paused ? PLAY : PAUSE;
+        btn.setAttribute('aria-label', `${paused ? 'Play' : 'Pause'} animation`);
+        btn.classList.toggle('is-paused', paused);
+      };
+      showBtn(false);
+      // motion.js reads .is-paused after this click and pauses the loop in the frame to match
+      btn.addEventListener('click', () => showBtn(!btn.classList.contains('is-paused')));
+      win.append(btn);
+    }
+  }
+
   act.del.addEventListener('click', () => fling(-1));
   act.keep.addEventListener('click', () => fling(1));
 }
