@@ -45,7 +45,7 @@ if (root) {
   const clamp = (v) => Math.min(1, Math.max(0, v));
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-  let i = 0, done = START_DONE, binned = 0, freed = 0, dx = 0, busy = false, preloaded = false;
+  let i = 0, done = START_DONE, binned = 0, freed = 0, dx = 0, busy = false;
 
   const photo = (k) => PHOTOS[((k % PHOTOS.length) + PHOTOS.length) % PHOTOS.length];
   function show(card, k) {
@@ -54,17 +54,23 @@ if (root) {
     img.src = `img/photo-${p.n}-480.webp`;
     img.alt = p.alt;
   }
+  // only the next two photos are fetched ahead, not the whole set: the first screen stays light
+  const fetched = new Set();
   function preload() {
-    if (preloaded) return;
-    preloaded = true;
-    PHOTOS.forEach((p) => { const im = new Image(); im.src = `img/photo-${p.n}-${innerWidth < 640 ? 300 : 480}.webp`; });
+    for (const k of [i + 1, i + 2, i + 3]) {
+      const n = photo(k).n;
+      if (fetched.has(n)) continue;
+      fetched.add(n);
+      const im = new Image(); im.src = `img/photo-${n}-${innerWidth < 640 ? 300 : 480}.webp`;
+      const g = new Image(); g.src = `img/glow-${n}.webp`;
+    }
   }
   function head() {
     const p = photo(i);
     date.textContent = p.date;
     size.textContent = `${p.mb.toFixed(1)} MB`;
     size.classList.toggle('is-big', p.mb >= 100);
-    ambient.style.setProperty('--amb', `url(img/photo-${p.n}-480.webp)`);
+    ambient.style.setProperty('--amb', `url(img/glow-${p.n}.webp)`);
     bar.style.width = `${(done / TOTAL) * 100}%`;
     bin.classList.toggle('is-on', binned > 0);
     badge.textContent = String(binned);

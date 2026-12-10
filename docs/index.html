@@ -10,8 +10,8 @@
 <meta property="og:description" content="Left to delete, right to keep, one deck per month, and the space you got back after every cleanup.">
 <meta property="og:image" content="https://snuffy18.github.io/featherly-app/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://snuffy18.github.io/featherly-app/">
 <meta name="apple-itunes-app" content="app-id=6842005652">
@@ -22,9 +22,7 @@
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
 <link rel="stylesheet" href="assets/layout/layout.css">
-<link rel="stylesheet" href="assets/icons/icon.css">
 <style>
 :root {
   --p-bg: #ffffff; --p-surface: #f5f5f7; --p-ink: #111113; --p-muted: #56565b;
@@ -41,7 +39,6 @@
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>/HeadlessChrome/.test(navigator.userAgent)&&document.documentElement.classList.add('is-shot')</script>
-<script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
@@ -84,6 +81,8 @@
   /* a phone: the demo is the first thing to try, so the phone rises (its notch above the frame) and the
      second hero action goes: the swipe itself shows how swiping works */
   @media (max-width: 639px) { .hero .btn-row > .btn--secondary { display: none; } }
+  .hero__trust { display: flex; align-items: center; justify-content: center; gap: 6px; margin: var(--s-4) 0 0; font-size: 14px; color: rgba(255,255,255,.62); }
+  .hero__trust svg { width: 16px; height: 16px; flex: none; }
 
   /* the dark hero: near black, a faint grain, a red glow from the app icon behind two phones that rise
      out of the hero's foot; the words blur in one by one (the kit's mask entrance is off: data-enter="off") */
@@ -121,12 +120,12 @@
     .hero__window > .swipe__pause { bottom: var(--s-6); } }
   @media screen and (prefers-reduced-motion: no-preference) {
     html.is-shot .hero--dark *, html.is-shot .hero--dark { animation: none !important; }
-    .hero--dark :is(.hero__icon, .hw, .hero__lead, .btn-row) { animation: hero-in 1000ms cubic-bezier(.22,1,.36,1) backwards; animation-delay: calc(120ms + var(--i, 0) * 85ms); }
-    .hero--dark .hero__phones > .device { animation: hero-rise 1400ms cubic-bezier(.22,1,.36,1) backwards; animation-delay: 700ms; }
-    .hero--dark .hero__phones > .device--front { animation-delay: 820ms; }
-    .hero--dark .hero__phones > .device--side { animation-delay: 760ms; } }
+    .hero--dark :is(.hero__icon, .hw, .hero__lead, .btn-row, .hero__trust) { animation: hero-in 720ms cubic-bezier(.22,1,.36,1) backwards; animation-delay: calc(40ms + var(--i, 0) * 60ms); }
+    .hero--dark .hero__phones > .device { animation: hero-rise 900ms cubic-bezier(.22,1,.36,1) backwards; animation-delay: 160ms; }
+    .hero--dark .hero__phones > .device--front { animation-delay: 200ms; }
+    .hero--dark .hero__phones > .device--side { animation-delay: 180ms; } }
   @keyframes hero-in { from { opacity: 0; filter: blur(12px); translate: 0 14px; } to { opacity: 1; filter: blur(0); translate: 0 0; } }
-  @keyframes hero-rise { from { opacity: 0; translate: 0 90px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes hero-rise { from { opacity: .4; translate: 0 70px; } to { opacity: 1; translate: 0 0; } }
 
   /* the live swipe, drawn as the app draws it (from a screen recording of Featherly's swipe screen): a wide
      card under the deck's header with the next one peeking above it, the photo's own colours as a glow
@@ -286,6 +285,7 @@
     border-radius: 28px; color: #fff;
     box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 30px 60px -24px rgba(0,0,0,.8);
     transform-origin: 50% 0; transition: transform .3s cubic-bezier(.2,.8,.2,1), opacity .3s cubic-bezier(.2,.8,.2,1), filter .3s; }
+  .section:not(.is-near) .fdeck::before, .section:not(.is-near) .ficon i { background-image: none !important; }
   .fdeck::before { content: ""; position: absolute; inset: -25%; z-index: -1; background: var(--deck) center / cover no-repeat; filter: blur(26px) brightness(.46) saturate(1.3); }
   .fdeck--shots::before { filter: blur(26px) brightness(.4) saturate(1.1); }
   /* only the front deck shows its face; the ones behind show their top edge, and their face comes up as they come forward */
@@ -502,17 +502,17 @@
         <div class="nav__menu">
           <div class="wrap grid">
             <a class="menu-card span-4" href="#decks">
-              <div class="panel"><img class="frame__img" src="img/screen-home-560.webp" srcset="img/screen-home-240.webp 240w, img/screen-home-400.webp 400w, img/screen-home-560.webp 560w" sizes="(max-width: 639px) 240px, 420px" width="560" height="1217" alt="Featherly's Home screen with the December deck up next" loading="lazy"></div>
+              <div class="panel"><img class="frame__img" data-src="img/screen-home-560.webp" data-srcset="img/screen-home-240.webp 240w, img/screen-home-400.webp 400w, img/screen-home-560.webp 560w" sizes="(max-width: 639px) 240px, 420px" width="560" height="1217" alt="Featherly's Home screen with the December deck up next"></div>
               <span class="t-card">Month decks</span>
               <span class="t-small muted">Every month of your library, with progress</span>
             </a>
             <a class="menu-card span-4" href="#decks">
-              <div class="panel"><img class="frame__img" src="img/screen-screenshots-560.webp" srcset="img/screen-screenshots-240.webp 240w, img/screen-screenshots-400.webp 400w, img/screen-screenshots-560.webp 560w" sizes="(max-width: 639px) 240px, 420px" width="560" height="1217" alt="The Screenshots deck with a screenshot being swiped away" loading="lazy"></div>
+              <div class="panel"><img class="frame__img" data-src="img/screen-screenshots-560.webp" data-srcset="img/screen-screenshots-240.webp 240w, img/screen-screenshots-400.webp 400w, img/screen-screenshots-560.webp 560w" sizes="(max-width: 639px) 240px, 420px" width="560" height="1217" alt="The Screenshots deck with a screenshot being swiped away"></div>
               <span class="t-card">Screenshots</span>
               <span class="t-small muted">Screenshots you forgot you took</span>
             </a>
             <a class="menu-card span-4" href="#decks">
-              <div class="panel"><img class="frame__img" src="img/screen-memories-560.webp" srcset="img/screen-memories-240.webp 240w, img/screen-memories-400.webp 400w, img/screen-memories-560.webp 560w" sizes="(max-width: 639px) 240px, 420px" width="560" height="1217" alt="The On this day deck showing a photo of Budapest from 2024" loading="lazy"></div>
+              <div class="panel"><img class="frame__img" data-src="img/screen-memories-560.webp" data-srcset="img/screen-memories-240.webp 240w, img/screen-memories-400.webp 400w, img/screen-memories-560.webp 560w" sizes="(max-width: 639px) 240px, 420px" width="560" height="1217" alt="The On this day deck showing a photo of Budapest from 2024"></div>
               <span class="t-card">On this day</span>
               <span class="t-small muted">Photos from this date in past years</span>
             </a>
@@ -541,14 +541,15 @@
         <h1 id="hero-h"><span class="hw" style="--i: 1">The</span> <span class="hw" style="--i: 2">swipe</span> <span class="hw" style="--i: 3">photo</span> <span class="hw" style="--i: 4">cleaner</span> <span class="hw" style="--i: 5">for</span> <span class="hw" style="--i: 6">iPhone</span></h1>
         <p class="hero__lead" style="--i: 7">Swipe left to delete, right to keep. Free on the App Store, with 50 deletions a day.</p>
         <div class="btn-row" style="--i: 8"><a class="btn btn--primary" href="https://apps.apple.com/app/id6842005652">Download for iPhone</a><a class="btn btn--secondary" href="#swipe">See how swiping works</a></div>
+        <p class="hero__trust" style="--i: 9"><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="4.5" y="9.5" width="13" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 9.5V7a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Your photos never leave your iPhone</p>
       </div>
       <div class="hero__window">
         <div class="hero__phones">
-          <div class="device device--back" data-rate=".1" aria-hidden="true"><div class="device__screen"><img src="img/screen-home-560.webp" srcset="img/screen-home-240.webp 240w, img/screen-home-400.webp 400w, img/screen-home-560.webp 560w" sizes="(max-width: 639px) 200px, 280px" width="560" height="1217" alt="" fetchpriority="high"></div></div>
+          <div class="device device--back" data-rate=".1" aria-hidden="true"><div class="device__screen"><img loading="lazy" src="img/screen-home-560.webp" srcset="img/screen-home-240.webp 240w, img/screen-home-400.webp 400w, img/screen-home-560.webp 560w" sizes="(max-width: 639px) 200px, 280px" width="560" height="1217" alt=""></div></div>
           <div class="device device--side" data-rate=".14" aria-hidden="true"><div class="device__screen"><img src="img/screen-memories-560.webp" srcset="img/screen-memories-240.webp 240w, img/screen-memories-400.webp 400w, img/screen-memories-560.webp 560w" sizes="270px" width="560" height="1217" alt="" loading="lazy"></div></div>
           <div class="device device--front" data-rate=".2"><div class="device__screen">
             <div class="swipe" data-swipe-demo>
-              <div class="swipe__ambient" aria-hidden="true" style="--amb: url(img/photo-concert-480.webp)"></div>
+              <div class="swipe__ambient" aria-hidden="true" style="--amb: url(img/glow-concert.webp)"></div>
               <span class="swipe__tint swipe__tint--del" aria-hidden="true"></span><span class="swipe__tint swipe__tint--keep" aria-hidden="true"></span>
               <div class="swipe__status" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 54 12"><path d="M1 9h2v2H1zM5 7h2v4H5zM9 5h2v6H9zM13 3h2v8h-2z" fill="#fff"/><path d="M24.5 4.2a7.4 7.4 0 0 1 9.9 0l-1.2 1.3a5.6 5.6 0 0 0-7.5 0zm2.5 2.6a3.8 3.8 0 0 1 4.9 0L29.5 9.4z" fill="#fff"/><rect x="38.5" y="2" width="12.5" height="8" rx="2.4" fill="none" stroke="rgba(255,255,255,.45)"/><rect x="40" y="3.5" width="8" height="5" rx="1.2" fill="#fff"/></svg></div>
               <div class="swipe__bar" aria-hidden="true">
@@ -561,8 +562,8 @@
               <span class="swipe__label swipe__label--keep" aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M8 11.5v10H4.5v-10zM8 12l4-7.5c1.6 0 2.6 1.2 2.3 2.8l-.6 3.2h5.6c1.4 0 2.4 1.3 2 2.7l-1.9 6.6c-.3 1-1.2 1.7-2.2 1.7H8" fill="currentColor"/></svg>KEEP</span>
               <div class="swipe__deck" tabindex="0" role="group" aria-label="Try it: drag the photo left to delete it or right to keep it, or press the left and right arrow keys" aria-keyshortcuts="ArrowLeft ArrowRight">
                 <span class="swipe__ghost" aria-hidden="true"></span>
-                <div class="swipe__card swipe__card--2 is-under"><img src="img/photo-beach-480.webp" srcset="img/photo-beach-300.webp 300w, img/photo-beach-480.webp 480w" sizes="(max-width: 639px) 200px, 280px" width="480" height="640" alt="A beach at sunset"></div>
-                <div class="swipe__card swipe__card--1"><img src="img/photo-concert-480.webp" srcset="img/photo-concert-300.webp 300w, img/photo-concert-480.webp 480w" sizes="(max-width: 639px) 200px, 280px" width="480" height="640" alt="A crowd at a concert under stage lights"></div>
+                <div class="swipe__card swipe__card--2 is-under"><img fetchpriority="low" src="img/photo-beach-480.webp" srcset="img/photo-beach-300.webp 300w, img/photo-beach-480.webp 480w" sizes="(max-width: 639px) 200px, 280px" width="480" height="640" alt="A beach at sunset"></div>
+                <div class="swipe__card swipe__card--1"><img fetchpriority="high" src="img/photo-concert-480.webp" srcset="img/photo-concert-300.webp 300w, img/photo-concert-480.webp 480w" sizes="(max-width: 639px) 200px, 280px" width="480" height="640" alt="A crowd at a concert under stage lights"></div>
               </div>
               <div class="swipe__actions" aria-hidden="true">
                 <span class="swipe__act swipe__act--del"><svg viewBox="0 0 18 18"><path d="M3.5 5h11M7 5V3.5h4V5M5 5l.8 9.5h6.4L13 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -596,14 +597,14 @@
           </div>
           <!-- written as its still: a Venice photo leaning left to delete; feats.js plays Delete, Favorites and Keep in turn -->
           <div class="fswipe is-still-del" role="img" aria-label="A photo in Featherly swiped left to delete, up to Favorites and right to keep, one after another">
-            <div class="fswipe__glow" aria-hidden="true"><img src="img/photo-venice-480.webp" alt="" width="480" height="640" loading="lazy"><img src="img/photo-latte-480.webp" alt="" width="480" height="640" loading="lazy"></div>
+            <div class="fswipe__glow" aria-hidden="true"><img data-src="img/photo-venice-480.webp" alt="" width="480" height="640"><img data-src="img/photo-latte-480.webp" alt="" width="480" height="640"></div>
             <span class="fswipe__wash fswipe__wash--del"></span><span class="fswipe__wash fswipe__wash--keep"></span>
             <div class="fswipe__stack">
               <span class="fswipe__ghost"></span>
               <span class="fswipe__label fswipe__label--del"><svg viewBox="0 0 26 26"><path d="M5 7.5h16M10 7.5V5.5h6v2M7.5 7.5l1.1 13.5h8.8l1.1-13.5M11 11v6.5M15 11v6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>DELETE</span>
               <span class="fswipe__label fswipe__label--keep"><svg viewBox="0 0 26 26"><path d="M8 11.5v10H4.5v-10zM8 12l4-7.5c1.6 0 2.6 1.2 2.3 2.8l-.6 3.2h5.6c1.4 0 2.4 1.3 2 2.7l-1.9 6.6c-.3 1-1.2 1.7-2.2 1.7H8" fill="currentColor"/></svg>KEEP</span>
-              <div class="fswipe__card is-under"><img src="img/photo-latte-480.webp" alt="" width="480" height="640" loading="lazy"></div>
-              <div class="fswipe__card is-top"><img src="img/photo-venice-480.webp" alt="" width="480" height="640" loading="lazy"></div>
+              <div class="fswipe__card is-under"><img data-src="img/photo-latte-480.webp" alt="" width="480" height="640"></div>
+              <div class="fswipe__card is-top"><img data-src="img/photo-venice-480.webp" alt="" width="480" height="640"></div>
             </div>
             <div class="fswipe__acts">
               <span class="fswipe__act fswipe__act--del"><svg viewBox="0 0 18 18"><path d="M3.5 5h11M7 5V3.5h4V5M5 5l.8 9.5h6.4L13 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -619,10 +620,10 @@
           </div>
           <!-- the Home screen's Up next card, rebuilt; feats.js deals the next deck to the front -->
           <div class="feat__vis fdecks" role="img" aria-label="Featherly's Up next deck, December 2026 with 16 of 27 photos left, and the November, October and Screenshots decks stacked behind it">
-            <div class="fdeck" data-pos="0" style="--deck: url(img/thumb-latte-200.webp)"><span class="fdeck__in"><span class="fdeck__pill">Up next</span><b class="fdeck__title">December 2026</b><span class="fdeck__sub">16 of 27 left · 21.4 MB</span><span class="fdeck__thumbs"><img src="img/thumb-latte-200.webp" alt="" width="200" height="200" loading="lazy"><img src="img/thumb-tram-200.webp" alt="" width="200" height="200" loading="lazy"><img src="img/thumb-lake-200.webp" alt="" width="200" height="200" loading="lazy"><img src="img/thumb-pasta-200.webp" alt="" width="200" height="200" loading="lazy"></span><span class="fdeck__btn">Start swiping</span></span></div>
-            <div class="fdeck" data-pos="1" style="--deck: url(img/thumb-forest-200.webp)"><span class="fdeck__in"><span class="fdeck__pill">Up next</span><b class="fdeck__title">November 2026</b><span class="fdeck__sub">31 of 31 left · 48.7 MB</span><span class="fdeck__thumbs"><img src="img/thumb-forest-200.webp" alt="" width="200" height="200" loading="lazy"><img src="img/thumb-cat-200.webp" alt="" width="200" height="200" loading="lazy"><img src="img/thumb-concert-200.webp" alt="" width="200" height="200" loading="lazy"><img src="img/thumb-beach-200.webp" alt="" width="200" height="200" loading="lazy"></span><span class="fdeck__btn">Start swiping</span></span></div>
-            <div class="fdeck" data-pos="2" style="--deck: url(img/thumb-venice-200.webp)"><span class="fdeck__in"><span class="fdeck__pill">Up next</span><b class="fdeck__title">October 2026</b><span class="fdeck__sub">22 of 30 left · 36.1 MB</span><span class="fdeck__thumbs"><img src="img/thumb-venice-200.webp" alt="" width="200" height="200" loading="lazy"><img src="img/thumb-beach-200.webp" alt="" width="200" height="200" loading="lazy"><img src="img/thumb-lake-200.webp" alt="" width="200" height="200" loading="lazy"><img src="img/thumb-tram-200.webp" alt="" width="200" height="200" loading="lazy"></span><span class="fdeck__btn">Start swiping</span></span></div>
-            <div class="fdeck fdeck--shots" data-pos="3" style="--deck: url(img/screen-memories-240.webp)"><span class="fdeck__in"><span class="fdeck__pill">Up next</span><b class="fdeck__title">Screenshots</b><span class="fdeck__sub">118 of 140 left · 61.2 MB</span><span class="fdeck__thumbs"><img src="img/screen-bin-240.webp" alt="" width="240" height="522" loading="lazy"><img src="img/screen-memories-240.webp" alt="" width="240" height="522" loading="lazy"><img src="img/screen-home-240.webp" alt="" width="240" height="522" loading="lazy"><img src="img/screen-freed-240.webp" alt="" width="240" height="522" loading="lazy"></span><span class="fdeck__btn">Start swiping</span></span></div>
+            <div class="fdeck" data-pos="0" style="--deck: url(img/thumb-latte-200.webp)"><span class="fdeck__in"><span class="fdeck__pill">Up next</span><b class="fdeck__title">December 2026</b><span class="fdeck__sub">16 of 27 left · 21.4 MB</span><span class="fdeck__thumbs"><img data-src="img/thumb-latte-200.webp" alt="" width="200" height="200"><img data-src="img/thumb-tram-200.webp" alt="" width="200" height="200"><img data-src="img/thumb-lake-200.webp" alt="" width="200" height="200"><img data-src="img/thumb-pasta-200.webp" alt="" width="200" height="200"></span><span class="fdeck__btn">Start swiping</span></span></div>
+            <div class="fdeck" data-pos="1" style="--deck: url(img/thumb-forest-200.webp)"><span class="fdeck__in"><span class="fdeck__pill">Up next</span><b class="fdeck__title">November 2026</b><span class="fdeck__sub">31 of 31 left · 48.7 MB</span><span class="fdeck__thumbs"><img data-src="img/thumb-forest-200.webp" alt="" width="200" height="200"><img data-src="img/thumb-cat-200.webp" alt="" width="200" height="200"><img data-src="img/thumb-concert-200.webp" alt="" width="200" height="200"><img data-src="img/thumb-beach-200.webp" alt="" width="200" height="200"></span><span class="fdeck__btn">Start swiping</span></span></div>
+            <div class="fdeck" data-pos="2" style="--deck: url(img/thumb-venice-200.webp)"><span class="fdeck__in"><span class="fdeck__pill">Up next</span><b class="fdeck__title">October 2026</b><span class="fdeck__sub">22 of 30 left · 36.1 MB</span><span class="fdeck__thumbs"><img data-src="img/thumb-venice-200.webp" alt="" width="200" height="200"><img data-src="img/thumb-beach-200.webp" alt="" width="200" height="200"><img data-src="img/thumb-lake-200.webp" alt="" width="200" height="200"><img data-src="img/thumb-tram-200.webp" alt="" width="200" height="200"></span><span class="fdeck__btn">Start swiping</span></span></div>
+            <div class="fdeck fdeck--shots" data-pos="3" style="--deck: url(img/screen-memories-240.webp)"><span class="fdeck__in"><span class="fdeck__pill">Up next</span><b class="fdeck__title">Screenshots</b><span class="fdeck__sub">118 of 140 left · 61.2 MB</span><span class="fdeck__thumbs"><img data-src="img/screen-bin-240.webp" alt="" width="240" height="522"><img data-src="img/screen-memories-240.webp" alt="" width="240" height="522"><img data-src="img/screen-home-240.webp" alt="" width="240" height="522"><img data-src="img/screen-freed-240.webp" alt="" width="240" height="522"></span><span class="fdeck__btn">Start swiping</span></span></div>
           </div>
         </article>
         <article class="feat span-6" data-feat="freed">
@@ -632,7 +633,7 @@
           </div>
           <!-- the real cleanup summary; feats.js tries on the app icons that feathers unlock -->
           <div class="feat__vis ffreed" role="img" aria-label="The cleanup summary, You freed 213.2 MB, beside the app icon changing through the icons that feathers unlock">
-            <div class="device"><div class="device__screen"><img src="img/screen-freed-400.webp" srcset="img/screen-freed-240.webp 240w, img/screen-freed-400.webp 400w, img/screen-freed-560.webp 560w" sizes="200px" width="560" height="1217" alt="" loading="lazy"></div></div>
+            <div class="device"><div class="device__screen"><img data-src="img/screen-freed-400.webp" data-srcset="img/screen-freed-240.webp 240w, img/screen-freed-400.webp 400w, img/screen-freed-560.webp 560w" sizes="200px" width="560" height="1217" alt=""></div></div>
             <span class="ficon" aria-hidden="true"><i class="is-on" style="--x: 0; --y: 0"></i><i style="--x: 1; --y: 0"></i></span>
           </div>
         </article>
@@ -647,7 +648,7 @@
           <h2 id="pricing-h">Pricing</h2>
           <p>Featherly is free to use every day. Pro is for the big first cleanup, when 50 deletions a day is too few.</p>
           <div class="listing">
-            <img src="img/app-icon-144.webp" srcset="img/app-icon-56.webp 56w, img/app-icon-96.webp 96w, img/app-icon-144.webp 144w" sizes="64px" alt="" width="64" height="64" loading="lazy">
+            <img data-src="img/app-icon-144.webp" data-srcset="img/app-icon-56.webp 56w, img/app-icon-96.webp 96w, img/app-icon-144.webp 144w" sizes="64px" alt="" width="64" height="64">
             <div><p class="listing__name">Featherly: Photo Cleaner</p><p class="listing__sub">Swipe to free up storage</p><p class="listing__meta">Free · In-App Purchases · iOS 17 or later</p></div>
           </div>
         </div>
@@ -695,8 +696,8 @@
           <h3>Swipe left to bin it</h3>
           <p>The photo waits in the bin. Change your mind mid-swipe and tap Undo.</p>
           <div class="panel bstep bswipe" data-bstep="swipe" role="img" aria-label="A concert photo swiped left into the bin, then a tram photo and a beach photo">
-            <div class="bswipe__card is-under" aria-hidden="true"><img src="img/photo-tram-480.webp" width="480" height="640" alt="" loading="lazy"><span class="bswipe__wash"></span><span class="bswipe__label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M5.5 7l1 12a2 2 0 0 0 2 1.8h7a2 2 0 0 0 2-1.8l1-12M9 7V4.8A.8.8 0 0 1 9.8 4h4.4a.8.8 0 0 1 .8.8V7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>DELETE</span></div>
-            <div class="bswipe__card is-top is-lean" aria-hidden="true"><img src="img/photo-concert-480.webp" width="480" height="640" alt="" loading="lazy"><span class="bswipe__wash"></span><span class="bswipe__label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M5.5 7l1 12a2 2 0 0 0 2 1.8h7a2 2 0 0 0 2-1.8l1-12M9 7V4.8A.8.8 0 0 1 9.8 4h4.4a.8.8 0 0 1 .8.8V7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>DELETE</span></div>
+            <div class="bswipe__card is-under" aria-hidden="true"><img data-src="img/photo-tram-480.webp" width="480" height="640" alt=""><span class="bswipe__wash"></span><span class="bswipe__label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M5.5 7l1 12a2 2 0 0 0 2 1.8h7a2 2 0 0 0 2-1.8l1-12M9 7V4.8A.8.8 0 0 1 9.8 4h4.4a.8.8 0 0 1 .8.8V7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>DELETE</span></div>
+            <div class="bswipe__card is-top is-lean" aria-hidden="true"><img data-src="img/photo-concert-480.webp" width="480" height="640" alt=""><span class="bswipe__wash"></span><span class="bswipe__label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M5.5 7l1 12a2 2 0 0 0 2 1.8h7a2 2 0 0 0 2-1.8l1-12M9 7V4.8A.8.8 0 0 1 9.8 4h4.4a.8.8 0 0 1 .8.8V7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>DELETE</span></div>
             <span class="bpill bpill--del" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M5.5 7l1 12a2 2 0 0 0 2 1.8h7a2 2 0 0 0 2-1.8l1-12M9 7V4.8A.8.8 0 0 1 9.8 4h4.4a.8.8 0 0 1 .8.8V7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bin</span><b data-bin>1</b></span>
           </div>
         </article>
@@ -707,9 +708,9 @@
           <div class="panel bstep bfan" data-bstep="bin" role="img" aria-label="The bin with three photos, 21.4 MB; the middle one is kept and leaves the bin">
             <p class="bfan__t" aria-hidden="true">Ready to wrap it up?</p>
             <div class="bfan__set" aria-hidden="true">
-              <img src="img/photo-tram-480.webp" width="480" height="640" alt="" loading="lazy">
-              <img src="img/photo-beach-480.webp" width="480" height="640" alt="" loading="lazy">
-              <span class="bfan__mid"><img src="img/photo-concert-480.webp" width="480" height="640" alt="" loading="lazy"><span class="bpill bpill--keep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Keep</span></span>
+              <img data-src="img/photo-tram-480.webp" width="480" height="640" alt="">
+              <img data-src="img/photo-beach-480.webp" width="480" height="640" alt="">
+              <span class="bfan__mid"><img data-src="img/photo-concert-480.webp" width="480" height="640" alt=""><span class="bpill bpill--keep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Keep</span></span>
             </div>
             <p class="bfan__s" aria-hidden="true"><b data-count>3</b> <span data-noun>photos</span> · <span data-mb>21.4</span> MB</p>
           </div>
@@ -723,7 +724,7 @@
               <div class="ios-alert__body">
                 <div class="ios-alert__title">Allow “Featherly” to delete 3 photos?</div>
                 <div class="ios-alert__text">They’ll be moved to Recently Deleted.</div>
-                <div class="ios-alert__thumbs"><img src="img/photo-concert-96.webp" width="96" height="128" alt="" loading="lazy"><img src="img/photo-tram-96.webp" width="96" height="128" alt="" loading="lazy"><img src="img/photo-beach-96.webp" width="96" height="128" alt="" loading="lazy"></div>
+                <div class="ios-alert__thumbs"><img data-src="img/photo-concert-96.webp" width="96" height="128" alt=""><img data-src="img/photo-tram-96.webp" width="96" height="128" alt=""><img data-src="img/photo-beach-96.webp" width="96" height="128" alt=""></div>
               </div>
               <div class="ios-alert__acts"><span>Don’t Allow</span><span>Delete</span></div>
             </div>
@@ -741,7 +742,7 @@
           <h2 id="faq-h">Questions</h2>
           <p>Something else on your mind? The support page answers more, or write to us.</p>
           <a class="link" href="support.html">Read the support page</a>
-          <img class="faq__icon" src="img/app-icon-144.webp" srcset="img/app-icon-56.webp 56w, img/app-icon-96.webp 96w, img/app-icon-144.webp 144w" sizes="72px" alt="" width="72" height="72" loading="lazy">
+          <img class="faq__icon" data-src="img/app-icon-144.webp" data-srcset="img/app-icon-56.webp 56w, img/app-icon-96.webp 96w, img/app-icon-144.webp 144w" sizes="72px" alt="" width="72" height="72">
         </div>
         <div class="faq span-6 start-7">
           <div class="faq__item"><h3>Does Featherly upload my photos?</h3><p>No. Featherly works entirely on your iPhone, with no ads and no trackers. An account is optional.</p></div>
@@ -765,10 +766,10 @@
           <p class="t-small muted">Free with 50 deletions a day. Needs iOS 17 or later.</p>
         </div>
         <div class="get span-6 start-7">
-          <img class="get__qr" src="img/qr-app-store.svg" alt="QR code that opens Featherly on the App Store" width="116" height="116" loading="lazy">
+          <img class="get__qr" data-src="img/qr-app-store.svg" alt="QR code that opens Featherly on the App Store" width="116" height="116">
           <div class="get__side">
             <p class="t-small muted">Scan with your iPhone camera</p>
-            <a class="get__badge" href="https://apps.apple.com/app/id6842005652"><img src="img/app-store-badge.svg" alt="Download on the App Store" width="150" height="50" loading="lazy"></a>
+            <a class="get__badge" href="https://apps.apple.com/app/id6842005652"><img data-src="img/app-store-badge.svg" alt="Download on the App Store" width="150" height="50"></a>
           </div>
         </div>
       </div>
@@ -777,7 +778,7 @@
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo footer__brand" href="#top"><img src="img/app-icon-144.webp" srcset="img/app-icon-56.webp 56w, img/app-icon-96.webp 96w, img/app-icon-144.webp 144w" sizes="44px" alt="" width="44" height="44" loading="lazy">Featherly</a>
+          <a class="nav__logo footer__brand" href="#top"><img data-src="img/app-icon-144.webp" data-srcset="img/app-icon-56.webp 56w, img/app-icon-96.webp 96w, img/app-icon-144.webp 144w" sizes="44px" alt="" width="44" height="44">Featherly</a>
           <p class="footer__lede">A swipe photo cleaner for iPhone that works entirely on your device.</p>
         </div>
         <div class="span-2 footer__col"><h3>App</h3><ul><li><a href="#swipe">Swiping</a></li><li><a href="#decks">Decks</a></li><li><a href="#bin">Bin</a></li></ul></div>
@@ -795,6 +796,7 @@
   </div>
 </footer>
 
+<script src="js/near.js"></script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
