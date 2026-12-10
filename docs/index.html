@@ -482,6 +482,37 @@
     .facts-row { margin-top: var(--s-7); }
   }
   @media (max-width: 639px) { #pricing { --hm: 2; } .facts-row { grid-template-columns: 1fr; gap: max(24px, calc(48px - (844px - 100lvh) / 2)); margin-top: max(48px, calc(96px - (844px - 100lvh))); } }
+
+  /* every control answers: one set of timings (120 ms press, 200 ms hover, 280 ms open) and one easing */
+  :root { --t-press: 120ms; --t-hover: 200ms; --t-open: 280ms; --e-out: cubic-bezier(.2, .8, .2, 1); }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  /* the logos: the icon lifts a hair */
+  .nav__logo img { transition: transform var(--t-hover) var(--e-out); }
+  @media (hover: hover) { .nav__logo:hover img { transform: translateY(-1px) scale(1.06); } }
+  .nav__logo:active img { transform: scale(.96); transition-duration: var(--t-press); }
+  /* the App Store badge: lifts on hover, presses on click */
+  .get__badge { transition: transform var(--t-hover) var(--e-out), box-shadow var(--t-hover) var(--e-out); }
+  @media (hover: hover) { .get__badge:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -12px rgba(0,0,0,.5); } }
+  .get__badge:active { transform: scale(.97); transition-duration: var(--t-press); }
+  /* the menu button, the phone menu's expand button and every pause disc */
+  .nav__toggle, .nav__expand, .loop-pause { transition: background-color var(--t-hover) var(--e-out), transform var(--t-press) var(--e-out); }
+  @media (hover: hover) { .nav__toggle:hover, .nav__expand:hover { background-color: rgba(127,127,127,.14); } .loop-pause:hover { transform: scale(1.08); } }
+  .nav__toggle:active, .nav__expand:active, .loop-pause:active { transform: scale(.92); }
+  /* the menu cards: the picture and the card ease in and out of their hover */
+  .menu-card, .menu-card .panel, .menu-card img { transition: transform var(--t-hover) var(--e-out), background-color var(--t-hover) var(--e-out), opacity var(--t-hover) var(--e-out); }
+  /* the credits line: underlined on hover, its list eases open */
+  .credits summary { cursor: pointer; text-underline-offset: 3px; transition: color var(--t-hover) var(--e-out); }
+  @media (hover: hover) { .credits summary:hover { text-decoration: underline; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .credits[open] > :not(summary) { animation: ease-open var(--t-open) var(--e-out); }
+    /* the phone menu slides down as it opens; its links follow one after another; a group eases open */
+    .nav.is-open .nav__links { animation: ease-open var(--t-open) var(--e-out); }
+    .nav.is-open .nav__item { animation: ease-open var(--t-open) var(--e-out) backwards; }
+    .nav.is-open .nav__item:nth-child(2) { animation-delay: 30ms; } .nav.is-open .nav__item:nth-child(3) { animation-delay: 60ms; }
+    .nav.is-open .nav__item:nth-child(4) { animation-delay: 90ms; } .nav.is-open .nav__item:nth-child(n+5) { animation-delay: 120ms; }
+    .nav.is-open .nav__item.is-expanded .nav__menu { animation: ease-open var(--t-open) var(--e-out); }
+  }
+  @keyframes ease-open { from { opacity: 0; translate: 0 -6px; } to { opacity: 1; translate: 0 0; } }
 </style>
 </head>
 <body>
