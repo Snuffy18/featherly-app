@@ -386,8 +386,63 @@
   #bin .card--open > .panel.bstep::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .05; mix-blend-mode: screen;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(../%23n)'/%3E%3C/svg%3E"); }
   #bin .card--open.is-playing > .panel.bstep { box-shadow: inset 0 1px 0 rgba(255,255,255,.1), inset 0 0 0 1px rgba(255,255,255,.16); }
-  #bin .step-num { transition: background .3s, color .3s; }
-  #bin .card--open.is-playing .step-num { background: #f5f5f7; color: #111; }
+  /* streaks: the progress screen on a dark panel, the medal row over it; the three things that bring people back beside it */
+  #streak .streak { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--gutter); align-items: center; }
+  #streak .streak__list { list-style: none; margin: 0; padding: 0; }
+  #streak .streak__list li { padding: 24px 0; border-top: 1px solid var(--line); }
+  #streak .streak__list li:last-child { border-bottom: 1px solid var(--line); }
+  #streak .streak__list h3 { font: 500 var(--t-card)/1.3 var(--font-text); margin: 0 0 6px; }
+  #streak .streak__list p { margin: 0; color: var(--muted); max-width: 44ch; }
+  #streak .streak__stage { position: relative; height: 600px; overflow: hidden; border-radius: var(--r-lg); background: #0c0c0d;
+    background-image: radial-gradient(60% 50% at 50% 12%, rgba(255,90,60,.22), transparent 70%), radial-gradient(80% 60% at 50% 110%, rgba(255,186,60,.12), transparent 70%); }
+  #streak .streak__stage .device { --dw: 300px; position: absolute; left: 50%; top: 48px; translate: -50% 0; box-shadow: 0 0 0 1px rgba(255,255,255,.1) inset, 0 40px 80px -24px rgba(0,0,0,.8); }
+  #streak .streak__medals { position: absolute; left: 50%; bottom: 28px; translate: -50% 0; width: min(380px, calc(100% - 40px)); padding: 14px 16px 12px; border-radius: 22px;
+    background: #1c1c1e; box-shadow: 0 0 0 1px rgba(255,255,255,.1) inset, 0 24px 48px -12px rgba(0,0,0,.7); }
+  #streak .streak__medals img { display: block; width: 100%; height: auto; }
+  @media (max-width: 1023px) {
+    #streak .streak { grid-template-columns: 1fr; row-gap: var(--s-6); }
+    #streak .streak__stage { order: -1; height: 520px; }
+    #streak .streak__stage .device { --dw: 260px; top: 36px; }
+  }
+  @media (max-width: 639px) {
+    #streak .streak__stage { height: 440px; }
+    #streak .streak__stage .device { --dw: 220px; top: 28px; }
+    #streak .streak__medals { bottom: 18px; padding: 10px 12px 8px; border-radius: 18px; }
+    #streak .streak__list li { padding: 20px 0; }
+  }
+  /* the bin's three steps read as one sequence: the number beside its title, the line under it joining each step to
+     the next (down the left on a phone, across after the title on a desktop). A line lights once its step is done,
+     as js/bin-story.js plays them in turn; the playing step's number fills. */
+  #bin .card--open { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 14px; row-gap: 6px; align-items: center; }
+  #bin .card--open > .step-num { grid-column: 1; grid-row: 1; margin: 0; transition: background .3s cubic-bezier(.23,1,.32,1), color .3s cubic-bezier(.23,1,.32,1), border-color .3s cubic-bezier(.23,1,.32,1); }
+  #bin .card--open > h3 { grid-column: 2; grid-row: 1; margin: 0; }
+  #bin .card--open > p { grid-column: 2; grid-row: 2; align-self: start; margin: 0; color: #a1a1a6; }
+  #bin .card--open > .panel { grid-column: 1 / -1; grid-row: 3; }
+  #bin .card--open.is-playing .step-num { background: #f5f5f7; border-color: #f5f5f7; color: #111; }
+  #bin .card--open::before, #bin .card--open:not(:last-child)::after, #bin .card--open > h3::after {
+    --lit: 0; background: linear-gradient(#f5f5f7, #f5f5f7) no-repeat 0 0 / 100% calc(var(--lit) * 100%), rgba(255,255,255,.16);
+    transition: background-size .5s cubic-bezier(.23,1,.32,1); }
+  /* lit: a step's own line while it plays; the line out of a step once a later one plays */
+  #bin .card--open.is-playing::before,
+  #bin .grid:has(> .card--open:nth-child(2).is-playing, > .card--open:nth-child(3).is-playing) > .card--open:nth-child(1)::after, #bin .grid:has(> .card--open:nth-child(2).is-playing, > .card--open:nth-child(3).is-playing) > .card--open:nth-child(1) > h3::after,
+  #bin .grid:has(> .card--open:nth-child(3).is-playing) > .card--open:nth-child(2)::after, #bin .grid:has(> .card--open:nth-child(3).is-playing) > .card--open:nth-child(2) > h3::after { --lit: 1; }
+  #bin .grid:has(> .card--open:nth-child(2).is-playing, > .card--open:nth-child(3).is-playing) > .card--open:nth-child(1) > .step-num,
+  #bin .grid:has(> .card--open:nth-child(3).is-playing) > .card--open:nth-child(2) > .step-num { border-color: rgba(245,245,247,.75); }
+  @media (max-width: 1023px) {
+    #bin .grid { row-gap: 44px; }
+    /* beside the subtitle, from the number down to the panel */
+    #bin .card--open::before { content: ""; grid-column: 1; grid-row: 2; justify-self: center; align-self: stretch; width: 1px; margin: 4px 0 calc(8px - var(--s-5)); }
+    /* from under the panel to the next number */
+    #bin .card--open:not(:last-child)::after { content: ""; position: absolute; left: 15.5px; top: calc(100% + 8px); width: 1px; height: 28px; }
+  }
+  @media (min-width: 1024px) {
+    /* across: after the title, through the gutter, to the next number */
+    #bin .card--open > h3 { display: flex; align-items: center; gap: 14px; }
+    #bin .card--open:not(:last-child) > h3::after { content: ""; flex: 1 0 24px; height: 1px; margin-right: calc(-1 * var(--gutter) + 10px);
+      background-size: calc(var(--lit) * 100%) 100%; }
+    #bin .card--open::before { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { #bin .card--open::before, #bin .card--open::after, #bin .card--open > h3::after { transition: none; } }
   .bpill { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px 0 11px; border-radius: 99px; font: 600 14px/1 var(--font-text); white-space: nowrap; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
   .bpill svg { width: 17px; height: 17px; }
   .bpill--del { background: rgba(255,59,48,.18); color: #ff6961; box-shadow: inset 0 0 0 1px rgba(255,59,48,.28); }
@@ -531,17 +586,25 @@
   .footer__brand { font: var(--display-weight) 48px/1 var(--font-display); letter-spacing: var(--display-tracking); gap: var(--s-4); }
   @media (max-width: 639px) { .footer__brand { font-size: 30px; } .footer__brand img { width: 32px; height: 32px; border-radius: 8px; } }
   /* the privacy facts under the plans: one still row of real system glyphs */
-  .facts-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-5); margin-top: var(--s-9); }
-  .facts-row .fact__t { display: flex; align-items: center; gap: var(--s-3); font: 500 var(--t-card)/1.3 var(--font-text); margin: 0 0 var(--s-2); }
-  .facts-row svg { box-sizing: content-box; width: 22px; height: 22px; padding: 11px; flex: none; border-radius: 14px; color: #f5f5f7; background: #18181a linear-gradient(180deg, #2a2a2e, #141416); box-shadow: inset 0 1px 0 rgba(255,255,255,.1); }
+  .facts-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--s-9); border: 1px solid var(--line); border-radius: var(--r-lg);
+    background: color-mix(in oklab, var(--ink) 2.5%, transparent); }
+  .facts-row .fact { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-content: start; padding: 28px; }
+  .facts-row .fact + .fact { border-left: 1px solid var(--line); }
+  .facts-row .fact__t { grid-column: 2; font: 500 var(--t-card)/1.3 var(--font-text); margin: 0; align-self: center; }
+  .facts-row .fact > p:last-child { grid-column: 2; margin: 0; color: var(--muted); font-size: var(--t-small); line-height: 1.5; }
+  .facts-row svg { grid-row: 1 / span 2; box-sizing: border-box; width: 40px; height: 40px; padding: 9px; border-radius: 12px; color: #f5f5f7;
+    background: #18181a linear-gradient(180deg, #2a2a2e, #141416); box-shadow: inset 0 1px 0 rgba(255,255,255,.1); }
   /* the tablet: the plans side by side under the heading, the facts in one row */
   @media (min-width: 640px) and (max-width: 1023px) {
     #pricing .grid > .card--plan { grid-column: span 6; }
     #pricing .grid > .card--plan.start-5 { grid-column: 1 / span 6; }
     #pricing .grid > .card--plan.start-9 { grid-column: 7 / span 6; }
     .facts-row { margin-top: var(--s-7); }
+    .facts-row .fact { padding: 22px 20px; grid-template-columns: 1fr; row-gap: 8px; }
+    .facts-row .fact__t, .facts-row .fact > p:last-child { grid-column: 1; }
+    .facts-row svg { grid-row: auto; margin-bottom: 6px; }
   }
-  @media (max-width: 639px) { #pricing { --hm: 2; } .facts-row { grid-template-columns: 1fr; gap: max(24px, calc(48px - (844px - 100lvh) / 2)); margin-top: max(48px, calc(96px - (844px - 100lvh))); } }
+  @media (max-width: 639px) { #pricing { --hm: 2; } .facts-row { grid-template-columns: 1fr; margin-top: max(40px, calc(80px - (844px - 100lvh))); } .facts-row .fact { padding: 20px; } .facts-row .fact + .fact { border-left: 0; border-top: 1px solid var(--line); } }
 
   /* every control answers: one set of timings (120 ms press, 200 ms hover, 280 ms open) and one easing */
   :root { --t-press: 120ms; --t-hover: 200ms; --t-open: 280ms; --e-out: cubic-bezier(.2, .8, .2, 1); }
@@ -665,6 +728,7 @@
       </div>
       <div class="nav__item"><a class="nav__link" href="#pricing">Prezzi</a></div>
       <div class="nav__item"><a class="nav__link" href="#bin">Cestino</a></div>
+      <div class="nav__item"><a class="nav__link" href="#streak">Serie</a></div>
       <div class="nav__item"><a class="nav__link" href="#faq">Domande</a></div>
     </nav>
     <div class="nav__actions">
@@ -823,9 +887,9 @@
         </article>
       </div>
       <div class="facts-row">
-        <div><p class="fact__t"><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="4.5" y="9.5" width="13" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 9.5V7a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Resta sul tuo iPhone</p><p>Featherly legge la libreria sul dispositivo. Le tue foto non vengono mai caricate.</p></div>
-        <div><p class="fact__t"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.7 16.3 16.3 5.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Niente pubblicità né tracker</p><p>Nell’app nulla mostra pubblicità né tiene traccia di ciò che fai.</p></div>
-        <div><p class="fact__t"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 18.5c1.2-3 3.6-4.5 6.5-4.5s5.3 1.5 6.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Account facoltativo</p><p>Accedi solo se vuoi. Tutto funziona anche senza.</p></div>
+        <div class="fact"><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="4.5" y="9.5" width="13" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 9.5V7a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><p class="fact__t">Resta sul tuo iPhone</p><p>Featherly legge la libreria sul dispositivo. Le tue foto non vengono mai caricate.</p></div>
+        <div class="fact"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.7 16.3 16.3 5.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><p class="fact__t">Niente pubblicità né tracker</p><p>Nell’app nulla mostra pubblicità né tiene traccia di ciò che fai.</p></div>
+        <div class="fact"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 18.5c1.2-3 3.6-4.5 6.5-4.5s5.3 1.5 6.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><p class="fact__t">Account facoltativo</p><p>Accedi solo se vuoi. Tutto funziona anche senza.</p></div>
       </div>
     </div>
   </section>
@@ -894,6 +958,25 @@
     </div>
   </section>
 
+  <section class="section" id="streak" aria-labelledby="streak-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="streak-h">Tieni viva la tua serie. <span class="muted">Ogni giorno in cui scorri conta.</span></h2>
+      </div>
+      <div class="streak">
+        <ul class="streak__list">
+          <li><h3>Una serie per ogni giorno in cui scorri</h3><p>Riordina qualche foto al giorno e la serie cresce. Un giorno di riposo la tiene viva quando salti un giorno.</p></li>
+          <li><h3>24 medaglie da vincere</h3><p>Per lo spazio liberato, le foto esaminate, la tua serie e i mesi completati, dal bronzo all’ember. In più otto imprese, come «Night owl» e «Comeback».</p></li>
+          <li><h3>Piume per nuove icone</h3><p>Ogni foto che riordini ti fa guadagnare una piuma. Spendile in 13 icone dell’app, stili delle carte e giorni di riposo.</p></li>
+        </ul>
+        <div class="streak__stage">
+          <div class="device" aria-hidden="true"><div class="device__screen"><img src="../img/screen-progress-560.webp" srcset="../img/screen-progress-240.webp 240w, ../img/screen-progress-400.webp 400w, ../img/screen-progress-560.webp 560w" sizes="300px" width="560" height="1217" alt="" loading="lazy" decoding="async"></div></div>
+          <div class="streak__medals"><img src="../img/medals-row-720.webp" srcset="../img/medals-row-360.webp 360w, ../img/medals-row-720.webp 720w" sizes="380px" width="720" height="151" alt="Medaglie dello spazio liberato a 1, 5, 10 e 50 GB: bronzo, argento, oro ed ember" loading="lazy" decoding="async"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="faq" aria-labelledby="faq-h">
     <div class="wrap">
       <div class="grid grid--top">
@@ -940,7 +1023,7 @@
           <a class="nav__logo footer__brand" href="#top"><img data-src="../img/app-icon-144.webp" data-srcset="../img/app-icon-56.webp 56w, ../img/app-icon-96.webp 96w, ../img/app-icon-144.webp 144w" sizes="44px" alt="" width="44" height="44">Featherly</a>
           <p class="footer__lede">Un’app per pulire le foto con uno swipe su iPhone, che funziona interamente sul dispositivo.</p>
         </div>
-        <div class="span-2 footer__col"><h3>App</h3><ul><li><a href="#swipe">Swipe</a></li><li><a href="#decks">Mazzi</a></li><li><a href="#bin">Cestino</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>App</h3><ul><li><a href="#swipe">Swipe</a></li><li><a href="#decks">Mazzi</a></li><li><a href="#bin">Cestino</a></li><li><a href="#streak">Serie</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Piani</h3><ul><li><a href="#pricing">Prezzi</a></li><li><a href="#faq">Domande</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Aiuto</h3><ul><li><a href="support.html">Supporto</a></li><li><a href="mailto:budgefy@outlook.com">Scrivi al supporto</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Note legali</h3><ul><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Termini</a></li></ul></div>
