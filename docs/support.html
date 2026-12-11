@@ -1,45 +1,154 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-radius="round" data-buttons="solid" data-motion>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Featherly Support</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Support · Featherly</title>
 <meta name="description" content="Help with Featherly: questions, bugs and ideas.">
-<link rel="icon" href="icon.png">
-<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Support · Featherly">
+<meta property="og:description" content="Help with Featherly: questions, bugs and ideas.">
+<meta property="og:image" content="https://snuffy18.github.io/featherly-app/share.jpg">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#111113">
+<link rel="canonical" href="https://snuffy18.github.io/featherly-app/support.html">
+<meta name="apple-itunes-app" content="app-id=6842005652">
+<link rel="preload" href="fonts/reddit-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #ffffff; --p-surface: #f5f5f7; --p-ink: #111113; --p-muted: #56565b;
+  --p-accent: #111113; --p-accent-ink: #ffffff; --p-action: #111113; --p-action-ink: #ffffff;
+  --p-inv-bg: #111113; --p-inv-surface: #1e1e20; --p-inv-ink: #ffffff; --p-inv-muted: #9a9a9b;
+  --p-inv-accent: #ffffff; --p-inv-accent-ink: #111113; --p-inv-action: #ffffff; --p-inv-action-ink: #111113;
+  --font-display: "Reddit Sans", system-ui, sans-serif;
+  --font-text: "Reddit Sans", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<link rel="stylesheet" href="css/pages.css">
+<script>/HeadlessChrome/.test(navigator.userAgent)&&document.documentElement.classList.add('is-shot')</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 </head>
 <body>
-<main>
-<nav>
-  <a class="brand" href="./"><img src="icon.png" alt="">Featherly</a>
-  <a href="support.html" aria-current="page">Support</a>
-  <a href="privacy.html">Privacy</a>
-  <a href="terms.html">Terms</a>
-</nav>
-<h1>Support</h1>
-<p class="lead">Questions, bugs or ideas? Email <a href="mailto:budgefy@outlook.com?subject=Featherly">budgefy@outlook.com</a> and you'll get a reply within two working days.</p>
-<p class="muted">It helps to include your iPhone model and iOS version. You can also write from Featherly: Settings &rsaquo; Send feedback.</p>
+<header class="nav ground-inverse">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="nav__logo" href="./"><img src="img/app-icon-144.webp" srcset="img/app-icon-56.webp 56w, img/app-icon-96.webp 96w, img/app-icon-144.webp 144w" sizes="28px" alt="" width="28" height="28">Featherly</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="./#swipe">Swiping</a></div>
+      <div class="nav__item">
+        <a class="nav__link" href="./#decks">Decks <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <a class="menu-card span-4" href="./#decks">
+              <div class="panel"><img class="frame__img" data-src="img/screen-home-560.webp" data-srcset="img/screen-home-240.webp 240w, img/screen-home-400.webp 400w, img/screen-home-560.webp 560w" sizes="(max-width: 639px) 240px, 420px" width="560" height="1217" alt="Featherly's Home screen with the December deck up next"></div>
+              <span class="t-card">Month decks</span>
+              <span class="t-small muted">Every month of your library, with progress</span>
+            </a>
+            <a class="menu-card span-4" href="./#decks">
+              <div class="panel"><img class="frame__img" data-src="img/screen-screenshots-560.webp" data-srcset="img/screen-screenshots-240.webp 240w, img/screen-screenshots-400.webp 400w, img/screen-screenshots-560.webp 560w" sizes="(max-width: 639px) 240px, 420px" width="560" height="1217" alt="The Screenshots deck with a screenshot being swiped away"></div>
+              <span class="t-card">Screenshots</span>
+              <span class="t-small muted">Screenshots you forgot you took</span>
+            </a>
+            <a class="menu-card span-4" href="./#decks">
+              <div class="panel"><img class="frame__img" data-src="img/screen-memories-560.webp" data-srcset="img/screen-memories-240.webp 240w, img/screen-memories-400.webp 400w, img/screen-memories-560.webp 560w" sizes="(max-width: 639px) 240px, 420px" width="560" height="1217" alt="The On this day deck showing a photo of Budapest from 2024"></div>
+              <span class="t-card">On this day</span>
+              <span class="t-small muted">Photos from this date in past years</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="./#pricing">Pricing</a></div>
+      <div class="nav__item"><a class="nav__link" href="./#bin">Bin</a></div>
+      <div class="nav__item"><a class="nav__link" href="./#faq">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="support.html" aria-current="page">Support</a>
+      <a class="btn btn--primary" href="https://apps.apple.com/app/id6842005652">Download for iPhone</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
 
-<h2>Common questions</h2>
-<h3>I deleted photos but my storage didn't go down.</h3>
-<p>Deleted photos stay in Recently Deleted for 30 days, so you can change your mind. To free the space now, open Photos &rsaquo; Albums &rsaquo; Recently Deleted and delete them there. Featherly's Settings has a shortcut: Empty Recently Deleted.</p>
-<h3>Can I get a photo back?</h3>
-<p>Yes, for 30 days: open Photos &rsaquo; Albums &rsaquo; Recently Deleted, choose the photo and tap Recover. Photos you swiped left but haven't confirmed yet are still in Featherly's bin, and you can keep any of them there.</p>
-<h3>Featherly only shows some of my photos.</h3>
-<p>You may have given access to selected photos only. Tap Allow all on Featherly's Home, or open the Settings app &rsaquo; Featherly &rsaquo; Photos &rsaquo; Full Access.</p>
-<h3>What does the free version include?</h3>
-<p>Everything, with up to 50 photo deletions a day. Keeping photos is always unlimited. Featherly Pro removes the daily limit.</p>
-<h3>How do I cancel my subscription?</h3>
-<p>Open the Settings app, tap your name, then Subscriptions, and choose Featherly. You can cancel any time; Pro continues until the end of the period you paid for.</p>
-<h3>How do I get a refund?</h3>
-<p>Purchases are handled by Apple. Request a refund at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
-<h3>I got a new iPhone. How do I restore Pro?</h3>
-<p>Sign in with the same Apple ID, open Featherly and tap Restore on the Pro page (Settings &rsaquo; Upgrade to Pro).</p>
-<h3>Do I need an account?</h3>
-<p>No. Signing in is optional, and you can delete the account in Settings &rsaquo; Account &rsaquo; Delete account.</p>
-<h3>Are my photos uploaded anywhere?</h3>
-<p>No. Featherly works entirely on your iPhone. See the <a href="privacy.html">Privacy Policy</a>.</p>
-<footer>&copy; 2026 Isolvex Group &middot; <a href="mailto:budgefy@outlook.com">budgefy@outlook.com</a></footer>
+<main id="main">
+  <section class="doc-hero ground-inverse" aria-labelledby="page-h">
+    <div class="wrap">
+      <img class="doc-hero__icon" src="img/app-icon-144.webp" srcset="img/app-icon-96.webp 96w, img/app-icon-144.webp 144w" sizes="64px" alt="" width="64" height="64">
+      <h1 id="page-h">Support</h1>
+      <p class="doc-lead">Answers to common questions, and a person to write to.</p>
+      
+    </div>
+  </section>
+  <section class="doc" aria-label="Support">
+    <div class="wrap grid doc__grid">
+      
+      <div class="doc__body span-8">
+<section id="contact-us" aria-label="Contact"><div class="contact">
+  <h2>Write to us</h2>
+  <p>Questions, bugs or ideas? Email <a href="mailto:budgefy@outlook.com?subject=Featherly">budgefy@outlook.com</a> and you'll get a reply within two working days.</p>
+  <a class="btn btn--primary" href="mailto:budgefy@outlook.com?subject=Featherly">Email support<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+  <p class="contact__hint">It helps to include your iPhone model and iOS version. You can also write from Featherly: Settings &rsaquo; Send feedback.</p>
+</div></section>
+<section id="common-questions" aria-labelledby="common-questions-h"><h2 id="common-questions-h">Common questions</h2>
+<div class="faq"><div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="true" aria-controls="q-a1">I deleted photos but my storage didn't go down.<span class="faq__plus" aria-hidden="true"></span></button></h3><div class="faq__a is-open" id="q-a1"><div><p>Deleted photos stay in Recently Deleted for 30 days, so you can change your mind. To free the space now, open Photos &rsaquo; Albums &rsaquo; Recently Deleted and delete them there. Featherly's Settings has a shortcut: Empty Recently Deleted.</p></div></div></div><div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="q-a2">Can I get a photo back?<span class="faq__plus" aria-hidden="true"></span></button></h3><div class="faq__a" id="q-a2"><div><p>Yes, for 30 days: open Photos &rsaquo; Albums &rsaquo; Recently Deleted, choose the photo and tap Recover. Photos you swiped left but haven't confirmed yet are still in Featherly's bin, and you can keep any of them there.</p></div></div></div><div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="q-a3">Featherly only shows some of my photos.<span class="faq__plus" aria-hidden="true"></span></button></h3><div class="faq__a" id="q-a3"><div><p>You may have given access to selected photos only. Tap Allow all on Featherly's Home, or open the Settings app &rsaquo; Featherly &rsaquo; Photos &rsaquo; Full Access.</p></div></div></div><div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="q-a4">What does the free version include?<span class="faq__plus" aria-hidden="true"></span></button></h3><div class="faq__a" id="q-a4"><div><p>Everything, with up to 50 photo deletions a day. Keeping photos is always unlimited. Featherly Pro removes the daily limit.</p></div></div></div><div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="q-a5">How do I cancel my subscription?<span class="faq__plus" aria-hidden="true"></span></button></h3><div class="faq__a" id="q-a5"><div><p>Open the Settings app, tap your name, then Subscriptions, and choose Featherly. You can cancel any time; Pro continues until the end of the period you paid for.</p></div></div></div><div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="q-a6">How do I get a refund?<span class="faq__plus" aria-hidden="true"></span></button></h3><div class="faq__a" id="q-a6"><div><p>Purchases are handled by Apple. Request a refund at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p></div></div></div><div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="q-a7">I got a new iPhone. How do I restore Pro?<span class="faq__plus" aria-hidden="true"></span></button></h3><div class="faq__a" id="q-a7"><div><p>Sign in with the same Apple ID, open Featherly and tap Restore on the Pro page (Settings &rsaquo; Upgrade to Pro).</p></div></div></div><div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="q-a8">Do I need an account?<span class="faq__plus" aria-hidden="true"></span></button></h3><div class="faq__a" id="q-a8"><div><p>No. Signing in is optional, and you can delete the account in Settings &rsaquo; Account &rsaquo; Delete account.</p></div></div></div><div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="q-a9">Are my photos uploaded anywhere?<span class="faq__plus" aria-hidden="true"></span></button></h3><div class="faq__a" id="q-a9"><div><p>No. Featherly works entirely on your iPhone. See the <a href="privacy.html">Privacy Policy</a>.</p></div></div></div></div>
+</section>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="close__head grid">
+        <div class="section-head span-6">
+          <h2 id="close-h">Start with this month’s photos</h2>
+          <p class="t-small muted">Free with 50 deletions a day. Needs iOS 17 or later.</p>
+        </div>
+        <div class="get span-6 start-7">
+          <img class="get__qr" data-src="img/qr-app-store.svg" alt="QR code that opens Featherly on the App Store" width="116" height="116">
+          <div class="get__side">
+            <p class="t-small muted">Scan with your iPhone camera</p>
+            <a class="get__badge" href="https://apps.apple.com/app/id6842005652"><img data-src="img/app-store-badge.svg" alt="Download on the App Store" width="150" height="50"></a>
+          </div>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="https://apps.apple.com/app/id6842005652">Download for iPhone<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo footer__brand" href="./"><img data-src="img/app-icon-144.webp" data-srcset="img/app-icon-56.webp 56w, img/app-icon-96.webp 96w, img/app-icon-144.webp 144w" sizes="44px" alt="" width="44" height="44">Featherly</a>
+          <p class="footer__lede">A swipe photo cleaner for iPhone that works entirely on your device.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>App</h3><ul><li><a href="./#swipe">Swiping</a></li><li><a href="./#decks">Decks</a></li><li><a href="./#bin">Bin</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Plans</h3><ul><li><a href="./#pricing">Pricing</a></li><li><a href="./#faq">Questions</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Help</h3><ul><li><a href="support.html">Support</a></li><li><a href="mailto:budgefy@outlook.com">Email support</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Legal</h3><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Isolvex Group</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/near.js"></script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="js/polish.js"></script>
+<script type="module" src="js/doc-toc.js"></script>
 </body>
 </html>

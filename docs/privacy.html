@@ -1,56 +1,177 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-radius="round" data-buttons="solid" data-motion>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Featherly Privacy Policy</title>
-<meta name="description" content="How Featherly handles your data.">
-<link rel="icon" href="icon.png">
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy Policy · Featherly</title>
+<meta name="description" content="How Featherly handles your data: your photos never leave your iPhone, with no servers, ads, analytics or tracking.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Privacy Policy · Featherly">
+<meta property="og:description" content="How Featherly handles your data: your photos never leave your iPhone, with no servers, ads, analytics or tracking.">
+<meta property="og:image" content="https://snuffy18.github.io/featherly-app/share.jpg">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#111113">
+<link rel="canonical" href="https://snuffy18.github.io/featherly-app/privacy.html">
+<meta name="apple-itunes-app" content="app-id=6842005652">
+<link rel="preload" href="fonts/reddit-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #ffffff; --p-surface: #f5f5f7; --p-ink: #111113; --p-muted: #56565b;
+  --p-accent: #111113; --p-accent-ink: #ffffff; --p-action: #111113; --p-action-ink: #ffffff;
+  --p-inv-bg: #111113; --p-inv-surface: #1e1e20; --p-inv-ink: #ffffff; --p-inv-muted: #9a9a9b;
+  --p-inv-accent: #ffffff; --p-inv-accent-ink: #111113; --p-inv-action: #ffffff; --p-inv-action-ink: #111113;
+  --font-display: "Reddit Sans", system-ui, sans-serif;
+  --font-text: "Reddit Sans", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<link rel="stylesheet" href="css/pages.css">
+<script>/HeadlessChrome/.test(navigator.userAgent)&&document.documentElement.classList.add('is-shot')</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 </head>
 <body>
-<main>
-<nav>
-  <a class="brand" href="./"><img src="icon.png" alt="">Featherly</a>
-  <a href="support.html">Support</a>
-  <a href="privacy.html" aria-current="page">Privacy</a>
-  <a href="terms.html">Terms</a>
-</nav>
-<h1>Privacy Policy</h1>
-<p class="muted">Effective 10 December 2026</p>
-<p class="lead">Featherly works on your iPhone. Your photos are never uploaded, and Featherly has no servers, no ads, no analytics and no tracking. The only things that leave your device are purchase details, handled by Apple and RevenueCat, and the sign-in itself if you choose to sign in.</p>
+<header class="nav ground-inverse">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="nav__logo" href="./"><img src="img/app-icon-144.webp" srcset="img/app-icon-56.webp 56w, img/app-icon-96.webp 96w, img/app-icon-144.webp 144w" sizes="28px" alt="" width="28" height="28">Featherly</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="./#swipe">Swiping</a></div>
+      <div class="nav__item">
+        <a class="nav__link" href="./#decks">Decks <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <a class="menu-card span-4" href="./#decks">
+              <div class="panel"><img class="frame__img" data-src="img/screen-home-560.webp" data-srcset="img/screen-home-240.webp 240w, img/screen-home-400.webp 400w, img/screen-home-560.webp 560w" sizes="(max-width: 639px) 240px, 420px" width="560" height="1217" alt="Featherly's Home screen with the December deck up next"></div>
+              <span class="t-card">Month decks</span>
+              <span class="t-small muted">Every month of your library, with progress</span>
+            </a>
+            <a class="menu-card span-4" href="./#decks">
+              <div class="panel"><img class="frame__img" data-src="img/screen-screenshots-560.webp" data-srcset="img/screen-screenshots-240.webp 240w, img/screen-screenshots-400.webp 400w, img/screen-screenshots-560.webp 560w" sizes="(max-width: 639px) 240px, 420px" width="560" height="1217" alt="The Screenshots deck with a screenshot being swiped away"></div>
+              <span class="t-card">Screenshots</span>
+              <span class="t-small muted">Screenshots you forgot you took</span>
+            </a>
+            <a class="menu-card span-4" href="./#decks">
+              <div class="panel"><img class="frame__img" data-src="img/screen-memories-560.webp" data-srcset="img/screen-memories-240.webp 240w, img/screen-memories-400.webp 400w, img/screen-memories-560.webp 560w" sizes="(max-width: 639px) 240px, 420px" width="560" height="1217" alt="The On this day deck showing a photo of Budapest from 2024"></div>
+              <span class="t-card">On this day</span>
+              <span class="t-small muted">Photos from this date in past years</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="./#pricing">Pricing</a></div>
+      <div class="nav__item"><a class="nav__link" href="./#bin">Bin</a></div>
+      <div class="nav__item"><a class="nav__link" href="./#faq">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="support.html">Support</a>
+      <a class="btn btn--primary" href="https://apps.apple.com/app/id6842005652">Download for iPhone</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
 
-<h2>Your photos</h2>
+<main id="main">
+  <section class="doc-hero ground-inverse" aria-labelledby="page-h">
+    <div class="wrap">
+      <img class="doc-hero__icon" src="img/app-icon-144.webp" srcset="img/app-icon-96.webp 96w, img/app-icon-144.webp 144w" sizes="64px" alt="" width="64" height="64">
+      <h1 id="page-h">Privacy Policy</h1>
+      <p class="doc-lead">Featherly works on your iPhone. Your photos are never uploaded, and Featherly has no servers, no ads, no analytics and no tracking. The only things that leave your device are purchase details, handled by Apple and RevenueCat, and the sign-in itself if you choose to sign in.</p>
+      <p class="doc-date"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Effective 10 December 2026</p>
+    </div>
+  </section>
+  <section class="doc" aria-label="Privacy Policy">
+    <div class="wrap grid doc__grid">
+      <nav class="doc__toc span-3" aria-label="On this page"><p>On this page</p><ol><li><a href="#your-photos">Your photos</a></li><li><a href="#what-stays-on-your-device">What stays on your device</a></li><li><a href="#signing-in-optional">Signing in (optional)</a></li><li><a href="#purchases">Purchases</a></li><li><a href="#notifications">Notifications</a></li><li><a href="#what-featherly-doesn-t-do">What Featherly doesn't do</a></li><li><a href="#children">Children</a></li><li><a href="#your-rights">Your rights</a></li><li><a href="#changes">Changes</a></li><li><a href="#contact">Contact</a></li></ol></nav>
+      <div class="doc__body span-8 start-5">
+
+<section id="your-photos" aria-labelledby="your-photos-h"><h2 id="your-photos-h">Your photos</h2>
 <p>With your permission, Featherly reads your photo library to show your photos and videos one by one. Everything happens on your iPhone. When you confirm a cleanup, Featherly asks iOS to delete the photos you chose; iOS shows its own confirmation and keeps them in Recently Deleted for 30 days. Favourites and albums you set in Featherly are saved to your Photos library. Featherly never copies, uploads or shares your photos.</p>
-
-<h2>What stays on your device</h2>
+</section>
+<section id="what-stays-on-your-device" aria-labelledby="what-stays-on-your-device-h"><h2 id="what-stays-on-your-device-h">What stays on your device</h2>
 <p>Which photos you've reviewed, your bin and archive, streaks, feathers, medals, settings and your first name are stored only on your iPhone. They are not synced to iCloud or sent anywhere. Deleting Featherly deletes them; Settings &rsaquo; Reset progress clears your review history.</p>
-
-<h2>Signing in (optional)</h2>
+</section>
+<section id="signing-in-optional" aria-labelledby="signing-in-optional-h"><h2 id="signing-in-optional-h">Signing in (optional)</h2>
 <p>You can use Featherly without an account. If you sign in with Apple, Apple tells Featherly your account identifier and, if you share them, your name and email. These stay in your iPhone's Keychain and are used to greet you by name and to keep a purchase attached to your account. Featherly has no server, so no account is stored anywhere else. Apple handles the sign-in under its own privacy policy.</p>
 <p>Settings &rsaquo; Account &rsaquo; Delete account removes the account and the name and email taken from it from your iPhone. You can also stop Featherly using your Apple ID in the Settings app: your name &rsaquo; Sign in with Apple.</p>
-
-<h2>Purchases</h2>
+</section>
+<section id="purchases" aria-labelledby="purchases-h"><h2 id="purchases-h">Purchases</h2>
 <p>Featherly Pro is bought through the App Store; Apple handles payment and never shares your card details with us. To check whether you have Pro, Featherly uses RevenueCat, Inc. RevenueCat receives your purchase history, an anonymous identifier (or, if you're signed in, a one-way scrambled version of your account identifier, not the identifier itself) and basic technical details such as the app version, device type and country. RevenueCat never receives your photos, name or email. See <a href="https://www.revenuecat.com/privacy">RevenueCat's privacy policy</a>.</p>
-
-<h2>Notifications</h2>
+</section>
+<section id="notifications" aria-labelledby="notifications-h"><h2 id="notifications-h">Notifications</h2>
 <p>Tidy-up reminders and the reminder before a free trial ends are scheduled on your iPhone. Nothing is sent from a server. You can turn them off in Featherly's Settings or in the Settings app.</p>
-
-<h2>What Featherly doesn't do</h2>
+</section>
+<section id="what-featherly-doesn-t-do" aria-labelledby="what-featherly-doesn-t-do-h"><h2 id="what-featherly-doesn-t-do-h">What Featherly doesn't do</h2>
 <p>No advertising, no analytics or usage tracking, no data sold or shared with data brokers, and no tracking across other companies' apps and websites.</p>
-
-<h2>Children</h2>
+</section>
+<section id="children" aria-labelledby="children-h"><h2 id="children-h">Children</h2>
 <p>Featherly is a general-audience utility and isn't directed at children. It collects no personal data beyond what's described above.</p>
-
-<h2>Your rights</h2>
+</section>
+<section id="your-rights" aria-labelledby="your-rights-h"><h2 id="your-rights-h">Your rights</h2>
 <p>Because your data lives on your iPhone, you control it directly: you can view it in the app, reset it, or delete the app. For anything about purchase data held by RevenueCat or Apple, or any other privacy question, including your rights under the GDPR, email us and we'll help within 30 days.</p>
-
-<h2>Changes</h2>
+</section>
+<section id="changes" aria-labelledby="changes-h"><h2 id="changes-h">Changes</h2>
 <p>If this policy changes, we'll update this page and the date at the top.</p>
-
-<h2>Contact</h2>
+</section>
+<section id="contact" aria-labelledby="contact-h"><h2 id="contact-h">Contact</h2>
 <p>Isolvex Group &middot; <a href="mailto:budgefy@outlook.com">budgefy@outlook.com</a></p>
-<footer>&copy; 2026 Isolvex Group &middot; <a href="mailto:budgefy@outlook.com">budgefy@outlook.com</a></footer>
+</section>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="close__head grid">
+        <div class="section-head span-6">
+          <h2 id="close-h">Start with this month’s photos</h2>
+          <p class="t-small muted">Free with 50 deletions a day. Needs iOS 17 or later.</p>
+        </div>
+        <div class="get span-6 start-7">
+          <img class="get__qr" data-src="img/qr-app-store.svg" alt="QR code that opens Featherly on the App Store" width="116" height="116">
+          <div class="get__side">
+            <p class="t-small muted">Scan with your iPhone camera</p>
+            <a class="get__badge" href="https://apps.apple.com/app/id6842005652"><img data-src="img/app-store-badge.svg" alt="Download on the App Store" width="150" height="50"></a>
+          </div>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="https://apps.apple.com/app/id6842005652">Download for iPhone<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo footer__brand" href="./"><img data-src="img/app-icon-144.webp" data-srcset="img/app-icon-56.webp 56w, img/app-icon-96.webp 96w, img/app-icon-144.webp 144w" sizes="44px" alt="" width="44" height="44">Featherly</a>
+          <p class="footer__lede">A swipe photo cleaner for iPhone that works entirely on your device.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>App</h3><ul><li><a href="./#swipe">Swiping</a></li><li><a href="./#decks">Decks</a></li><li><a href="./#bin">Bin</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Plans</h3><ul><li><a href="./#pricing">Pricing</a></li><li><a href="./#faq">Questions</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Help</h3><ul><li><a href="support.html">Support</a></li><li><a href="mailto:budgefy@outlook.com">Email support</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Legal</h3><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Isolvex Group</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/near.js"></script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="js/polish.js"></script>
+<script type="module" src="js/doc-toc.js"></script>
 </body>
 </html>
