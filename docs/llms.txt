@@ -1,0 +1,30 @@
+# Featherly
+
+> Featherly: Photo Cleaner is an iPhone app for clearing out the camera roll by swiping: left to delete, right to keep. Photos are sorted into one deck per month, and the app shows the storage space freed after every cleanup. Made by Isolvex Group.
+
+## Key facts
+
+- Platform: iPhone, iOS 17 or later. Download: https://apps.apple.com/app/id6842005652
+- Who it is for: iPhone owners with a full camera roll who want to clean it in short sessions instead of one long sitting.
+- How it works: swipe left to delete a photo, right to keep it. Deleted photos go to Recently Deleted in the Photos app, where they can be restored for 30 days. With iCloud Photos on, a deleted photo is also removed from the user's other devices.
+- Free: up to 50 deletions a day. Keeping photos is always unlimited.
+- Featherly Pro: removes the daily deletion limit. Available as a weekly or yearly subscription (the yearly plan has a 3-day free trial) or as a one-time lifetime purchase. Subscriptions are cancelled in the App Store account settings, at least 24 hours before the period ends.
+- Privacy: works entirely on the iPhone; photos are not uploaded. No ads and no trackers. An account is optional.
+- The app itself is in English. The website is available in English, German, French, Italian, Spanish, Dutch, Polish and Romanian.
+
+## Pages
+
+- [Home](https://featherly.photos/): what the app does, pricing and FAQ
+- [Support](https://featherly.photos/support.html): questions, bug reports and contact
+- [Privacy policy](https://featherly.photos/privacy.html)
+- [Terms of use](https://featherly.photos/terms.html)
+
+## Home page in other languages
+
+- [Deutsch](https://featherly.photos/de/)
+- [Français](https://featherly.photos/fr/)
+- [Italiano](https://featherly.photos/it/)
+- [Español](https://featherly.photos/es/)
+- [Nederlands](https://featherly.photos/nl/)
+- [Polski](https://featherly.photos/pl/)
+- [Română](https://featherly.photos/ro/)

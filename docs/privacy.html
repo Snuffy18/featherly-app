@@ -71,6 +71,8 @@
       <div class="nav__item"><a class="nav__link" href="./#bin">Bin</a></div>
       <div class="nav__item"><a class="nav__link" href="./#streak">Streaks</a></div>
       <div class="nav__item"><a class="nav__link" href="./#faq">Questions</a></div>
+      <!-- the footer's language list again, at the foot of the phone menu only; tools/site-i18n/build.py writes both -->
+      <nav class="langs nav__langs" translate="no" aria-label="Language"><a href="./" hreflang="en" lang="en" aria-current="true">English</a><a href="de/" hreflang="de" lang="de">Deutsch</a><a href="fr/" hreflang="fr" lang="fr">Français</a><a href="it/" hreflang="it" lang="it">Italiano</a><a href="es/" hreflang="es" lang="es">Español</a><a href="nl/" hreflang="nl" lang="nl">Nederlands</a><a href="pl/" hreflang="pl" lang="pl">Polski</a><a href="ro/" hreflang="ro" lang="ro">Română</a></nav>
     </nav>
     <div class="nav__actions">
       <a class="nav__link" href="support.html">Support</a>
@@ -82,7 +84,7 @@
   </div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
   <section class="doc-hero ground-inverse" aria-labelledby="page-h">
     <div class="wrap">
       <img class="doc-hero__icon" src="img/app-icon-144.webp" srcset="img/app-icon-96.webp 96w, img/app-icon-144.webp 144w" sizes="64px" alt="" width="64" height="64">
@@ -172,7 +174,6 @@
 <script src="js/near.js"></script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
 <script type="module" src="js/polish.js"></script>
 <script type="module" src="js/doc-toc.js"></script>
 </body>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Supporto · Featherly</title>
-<script>window.FL={"base": "../", "t": {"Moved to the bin": "Spostata nel cestino", "Kept": "Tenuta", "{n} in the bin, {mb} MB to free.": "{n} nel cestino, {mb} MB da liberare.", "Play animation": "Avvia animazione", "Pause animation": "Metti in pausa l’animazione", "Play the animations": "Avvia le animazioni", "Pause the animations": "Metti in pausa le animazioni", "Play the meters": "Avvia gli indicatori", "Pause the meters": "Metti in pausa gli indicatori", "Play the bin animations": "Avvia le animazioni del cestino", "Pause the bin animations": "Metti in pausa le animazioni del cestino", "A crowd at a concert under stage lights": "La folla a un concerto sotto le luci del palco", "A beach at sunset": "Una spiaggia al tramonto", "A canal in Venice": "Un canale a Venezia", "A yellow tram in Lisbon": "Un tram giallo a Lisbona", "Latte art in a cup": "Latte art in una tazza", "An autumn forest": "Un bosco d’autunno", "A cat at a window": "Un gatto alla finestra", "Language": "Lingua"}}</script>
+<script>window.FL={"base": "../", "t": {"Moved to the bin": "Spostata nel cestino", "Kept": "Tenuta", "{n} in the bin, {mb} MB to free.": "{n} nel cestino, {mb} MB da liberare.", "Play animation": "Avvia animazione", "Pause animation": "Metti in pausa l’animazione", "Play the animations": "Avvia le animazioni", "Pause the animations": "Metti in pausa le animazioni", "Play the meters": "Avvia gli indicatori", "Pause the meters": "Metti in pausa gli indicatori", "Play the bin animations": "Avvia le animazioni del cestino", "Pause the bin animations": "Metti in pausa le animazioni del cestino", "A crowd at a concert under stage lights": "La folla a un concerto sotto le luci del palco", "A beach at sunset": "Una spiaggia al tramonto", "A canal in Venice": "Un canale a Venezia", "A yellow tram in Lisbon": "Un tram giallo a Lisbona", "Latte art in a cup": "Latte art in una tazza", "An autumn forest": "Un bosco d’autunno", "A cat at a window": "Un gatto alla finestra", "Language": "Lingua", "Show {label} links": "Mostra i link di {label}"}}</script>
 <meta name="description" content="Aiuto con Featherly: domande, bug e idee.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
@@ -82,6 +82,8 @@
       <div class="nav__item"><a class="nav__link" href="./#bin">Cestino</a></div>
       <div class="nav__item"><a class="nav__link" href="./#streak">Serie</a></div>
       <div class="nav__item"><a class="nav__link" href="./#faq">Domande</a></div>
+      <!-- the footer's language list again, at the foot of the phone menu only; tools/site-i18n/build.py writes both -->
+      <nav class="langs nav__langs" translate="no" aria-label="Lingua"><a href="../support.html" hreflang="en" lang="en">English</a><a href="../de/support.html" hreflang="de" lang="de">Deutsch</a><a href="../fr/support.html" hreflang="fr" lang="fr">Français</a><a href="../it/support.html" hreflang="it" lang="it" aria-current="true">Italiano</a><a href="../es/support.html" hreflang="es" lang="es">Español</a><a href="../nl/support.html" hreflang="nl" lang="nl">Nederlands</a><a href="../pl/support.html" hreflang="pl" lang="pl">Polski</a><a href="../ro/support.html" hreflang="ro" lang="ro">Română</a></nav>
     </nav>
     <div class="nav__actions">
       <a class="nav__link" href="support.html" aria-current="page">Supporto</a>
@@ -93,7 +95,7 @@
   </div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
   <section class="doc-hero ground-inverse" aria-labelledby="page-h">
     <div class="wrap">
       <img class="doc-hero__icon" src="../img/app-icon-144.webp" srcset="../img/app-icon-96.webp 96w, ../img/app-icon-144.webp 144w" sizes="64px" alt="" width="64" height="64">
@@ -160,7 +162,6 @@
 <script src="../js/near.js"></script>
 <script type="module" src="../assets/system.js"></script>
 <script type="module" src="../assets/motion/motion.js"></script>
-<script type="module" src="../assets/layout/layout.js"></script>
 <script type="module" src="../js/polish.js"></script>
 <script type="module" src="../js/doc-toc.js"></script>
 </body>

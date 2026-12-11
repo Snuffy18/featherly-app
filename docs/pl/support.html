@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pomoc · Featherly</title>
-<script>window.FL={"base": "../", "t": {"Moved to the bin": "Przeniesiono do kosza", "Kept": "Zachowano", "{n} in the bin, {mb} MB to free.": "W koszu: {n}, do zwolnienia {mb} MB.", "Play animation": "Odtwórz animację", "Pause animation": "Wstrzymaj animację", "Play the animations": "Odtwórz animacje", "Pause the animations": "Wstrzymaj animacje", "Play the meters": "Odtwórz liczniki", "Pause the meters": "Wstrzymaj liczniki", "Play the bin animations": "Odtwórz animacje kosza", "Pause the bin animations": "Wstrzymaj animacje kosza", "A crowd at a concert under stage lights": "Tłum na koncercie w świetle reflektorów", "A beach at sunset": "Plaża o zachodzie słońca", "A canal in Venice": "Kanał w Wenecji", "A yellow tram in Lisbon": "Żółty tramwaj w Lizbonie", "Latte art in a cup": "Latte art w filiżance", "An autumn forest": "Jesienny las", "A cat at a window": "Kot przy oknie", "Language": "Język"}}</script>
+<script>window.FL={"base": "../", "t": {"Moved to the bin": "Przeniesiono do kosza", "Kept": "Zachowano", "{n} in the bin, {mb} MB to free.": "W koszu: {n}, do zwolnienia {mb} MB.", "Play animation": "Odtwórz animację", "Pause animation": "Wstrzymaj animację", "Play the animations": "Odtwórz animacje", "Pause the animations": "Wstrzymaj animacje", "Play the meters": "Odtwórz liczniki", "Pause the meters": "Wstrzymaj liczniki", "Play the bin animations": "Odtwórz animacje kosza", "Pause the bin animations": "Wstrzymaj animacje kosza", "A crowd at a concert under stage lights": "Tłum na koncercie w świetle reflektorów", "A beach at sunset": "Plaża o zachodzie słońca", "A canal in Venice": "Kanał w Wenecji", "A yellow tram in Lisbon": "Żółty tramwaj w Lizbonie", "Latte art in a cup": "Latte art w filiżance", "An autumn forest": "Jesienny las", "A cat at a window": "Kot przy oknie", "Language": "Język", "Show {label} links": "Pokaż linki: {label}"}}</script>
 <meta name="description" content="Pomoc z Featherly: pytania, błędy i pomysły.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pl_PL">
@@ -82,6 +82,8 @@
       <div class="nav__item"><a class="nav__link" href="./#bin">Kosz</a></div>
       <div class="nav__item"><a class="nav__link" href="./#streak">Serie</a></div>
       <div class="nav__item"><a class="nav__link" href="./#faq">Pytania</a></div>
+      <!-- the footer's language list again, at the foot of the phone menu only; tools/site-i18n/build.py writes both -->
+      <nav class="langs nav__langs" translate="no" aria-label="Język"><a href="../support.html" hreflang="en" lang="en">English</a><a href="../de/support.html" hreflang="de" lang="de">Deutsch</a><a href="../fr/support.html" hreflang="fr" lang="fr">Français</a><a href="../it/support.html" hreflang="it" lang="it">Italiano</a><a href="../es/support.html" hreflang="es" lang="es">Español</a><a href="../nl/support.html" hreflang="nl" lang="nl">Nederlands</a><a href="../pl/support.html" hreflang="pl" lang="pl" aria-current="true">Polski</a><a href="../ro/support.html" hreflang="ro" lang="ro">Română</a></nav>
     </nav>
     <div class="nav__actions">
       <a class="nav__link" href="support.html" aria-current="page">Pomoc</a>
@@ -93,7 +95,7 @@
   </div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
   <section class="doc-hero ground-inverse" aria-labelledby="page-h">
     <div class="wrap">
       <img class="doc-hero__icon" src="../img/app-icon-144.webp" srcset="../img/app-icon-96.webp 96w, ../img/app-icon-144.webp 144w" sizes="64px" alt="" width="64" height="64">
@@ -160,7 +162,6 @@
 <script src="../js/near.js"></script>
 <script type="module" src="../assets/system.js"></script>
 <script type="module" src="../assets/motion/motion.js"></script>
-<script type="module" src="../assets/layout/layout.js"></script>
 <script type="module" src="../js/polish.js"></script>
 <script type="module" src="../js/doc-toc.js"></script>
 </body>

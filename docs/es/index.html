@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Featherly: limpia las fotos de tu iPhone deslizando</title>
-<script>window.FL={"base": "../", "t": {"Moved to the bin": "Movida a la papelera", "Kept": "Conservada", "{n} in the bin, {mb} MB to free.": "{n} en la papelera, {mb} MB por liberar.", "Play animation": "Reproducir animación", "Pause animation": "Pausar animación", "Play the animations": "Reproducir las animaciones", "Pause the animations": "Pausar las animaciones", "Play the meters": "Reproducir los contadores", "Pause the meters": "Pausar los contadores", "Play the bin animations": "Reproducir las animaciones de la papelera", "Pause the bin animations": "Pausar las animaciones de la papelera", "A crowd at a concert under stage lights": "El público de un concierto bajo las luces del escenario", "A beach at sunset": "Una playa al atardecer", "A canal in Venice": "Un canal de Venecia", "A yellow tram in Lisbon": "Un tranvía amarillo en Lisboa", "Latte art in a cup": "Arte latte en una taza", "An autumn forest": "Un bosque en otoño", "A cat at a window": "Un gato en una ventana", "Language": "Idioma"}}</script>
+<script>window.FL={"base": "../", "t": {"Moved to the bin": "Movida a la papelera", "Kept": "Conservada", "{n} in the bin, {mb} MB to free.": "{n} en la papelera, {mb} MB por liberar.", "Play animation": "Reproducir animación", "Pause animation": "Pausar animación", "Play the animations": "Reproducir las animaciones", "Pause the animations": "Pausar las animaciones", "Play the meters": "Reproducir los contadores", "Pause the meters": "Pausar los contadores", "Play the bin animations": "Reproducir las animaciones de la papelera", "Pause the bin animations": "Pausar las animaciones de la papelera", "A crowd at a concert under stage lights": "El público de un concierto bajo las luces del escenario", "A beach at sunset": "Una playa al atardecer", "A canal in Venice": "Un canal de Venecia", "A yellow tram in Lisbon": "Un tranvía amarillo en Lisboa", "Latte art in a cup": "Arte latte en una taza", "An autumn forest": "Un bosque en otoño", "A cat at a window": "Un gato en una ventana", "Language": "Idioma", "Show {label} links": "Mostrar enlaces de {label}"}}</script>
 <meta name="description" content="Limpia tu carrete en sesiones cortas: izquierda para eliminar, derecha para conservar, un mazo por mes y el espacio que recuperas tras cada limpieza.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
@@ -61,6 +61,23 @@
   .nav__logo img { width: 28px; height: 28px; border-radius: 7px; flex: none; }
   @media (max-width: 639px) { .pill > .muted { display: none; } }
   @media (max-width: 359px) { .nav__bar .nav__logo { font-size: 0; gap: 0; } }
+  /* an iPhone on its side: the gutters grow to the camera housing's and the rounded corners' insets, so
+     the logo, the menu sheet, its Download row and every heading keep clear of them (the insets are 0
+     upright and on a computer, so nothing moves there). The kit's own ranges and base gutters. */
+  @media (max-width: 639px) { :root { --gut: max(24px, env(safe-area-inset-left), env(safe-area-inset-right)); } }
+  @media (min-width: 640px) and (max-width: 1023px) { :root { --gut: max(48px, env(safe-area-inset-left), env(safe-area-inset-right)); } }
+  /* the phone menu on a short screen (an iPhone on its side): 44px rows, and Download and Support side by
+     side in one row at the foot, so most links show at once; the sheet scrolls to the rest */
+  @media (max-width: 1023px) and (max-height: 500px) {
+    .nav.is-open .nav__links { padding-bottom: calc(var(--btn-h) + 3 * var(--s-3) + env(safe-area-inset-bottom)); overscroll-behavior: contain; }
+    .nav.is-open .nav__link, .nav.is-open .nav__expand { height: 44px; }
+    .nav.is-open .nav__link { font-size: 17px; }
+    .nav.is-open .nav__actions { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding-top: var(--s-3); padding-bottom: calc(var(--s-3) + env(safe-area-inset-bottom)); }
+    .nav.is-open .nav__actions .btn { height: var(--btn-h); }
+    .nav.is-open .nav__actions .nav__link { padding-inline: var(--s-4); }
+  }
+  /* the skip link's target takes focus (tabindex="-1", so the next Tab starts in the page) without a ring */
+  main[tabindex="-1"]:focus { outline: none; }
   /* the App Store listing, as the store sets it */
   .listing { display: grid; grid-template-columns: 64px 1fr; gap: var(--s-4); align-items: center; margin-top: var(--s-4); padding: var(--s-5); border-radius: var(--r-lg); background: var(--p-surface); }
   .listing img { width: 64px; height: 64px; border-radius: 14px; }
@@ -86,7 +103,9 @@
   .device { --dw: 280px; width: var(--dw); aspect-ratio: 280 / 590; padding: calc(var(--dw) * .029); border-radius: calc(var(--dw) * .157);
     background: #0b0b0c; box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset, 0 30px 60px -20px rgba(17,30,60,.35), 0 12px 24px -12px rgba(17,30,60,.25); }
   .device__screen { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: calc(var(--dw) * .128); background: #161618; }
-  .device__screen > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .device__screen > img, .device__screen > picture > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  /* a <picture> in a screen only picks the file (the hero's side phones fetch nothing where they're hidden); the img inside lays out as before */
+  .device__screen > picture { display: contents; }
 
   /* the hero phones (the dark hero is set below) */
   .hero__phones { position: absolute; inset: 0; }
@@ -224,6 +243,8 @@
      green the space freed. feats.js plays one card at a time; with no script or under reduced motion
      every card rests on the still written in its markup. */
   .feats { position: relative; isolation: isolate; --h: 2; scroll-margin-top: 72px; }
+  /* Decks is a card inside that section: a jump to it (the menu, the footer) stops below the fixed header too */
+  #decks { scroll-margin-top: 72px; }
   .feats::before, .hero--dark::before, .feat::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .09; mix-blend-mode: screen;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(../%23n)'/%3E%3C/svg%3E"); }
   .feat::before { opacity: .05; }
@@ -717,6 +738,10 @@
   .langs a { color: inherit; opacity: .6; text-decoration: none; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; transition: opacity var(--t-hover) var(--e-out); }
   .langs a[aria-current] { opacity: 1; }
   @media (hover: hover) and (pointer: fine) { .langs a:hover { opacity: 1; text-decoration: underline; } }
+  /* the same list at the foot of the phone menu, under its last row (the bar on a wide screen, and the
+     no-script row of words, leave it out); it wraps, so eight names fit 320px in rows of 44px */
+  .nav__langs { display: none; }
+  @media (max-width: 1023px) { .nav.is-open .nav__langs { display: flex; gap: 0 16px; padding-top: var(--s-3); font-size: var(--t-body); } }
   @media (prefers-reduced-motion: no-preference) {
     .credits[open] > :not(summary) { animation: ease-open var(--t-open) var(--e-out); }
     /* the phone menu: the kit drops the sheet in; its links follow one after another; a group eases open */
@@ -724,6 +749,7 @@
     .nav.is-open .nav__item:nth-child(2) { animation-delay: 30ms; } .nav.is-open .nav__item:nth-child(3) { animation-delay: 60ms; }
     .nav.is-open .nav__item:nth-child(4) { animation-delay: 90ms; } .nav.is-open .nav__item:nth-child(n+5) { animation-delay: 120ms; }
     .nav.is-open .nav__item.is-expanded .nav__menu { animation: ease-open var(--t-open) var(--e-out); }
+    .nav.is-open .nav__langs { animation: ease-open var(--t-open) var(--e-out) 150ms backwards; }
   }
 
   /* the FAQ: one question open at a time; the answer's height eases open and shut (js/polish.js) */
@@ -764,6 +790,100 @@
   @media (max-width: 639px) { .fdeck { clip-path: inset(0 round 24px); } }
   @keyframes ease-open { from { opacity: 0; translate: 0 -6px; } to { opacity: 1; translate: 0 0; } }
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://featherly.photos/#org",
+   "name": "Isolvex Group",
+   "url": "https://featherly.photos"
+  },
+  {
+   "@type": "MobileApplication",
+   "@id": "https://featherly.photos/#app",
+   "name": "Featherly: Photo Cleaner",
+   "alternateName": "Featherly",
+   "description": "Limpia tu carrete en sesiones cortas: izquierda para eliminar, derecha para conservar, un mazo por mes y el espacio que recuperas tras cada limpieza.",
+   "inLanguage": "es",
+   "operatingSystem": "iOS 17 or later",
+   "applicationCategory": "UtilitiesApplication",
+   "url": "https://featherly.photos/es/",
+   "downloadUrl": "https://apps.apple.com/app/id6842005652",
+   "installUrl": "https://apps.apple.com/app/id6842005652",
+   "image": "https://featherly.photos/apple-touch-icon.png",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR",
+    "description": "Hasta 50 eliminaciones al día. Conservar fotos es siempre ilimitado."
+   },
+   "author": {
+    "@id": "https://featherly.photos/#org"
+   },
+   "publisher": {
+    "@id": "https://featherly.photos/#org"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "es",
+   "url": "https://featherly.photos/es/",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "¿Featherly sube mis fotos?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Featherly funciona por completo en tu iPhone, sin anuncios ni rastreadores. La cuenta es opcional."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Adónde van las fotos eliminadas?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A Eliminado, en la app Fotos, donde puedes recuperarlas durante 30 días."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Cuántas fotos puedo eliminar gratis?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Hasta 50 al día. Conservar fotos es siempre ilimitado, y Featherly Pro quita el límite."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Eliminar fotos las borra de iCloud?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sí, si Fotos en iCloud está activado: la foto desaparece también de tus otros dispositivos y se queda en Eliminado durante 30 días."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿En qué iPhone funciona?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "En cualquier iPhone con iOS 17 o posterior."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Cómo cancelo el plan Pro?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "En los ajustes de tu cuenta del App Store, al menos 24 horas antes de que acabe el periodo."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <!-- type: software
@@ -804,6 +924,8 @@
       <div class="nav__item"><a class="nav__link" href="#bin">Papelera</a></div>
       <div class="nav__item"><a class="nav__link" href="#streak">Rachas</a></div>
       <div class="nav__item"><a class="nav__link" href="#faq">Preguntas</a></div>
+      <!-- the footer's language list again, at the foot of the phone menu only; tools/site-i18n/build.py writes both -->
+      <nav class="langs nav__langs" translate="no" aria-label="Idioma"><a href="../" hreflang="en" lang="en">English</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../it/" hreflang="it" lang="it">Italiano</a><a href="../es/" hreflang="es" lang="es" aria-current="true">Español</a><a href="../nl/" hreflang="nl" lang="nl">Nederlands</a><a href="../pl/" hreflang="pl" lang="pl">Polski</a><a href="../ro/" hreflang="ro" lang="ro">Română</a></nav>
     </nav>
     <div class="nav__actions">
       <a class="nav__link" href="support.html">Soporte</a>
@@ -815,7 +937,7 @@
   </div>
 </header>
 
-<main id="top">
+<main id="top" tabindex="-1">
   <section class="hero hero--centred hero--dark ground-inverse" data-enter="off" aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
@@ -827,8 +949,10 @@
       </div>
       <div class="hero__window">
         <div class="hero__phones">
-          <div class="device device--back" data-rate=".1" aria-hidden="true"><div class="device__screen"><img loading="lazy" src="../img/screen-home-560.webp" srcset="../img/screen-home-240.webp 240w, ../img/screen-home-400.webp 400w, ../img/screen-home-560.webp 560w" sizes="(max-width: 639px) 200px, 280px" width="560" height="1217" alt=""></div></div>
-          <div class="device device--side" data-rate=".14" aria-hidden="true"><div class="device__screen"><img src="../img/screen-medals-560.webp" srcset="../img/screen-medals-240.webp 240w, ../img/screen-medals-400.webp 400w, ../img/screen-medals-560.webp 560w" sizes="270px" width="560" height="1217" alt="" loading="lazy"></div></div>
+          <!-- the two side phones are display:none on a phone (back under 640px, side under 1024px), and system.js turns
+               lazy pictures eager after load, so a <source> with an empty 1px GIF for those widths keeps them from downloading -->
+          <div class="device device--back" data-rate=".1" aria-hidden="true"><div class="device__screen"><picture><source media="(max-width: 639px)" srcset="../img/blank.gif"><img loading="lazy" src="../img/screen-home-560.webp" srcset="../img/screen-home-240.webp 240w, ../img/screen-home-400.webp 400w, ../img/screen-home-560.webp 560w" sizes="280px" width="560" height="1217" alt=""></picture></div></div>
+          <div class="device device--side" data-rate=".14" aria-hidden="true"><div class="device__screen"><picture><source media="(max-width: 1023px)" srcset="../img/blank.gif"><img src="../img/screen-medals-560.webp" srcset="../img/screen-medals-240.webp 240w, ../img/screen-medals-400.webp 400w, ../img/screen-medals-560.webp 560w" sizes="270px" width="560" height="1217" alt="" loading="lazy"></picture></div></div>
           <div class="device device--front" data-rate=".2"><div class="device__screen">
             <div class="swipe" data-swipe-demo>
               <div class="swipe__ambient" aria-hidden="true" style="--amb: url(../img/glow-concert.webp)"></div>
@@ -1117,7 +1241,7 @@
 <script src="../js/near.js"></script>
 <script type="module" src="../assets/system.js"></script>
 <script type="module" src="../assets/motion/motion.js"></script>
-<script type="module" src="../assets/layout/layout.js"></script>
+<!-- no assets/layout/layout.js: none of its hooks (data-ly-*, .ly-collage, .ly-spot, .ly-play) are on the site, and it pulled in ui.js (55 KB together) -->
 <script type="module" src="../js/swipe-demo.js"></script>
 <script type="module" src="../js/hero-parallax.js"></script>
 <script type="module" src="../js/feats.js"></script>

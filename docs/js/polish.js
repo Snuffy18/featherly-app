@@ -5,7 +5,43 @@
    screen, one after another. Skipped under reduced motion and in the checker's shots (the head script
    then never sets html.rv-js), and the head script shows everything if this file never runs. */
 
+import { t } from './i18n.js';
+
 window.__rv = true;
+/* the kit's menu names each group's expand button in English ("Show Decks links", assets/system.js, which
+   runs before this file); on a translated page it is said again in the page's language */
+document.querySelectorAll('.nav__expand').forEach((b) => {
+  const label = b.parentElement.querySelector('.nav__link')?.textContent.trim();
+  if (label) b.setAttribute('aria-label', t('Show {label} links', { label }));
+});
+/* the phone menu sheet covers the page, so while it is open the page behind it is inert: VoiceOver's
+   swipes and Tab stay in the header (the logo, the sheet, its actions, the close button) and never
+   read the hidden hero underneath. The kit (assets/system.js) owns opening and closing and says so on
+   the menu button's aria-expanded; this only follows it. Each element's own inert is put back on close
+   (the kit's phone action bar sets its own while hidden). */
+const menuBtn = document.querySelector('.nav .nav__toggle');
+const header = menuBtn?.closest('.nav');
+if (menuBtn && header) {
+  // the header is a direct child of <body> on every page; everything else beside it goes inert
+  const behind = () => [...document.body.children].filter((el) => el !== header && !el.contains(header) && !/^(SCRIPT|LINK|STYLE)$/.test(el.tagName));
+  const was = new Map();
+  const follow = () => {
+    const open = menuBtn.getAttribute('aria-expanded') === 'true';
+    if (open) {
+      for (const el of behind()) if (!was.has(el)) { was.set(el, el.inert); el.inert = true; }
+    } else {
+      for (const [el, v] of was) el.inert = v;
+      was.clear();
+      // Escape already hands focus back to the menu button (the kit). If focus is left on a control of
+      // the sheet that is now hidden (a group's expand button), it goes there too, not to the page's top.
+      // A tapped link keeps it: an #anchor's jump starts the next Tab at its section.
+      const a = document.activeElement;
+      if (a && a !== menuBtn && a.tagName !== 'A' && header.contains(a) && !a.getClientRects().length) menuBtn.focus();
+    }
+  };
+  new MutationObserver(follow).observe(menuBtn, { attributes: true, attributeFilter: ['aria-expanded'] });
+  follow();
+}
 /* iOS Safari shows :active on a tapped link or button only when a touch listener exists: without this no press shows on iPhone */
 addEventListener('touchstart', () => {}, { passive: true });
 const html = document.documentElement;

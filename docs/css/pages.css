@@ -3,6 +3,23 @@
   .nav__logo img { width: 28px; height: 28px; border-radius: 7px; flex: none; }
   @media (max-width: 639px) { .pill > .muted { display: none; } }
   @media (max-width: 359px) { .nav__bar .nav__logo { font-size: 0; gap: 0; } }
+  /* an iPhone on its side: the gutters grow to the camera housing's and the rounded corners' insets, so
+     the logo, the menu sheet, its Download row and every heading keep clear of them (the insets are 0
+     upright and on a computer, so nothing moves there). The kit's own ranges and base gutters. */
+  @media (max-width: 639px) { :root { --gut: max(24px, env(safe-area-inset-left), env(safe-area-inset-right)); } }
+  @media (min-width: 640px) and (max-width: 1023px) { :root { --gut: max(48px, env(safe-area-inset-left), env(safe-area-inset-right)); } }
+  /* the phone menu on a short screen (an iPhone on its side): 44px rows, and Download and Support side by
+     side in one row at the foot, so most links show at once; the sheet scrolls to the rest */
+  @media (max-width: 1023px) and (max-height: 500px) {
+    .nav.is-open .nav__links { padding-bottom: calc(var(--btn-h) + 3 * var(--s-3) + env(safe-area-inset-bottom)); overscroll-behavior: contain; }
+    .nav.is-open .nav__link, .nav.is-open .nav__expand { height: 44px; }
+    .nav.is-open .nav__link { font-size: 17px; }
+    .nav.is-open .nav__actions { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding-top: var(--s-3); padding-bottom: calc(var(--s-3) + env(safe-area-inset-bottom)); }
+    .nav.is-open .nav__actions .btn { height: var(--btn-h); }
+    .nav.is-open .nav__actions .nav__link { padding-inline: var(--s-4); }
+  }
+  /* the skip link's target takes focus (tabindex="-1", so the next Tab starts in the page) without a ring */
+  main[tabindex="-1"]:focus { outline: none; }
   /* the App Store listing, as the store sets it */
   .listing { display: grid; grid-template-columns: 64px 1fr; gap: var(--s-4); align-items: center; margin-top: var(--s-4); padding: var(--s-5); border-radius: var(--r-lg); background: var(--p-surface); }
   .listing img { width: 64px; height: 64px; border-radius: 14px; }
@@ -76,6 +93,10 @@
   .langs a { color: inherit; opacity: .6; text-decoration: none; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; transition: opacity var(--t-hover) var(--e-out); }
   .langs a[aria-current] { opacity: 1; }
   @media (hover: hover) and (pointer: fine) { .langs a:hover { opacity: 1; text-decoration: underline; } }
+  /* the same list at the foot of the phone menu, under its last row (the bar on a wide screen, and the
+     no-script row of words, leave it out); it wraps, so eight names fit 320px in rows of 44px */
+  .nav__langs { display: none; }
+  @media (max-width: 1023px) { .nav.is-open .nav__langs { display: flex; gap: 0 16px; padding-top: var(--s-3); font-size: var(--t-body); } }
   @media (prefers-reduced-motion: no-preference) {
     .credits[open] > :not(summary) { animation: ease-open var(--t-open) var(--e-out); }
   }
@@ -141,6 +162,7 @@ main > section.doc-hero, main > section.doc { min-height: 0 !important; height: 
   .nav.is-open .nav__item:nth-child(2) { animation-delay: 30ms; } .nav.is-open .nav__item:nth-child(3) { animation-delay: 60ms; }
   .nav.is-open .nav__item:nth-child(4) { animation-delay: 90ms; } .nav.is-open .nav__item:nth-child(n+5) { animation-delay: 120ms; }
   .nav.is-open .nav__item.is-expanded .nav__menu { animation: ease-open var(--t-open) var(--e-out); }
+  .nav.is-open .nav__langs { animation: ease-open var(--t-open) var(--e-out) 150ms backwards; }
 }
 /* 404: two ways on */
 .lost { display: flex; flex-wrap: wrap; gap: var(--s-3); }
