@@ -4,7 +4,7 @@
 
 ## Key facts
 
-- Platform: iPhone, iOS 17 or later. Download: https://apps.apple.com/app/id6842005652
+- Platform: iPhone, iOS 17 or later. Coming soon to the App Store (not available to download yet)
 - Who it is for: iPhone owners with a full camera roll who want to clean it in short sessions instead of one long sitting.
 - How it works: swipe left to delete a photo, right to keep it. Deleted photos go to Recently Deleted in the Photos app, where they can be restored for 30 days. With iCloud Photos on, a deleted photo is also removed from the user's other devices.
 - Free: up to 50 deletions a day. Keeping photos is always unlimited.
