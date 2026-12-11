@@ -19,6 +19,14 @@
 - [Privacy policy](https://featherly.photos/privacy.html)
 - [Terms of use](https://featherly.photos/terms.html)
 
+## Guides (English)
+
+- [Guides](https://featherly.photos/guides/): plain answers to common iPhone photo and storage questions
+- [Why didn't my iPhone storage go down after deleting photos?](https://featherly.photos/guides/why-iphone-storage-did-not-go-down.html): Recently Deleted keeps photos for 30 days; how to empty it, and what iCloud Photos changes
+- [How do I delete photos from my iPhone but keep them in iCloud?](https://featherly.photos/guides/delete-photos-from-iphone-not-icloud.html): why a deletion with iCloud Photos on reaches every device, and three ways to free space without losing it
+- [How to clean up thousands of photos on your iPhone](https://featherly.photos/guides/clean-up-thousands-of-photos.html): one month at a time, in short sessions, starting with screenshots, bursts and videos
+- [How to free up iPhone storage: what's taking up space](https://featherly.photos/guides/free-up-iphone-storage-photos.html): reading iPhone Storage, then videos, screenshots, duplicates, Optimize iPhone Storage and Recently Deleted
+
 ## Home page in other languages
 
 - [Deutsch](https://featherly.photos/de/)
