@@ -636,6 +636,25 @@
   /* footer columns may shrink: a long word in another language (Confidențialitate) hyphenates instead of widening the page */
   @media (max-width: 379px) { .closing__cta .btn--xl { white-space: normal; text-align: center; height: auto; min-height: 56px; padding-block: 12px; line-height: 1.2; } }
   .footer__col { min-width: 0; } .footer__col :is(h3, a) { overflow-wrap: break-word; hyphens: auto; }
+  /* a phone: the footer's link groups each take one row, the group's name beside its links, and the
+     legal block closes up; every link stays a 44px target */
+  @media (max-width: 639px) {
+    .closing__links { gap: 20px; }
+    .closing__links > .grid { row-gap: 0; }
+    .closing__links > .grid > .span-4 { gap: 6px; margin-bottom: 16px; }
+    .closing__links .footer__brand { font-size: 26px; gap: 12px; }
+    .closing__links .footer__brand img { width: 30px; height: 30px; border-radius: 7px; }
+    .closing__links .footer__lede { font: 400 var(--t-body)/1.5 var(--font-text); letter-spacing: 0; color: var(--muted); }
+    .closing__links .footer__col { grid-column: 1 / -1; display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: start;
+      border-top: 1px solid var(--line); }
+    .closing__links .footer__col:last-child { border-bottom: 1px solid var(--line); }
+    .footer .closing__links .footer__col h3 { margin: 0; min-height: 44px; display: flex; align-items: center; }
+    .closing__links .footer__col ul { display: flex; flex-wrap: wrap; gap: 0 16px; font-size: var(--t-body); }
+    .closing__links .footer__legal { padding-top: 0; border-top: 0; gap: 0 20px; }
+    .closing__links .footer__legal > span { order: 2; display: flex; align-items: center; min-height: 44px; }
+    .closing__links .footer__legal > .langs { order: 1; flex-basis: 100%; gap: 0 16px; }
+    .closing__links .footer__legal > .credits { order: 3; }
+  }
   /* the language list in the footer: the page's own language in full ink */
   .langs { display: flex; flex-wrap: wrap; gap: 4px 14px; }
   .langs a { color: inherit; opacity: .6; text-decoration: none; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; transition: opacity var(--t-hover) var(--e-out); }
