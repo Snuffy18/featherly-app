@@ -3,6 +3,8 @@
    starts again. It plays only while the plans are on screen, rests 0.7 s before its first round, and
    stops from its pause button or in a hidden tab. With no script, in the checker's headless shots or
    under reduced motion both meters rest full, as the markup writes them. */
+import { t } from './i18n.js';
+
 
 const meters = [...document.querySelectorAll('[data-pmeter]')];
 const html = document.documentElement;
@@ -62,7 +64,7 @@ if (meters.length && !matchMedia('(prefers-reduced-motion: reduce)').matches && 
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'loop-pause';
-  const show = () => { btn.innerHTML = paused ? PLAY : PAUSE; btn.setAttribute('aria-label', `${paused ? 'Play' : 'Pause'} the meters`); };
+  const show = () => { btn.innerHTML = paused ? PLAY : PAUSE; btn.setAttribute('aria-label', paused ? t('Play the meters') : t('Pause the meters')); };
   btn.addEventListener('click', () => { paused = !paused; show(); });
   show();
   (meters[meters.length - 1].closest('.card--plan') || card).append(btn);

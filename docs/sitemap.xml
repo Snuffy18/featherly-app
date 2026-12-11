@@ -1,7 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://featherly.photos/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://featherly.photos/support.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://featherly.photos/privacy.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://featherly.photos/terms.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://featherly.photos/</loc></url>
+  <url><loc>https://featherly.photos/de/</loc></url>
+  <url><loc>https://featherly.photos/fr/</loc></url>
+  <url><loc>https://featherly.photos/it/</loc></url>
+  <url><loc>https://featherly.photos/es/</loc></url>
+  <url><loc>https://featherly.photos/nl/</loc></url>
+  <url><loc>https://featherly.photos/pl/</loc></url>
+  <url><loc>https://featherly.photos/ro/</loc></url>
+  <url><loc>https://featherly.photos/support.html</loc></url>
+  <url><loc>https://featherly.photos/de/support.html</loc></url>
+  <url><loc>https://featherly.photos/fr/support.html</loc></url>
+  <url><loc>https://featherly.photos/it/support.html</loc></url>
+  <url><loc>https://featherly.photos/es/support.html</loc></url>
+  <url><loc>https://featherly.photos/nl/support.html</loc></url>
+  <url><loc>https://featherly.photos/pl/support.html</loc></url>
+  <url><loc>https://featherly.photos/ro/support.html</loc></url>
+  <url><loc>https://featherly.photos/privacy.html</loc></url>
+  <url><loc>https://featherly.photos/terms.html</loc></url>
 </urlset>

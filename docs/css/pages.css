@@ -49,6 +49,14 @@
   /* the credits line: underlined on hover, its list eases open */
   .credits summary { cursor: pointer; text-underline-offset: 3px; transition: color var(--t-hover) var(--e-out); }
   @media (hover: hover) and (pointer: fine) { .credits summary:hover { text-decoration: underline; } }
+  /* footer columns may shrink: a long word in another language (Confidențialitate) hyphenates instead of widening the page */
+  @media (max-width: 379px) { .closing__cta .btn--xl { white-space: normal; text-align: center; height: auto; min-height: 56px; padding-block: 12px; line-height: 1.2; } }
+  .footer__col { min-width: 0; } .footer__col :is(h3, a) { overflow-wrap: break-word; hyphens: auto; }
+  /* the language list in the footer: the page's own language in full ink */
+  .langs { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .langs a { color: inherit; opacity: .6; text-decoration: none; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; transition: opacity var(--t-hover) var(--e-out); }
+  .langs a[aria-current] { opacity: 1; }
+  @media (hover: hover) and (pointer: fine) { .langs a:hover { opacity: 1; text-decoration: underline; } }
   @media (prefers-reduced-motion: no-preference) {
     .credits[open] > :not(summary) { animation: ease-open var(--t-open) var(--e-out); }
   }

@@ -3,12 +3,13 @@
    Decks: the next month's Up next deck is dealt to the front. Freed: the app icon tries on the icons that
    feathers unlock.
 
-   One card moves at a time. On a desktop the Swipe card plays by itself, while Decks and Freed play
-   only while the pointer or focus rests on them. On a phone the card most on screen plays. Nothing plays
-   while the hero's own swipe phone is on screen, in a hidden tab or after the pause button. Every change
-   takes 300 ms or so, and each card rests at least 0.7 s after it is allowed to move before its first
-   change, so it is never seen to start because the page scrolled. With no script, in the checker's
+   Visitors give these cards a few seconds, so each shows its idea at once: a swipe every 1.2 s (the
+   three moves in under 4 s), a new deck every 1.1 s, the icon strip running. On a desktop all three
+   play while on screen; on a phone the card most on screen plays. Nothing plays while the hero's own
+   swipe phone is on screen, in a hidden tab or after the pause button. Each card rests 0.25 s after it
+   may move before its first change, so it is never seen to start because the page scrolled. With no script, in the checker's
    headless shots or under reduced motion each card rests on the still written in its markup. */
+import { base, t } from './i18n.js';
 
 const sec = document.querySelector('.feats');
 const html = document.documentElement;
@@ -36,14 +37,14 @@ if (sec && !reduced && !html.classList.contains('is-shot')) {
     const PHOTOS = ['venice', 'latte', 'lake', 'tram', 'forest', 'pasta', 'cat', 'beach', 'concert'];
     const MOVES = ['del', 'fav', 'keep'];
     let i = 0, m = 0, onB = false;
-    const src = (k) => `img/photo-${PHOTOS[k % PHOTOS.length]}-480.webp`;
+    const src = (k) => `${base}img/photo-${PHOTOS[k % PHOTOS.length]}-480.webp`;
 
     // from the written still (leaning to delete) to the photo at rest
     stage.classList.remove('is-still-del');
     key.del.classList.remove('is-on');
 
     return {
-      card, auto: true, rest: 1500,
+      card, auto: true, rest: 650,
       async step() {
         const move = MOVES[m % MOVES.length];
         // the lean: 0.42 s, with the screen's colour, the word and the lit button and gesture
@@ -52,13 +53,13 @@ if (sec && !reduced && !html.classList.contains('is-shot')) {
         ghost.style.opacity = '0';
         key[move].classList.add('is-on');
         if (move !== 'fav') { wash[move].style.opacity = '1'; label[move].style.opacity = '1'; }
-        await wait(180);
+        await wait(110);
         act[move].classList.add('is-hot');
-        await wait(400);
+        await wait(240);
         // let go: the card fades where it is while the next grows in from 94%, as in the app
         const gone = top;
         gone.style.opacity = '0';
-        under.style.transition = 'transform .3s cubic-bezier(.2,.8,.2,1), opacity .3s cubic-bezier(.2,.8,.2,1)';
+        under.style.transition = 'transform .22s cubic-bezier(.23,1,.32,1), opacity .22s cubic-bezier(.23,1,.32,1)';
         under.classList.remove('is-under');
         top = under; under = gone;
         i += 1;
@@ -69,7 +70,7 @@ if (sec && !reduced && !html.classList.contains('is-shot')) {
         act[move].classList.remove('is-hot');
         key[move].classList.remove('is-on');
         ghost.style.opacity = '';
-        await wait(320);
+        await wait(220);
         // the card that left goes back under the deck with the photo after next, out of sight
         under.classList.add('is-still', 'is-under');
         under.style.transform = '';
@@ -88,12 +89,12 @@ if (sec && !reduced && !html.classList.contains('is-shot')) {
   function decksLoop(card) {
     const decks = [...card.querySelectorAll('.fdeck')];
     return {
-      card, auto: false, rest: 1400,
+      card, auto: true, rest: 900,
       async step() {
         const front = decks.find((d) => d.dataset.pos === '0');
         front.dataset.pos = 'out';
         for (const d of decks) if (d !== front) d.dataset.pos = String(Number(d.dataset.pos) - 1);
-        await wait(340);
+        await wait(240);
         front.classList.add('is-still');
         front.dataset.pos = '3';
         await next();
@@ -154,7 +155,7 @@ if (sec && !reduced && !html.classList.contains('is-shot')) {
     for (;;) {
       if (!allowed(L)) { L.since = 0; await wait(200); continue; }
       if (!L.since) L.since = performance.now();
-      if (performance.now() - L.since < 700) { await wait(100); continue; }
+      if (performance.now() - L.since < 250) { await wait(50); continue; }
       await L.step();
       await wait(L.rest);
     }
@@ -175,7 +176,7 @@ if (sec && !reduced && !html.classList.contains('is-shot')) {
   });
   function show(b) {
     b.innerHTML = paused ? PLAY : PAUSE;
-    b.setAttribute('aria-label', `${paused ? 'Play' : 'Pause'} the animations`);
+    b.setAttribute('aria-label', paused ? t('Play the animations') : t('Pause the animations'));
   }
   buttons.forEach(show);
 }

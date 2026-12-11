@@ -5,6 +5,8 @@
    or taps a button; six seconds after the last touch the play resumes. It pauses off screen, in a hidden
    tab and from its pause button, and does not play at all under reduced motion. */
 
+import { base, t, date as fmtDate, num } from './i18n.js';
+
 const root = document.querySelector('.swipe[data-swipe-demo]');
 
 if (root) {
@@ -27,13 +29,13 @@ if (root) {
   const status = document.querySelector('[data-swipe-status]');
 
   const PHOTOS = [
-    { n: 'concert', alt: 'A crowd at a concert under stage lights', date: '12 Dec 2026', mb: 3.2 },
-    { n: 'beach', alt: 'A beach at sunset', date: '9 Dec 2026', mb: 2.6 },
-    { n: 'venice', alt: 'A canal in Venice', date: '7 Dec 2026', mb: 4.1 },
-    { n: 'tram', alt: 'A yellow tram in Lisbon', date: '5 Dec 2026', mb: 2.9 },
-    { n: 'latte', alt: 'Latte art in a cup', date: '4 Dec 2026', mb: 1.8 },
-    { n: 'forest', alt: 'An autumn forest', date: '2 Dec 2026', mb: 3.6 },
-    { n: 'cat', alt: 'A cat at a window', date: '1 Dec 2026', mb: 2.2 },
+    { n: 'concert', alt: t('A crowd at a concert under stage lights'), date: '2026-12-12', mb: 3.2 },
+    { n: 'beach', alt: t('A beach at sunset'), date: '2026-12-09', mb: 2.6 },
+    { n: 'venice', alt: t('A canal in Venice'), date: '2026-12-07', mb: 4.1 },
+    { n: 'tram', alt: t('A yellow tram in Lisbon'), date: '2026-12-05', mb: 2.9 },
+    { n: 'latte', alt: t('Latte art in a cup'), date: '2026-12-04', mb: 1.8 },
+    { n: 'forest', alt: t('An autumn forest'), date: '2026-12-02', mb: 3.6 },
+    { n: 'cat', alt: t('A cat at a window'), date: '2026-12-01', mb: 2.2 },
   ];
   const TOTAL = 27, START_DONE = 11;
   const LEAN = 12;          // degrees of lean across the card's full width (about 4.5° at the release line)
@@ -50,8 +52,8 @@ if (root) {
   const photo = (k) => PHOTOS[((k % PHOTOS.length) + PHOTOS.length) % PHOTOS.length];
   function show(card, k) {
     const p = photo(k), img = card.querySelector('img');
-    img.srcset = `img/photo-${p.n}-300.webp 300w, img/photo-${p.n}-480.webp 480w`;
-    img.src = `img/photo-${p.n}-480.webp`;
+    img.srcset = `${base}img/photo-${p.n}-300.webp 300w, ${base}img/photo-${p.n}-480.webp 480w`;
+    img.src = `${base}img/photo-${p.n}-480.webp`;
     img.alt = p.alt;
   }
   // only the next two photos are fetched ahead, not the whole set: the first screen stays light
@@ -61,16 +63,16 @@ if (root) {
       const n = photo(k).n;
       if (fetched.has(n)) continue;
       fetched.add(n);
-      const im = new Image(); im.src = `img/photo-${n}-${innerWidth < 640 ? 300 : 480}.webp`;
-      const g = new Image(); g.src = `img/glow-${n}.webp`;
+      const im = new Image(); im.src = `${base}img/photo-${n}-${innerWidth < 640 ? 300 : 480}.webp`;
+      const g = new Image(); g.src = `${base}img/glow-${n}.webp`;
     }
   }
   function head() {
     const p = photo(i);
-    date.textContent = p.date;
-    size.textContent = `${p.mb.toFixed(1)} MB`;
+    date.textContent = fmtDate(p.date);
+    size.textContent = `${p.mb.toFixed(1)} MB`; // inside the app screen, which is English
     size.classList.toggle('is-big', p.mb >= 100);
-    ambient.style.setProperty('--amb', `url(img/glow-${p.n}.webp)`);
+    ambient.style.setProperty('--amb', `url(${base}img/glow-${p.n}.webp)`);
     bar.style.transform = `scaleX(${done / TOTAL})`;
     bin.classList.toggle('is-on', binned > 0);
     badge.textContent = String(binned);
@@ -106,10 +108,10 @@ if (root) {
     lean(0);
     i += 1; done = done >= TOTAL - 1 ? START_DONE : done + 1;
     if (dir < 0) { binned += 1; freed += p.mb; }
-    undoImg.src = `img/photo-${p.n}-300.webp`;
+    undoImg.src = `${base}img/photo-${p.n}-300.webp`;
     act.undo.classList.add('is-on');
     head();
-    status.textContent = `${dir < 0 ? 'Moved to the bin' : 'Kept'}. ${binned} in the bin, ${freed.toFixed(1)} MB to free.`;
+    status.textContent = `${dir < 0 ? t('Moved to the bin') : t('Kept')}. ${t('{n} in the bin, {mb} MB to free.', { n: binned, mb: num(freed) })}`;
     await wait(reduced() ? 60 : COMMIT_MS);
     // the card that left goes back under the deck with the photo after next, out of sight
     under.classList.add('is-still');
@@ -236,7 +238,7 @@ if (root) {
     btn.className = 'loop-pause swipe__pause';
     const showBtn = () => {
       btn.innerHTML = paused ? PLAY : PAUSE;
-      btn.setAttribute('aria-label', `${paused ? 'Play' : 'Pause'} animation`);
+      btn.setAttribute('aria-label', paused ? t('Play animation') : t('Pause animation'));
       btn.classList.toggle('is-paused', paused);
     };
     showBtn();

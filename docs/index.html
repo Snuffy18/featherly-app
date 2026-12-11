@@ -6,6 +6,7 @@
 <title>Featherly: swipe photo cleaner for iPhone</title>
 <meta name="description" content="Clean your camera roll in short sessions: left to delete, right to keep, one deck per month, and the space you got back after every cleanup.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
 <meta property="og:title" content="Featherly: swipe photo cleaner for iPhone">
 <meta property="og:description" content="Left to delete, right to keep, one deck per month, and the space you got back after every cleanup.">
 <meta property="og:image" content="https://featherly.photos/share.jpg">
@@ -14,6 +15,15 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://featherly.photos/">
+<link rel="alternate" hreflang="en" href="https://featherly.photos/">
+<link rel="alternate" hreflang="de" href="https://featherly.photos/de/">
+<link rel="alternate" hreflang="fr" href="https://featherly.photos/fr/">
+<link rel="alternate" hreflang="it" href="https://featherly.photos/it/">
+<link rel="alternate" hreflang="es" href="https://featherly.photos/es/">
+<link rel="alternate" hreflang="nl" href="https://featherly.photos/nl/">
+<link rel="alternate" hreflang="pl" href="https://featherly.photos/pl/">
+<link rel="alternate" hreflang="ro" href="https://featherly.photos/ro/">
+<link rel="alternate" hreflang="x-default" href="https://featherly.photos/">
 <meta name="apple-itunes-app" content="app-id=6842005652">
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
@@ -246,21 +256,21 @@
   .fswipe { position: relative; display: grid; justify-items: center; gap: 22px; padding: 28px 0 4px; --sw: 280px; }
   .fswipe__glow { position: absolute; inset: -12% -30%; pointer-events: none; opacity: .5; filter: blur(44px) saturate(1.4);
     -webkit-mask-image: radial-gradient(closest-side, #000 35%, transparent); mask-image: radial-gradient(closest-side, #000 35%, transparent); }
-  .fswipe__glow img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .3s ease-out; }
+  .fswipe__glow img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .24s cubic-bezier(.23,1,.32,1); }
   .fswipe__glow img:first-child { opacity: 1; }
   .fswipe__glow.is-b img:first-child { opacity: 0; } .fswipe__glow.is-b img:last-child { opacity: 1; }
-  .fswipe__wash { position: absolute; inset: -15% -40%; pointer-events: none; opacity: 0; transition: opacity .24s ease-out;
+  .fswipe__wash { position: absolute; inset: -15% -40%; pointer-events: none; opacity: 0; transition: opacity .16s cubic-bezier(.23,1,.32,1);
     -webkit-mask-image: radial-gradient(closest-side, #000 25%, transparent); mask-image: radial-gradient(closest-side, #000 25%, transparent); }
   .fswipe__wash--del { background: #8a2a24; } .fswipe__wash--keep { background: #2a6b44; }
   .fswipe__stack { position: relative; width: var(--sw); aspect-ratio: 3 / 4; container-type: inline-size; }
   .fswipe__ghost { position: absolute; top: -18px; left: 9%; right: 9%; height: 30%; border-radius: 6.4cqw; background: #26262a; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); transition: opacity .2s; }
   .fswipe__card { position: absolute; inset: 0; z-index: 2; border-radius: 6.6cqw; overflow: hidden; background: #2a2a2d; transform-origin: 50% 60%;
     box-shadow: 0 2px 0 rgba(255,255,255,.04) inset, 0 28px 56px -18px rgba(0,0,0,.75);
-    transition: transform .36s cubic-bezier(.3,.7,.25,1), opacity .24s ease-out; }
+    transition: transform .26s cubic-bezier(.23,1,.32,1), opacity .18s cubic-bezier(.23,1,.32,1); }
   .fswipe__card img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .24s var(--ease, ease); }
-  .fswipe__card.is-under { z-index: 1; opacity: 0; transform: scale(.94); transition: transform .3s cubic-bezier(.2,.8,.2,1), opacity .3s cubic-bezier(.2,.8,.2,1); }
+  .fswipe__card.is-under { z-index: 1; opacity: 0; transform: scale(.94); transition: transform .22s cubic-bezier(.23,1,.32,1), opacity .22s cubic-bezier(.23,1,.32,1); }
   .fswipe__card.is-still { transition: none; }
-  .fswipe__label { position: absolute; z-index: 1; top: 30%; display: grid; justify-items: center; gap: 2.5cqw; opacity: 0; transition: opacity .2s ease-out;
+  .fswipe__label { position: absolute; z-index: 1; top: 30%; display: grid; justify-items: center; gap: 2.5cqw; opacity: 0; transition: opacity .14s cubic-bezier(.23,1,.32,1);
     font: 900 11cqw/1 ui-rounded, "SF Pro Rounded", var(--font-display); letter-spacing: .02em; }
   .fswipe__label svg { width: 13cqw; height: 13cqw; }
   .fswipe__label--del { right: -14%; width: 52%; color: #ff5a50; }
@@ -288,12 +298,12 @@
   .fdeck { position: absolute; top: 44px; left: 50%; margin-left: calc(var(--w) / -2); width: var(--w); aspect-ratio: 340 / 290; container-type: inline-size; overflow: hidden; isolation: isolate;
     border-radius: 28px; color: #fff;
     box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 30px 60px -24px rgba(0,0,0,.8);
-    transform-origin: 50% 0; transition: transform .3s cubic-bezier(.2,.8,.2,1), opacity .3s cubic-bezier(.2,.8,.2,1), filter .3s; }
+    transform-origin: 50% 0; transition: transform .24s cubic-bezier(.23,1,.32,1), opacity .24s cubic-bezier(.23,1,.32,1), filter .24s; }
   .section:not(.is-near) .fdeck::before, .section:not(.is-near) .fmarq__row span { background-image: none !important; }
   .fdeck::before { content: ""; position: absolute; inset: -25%; z-index: -1; background: var(--deck) center / cover no-repeat; filter: blur(26px) brightness(.46) saturate(1.3); }
   .fdeck--shots::before { filter: blur(26px) brightness(.4) saturate(1.1); }
   /* only the front deck shows its face; the ones behind show their top edge, and their face comes up as they come forward */
-  .fdeck__in { transition: opacity .3s cubic-bezier(.2,.8,.2,1), visibility .3s; }
+  .fdeck__in { transition: opacity .24s cubic-bezier(.23,1,.32,1), visibility .24s; }
   .fdeck:not([data-pos="0"]) .fdeck__in { opacity: 0; visibility: hidden; }
   .fdeck[data-pos="out"] .fdeck__in { opacity: 1; visibility: visible; transition: none; }
   .fdeck__in { display: grid; justify-items: center; padding: 6cqw 6cqw 6.5cqw; }
@@ -308,7 +318,7 @@
   .fdeck[data-pos="1"] { z-index: 3; transform: translateY(-18px) scale(.94); filter: brightness(.62); }
   .fdeck[data-pos="2"] { z-index: 2; transform: translateY(-34px) scale(.88); filter: brightness(.4); }
   .fdeck[data-pos="3"] { z-index: 1; transform: translateY(-48px) scale(.82); opacity: 0; }
-  .fdeck[data-pos="out"] { z-index: 5; transform: translateY(26px); opacity: 0; transition-duration: .2s; transition-timing-function: cubic-bezier(.23,1,.32,1); }
+  .fdeck[data-pos="out"] { z-index: 5; transform: translateY(26px); opacity: 0; transition-duration: .16s; transition-timing-function: cubic-bezier(.23,1,.32,1); }
   .fdeck.is-still { transition: none; }
 
   /* Freed: the real summary screen, centred, with the unlockable icons passing behind it */
@@ -420,9 +430,60 @@
   #bin .bask.is-off .ios-alert, #bin .bask.is-done .ios-alert { opacity: 0; transform: translate(-50%, -50%) scale(.9); transition: transform .2s cubic-bezier(.23,1,.32,1), opacity .16s cubic-bezier(.23,1,.32,1); }
   .bask__done { position: absolute; left: 50%; top: 50%; translate: -50% -50%; opacity: 0; transform: scale(.9); transition: opacity .24s, transform .3s cubic-bezier(.3,.7,.25,1); }
   .bask.is-done .bask__done { opacity: 1; transform: none; }
+  /* 2: Hold to delete, as in the app (HoldToDeleteButton.swift): a red capsule with halftone dots at its ends; held, a
+     lighter fill sweeps across in 0.8 s while it grows 5% and its glow swells, and the photos tremble harder as it fills.
+     Let go early and the fill drains back; a tap only shakes it and says to hold. Done, it reads "Deleting" and iOS asks.
+     js/bin-story.js drives the fill, the growth and the trembling frame by frame. */
+  .bfan { grid-template-rows: auto minmax(0, 1fr) auto auto; padding-bottom: 18px; }
+  .bfan__set { container-type: size; min-height: 0; }
+  .bfan__set > img, .bfan__mid { width: min(104px, 30cqw, 66cqh); }
+  .bfan__set > img { transition: transform .3s cubic-bezier(.23,1,.32,1), opacity .24s cubic-bezier(.23,1,.32,1), filter .3s cubic-bezier(.23,1,.32,1); }
+  .bfan__set.is-vanish > * { transform: scale(.4); filter: blur(4px); opacity: 0; transition: transform .4s cubic-bezier(.23,1,.32,1), filter .4s cubic-bezier(.23,1,.32,1), opacity .3s cubic-bezier(.23,1,.32,1); }
+  .bfan__set.is-vanish > :nth-child(2) { transition-delay: 20ms; } .bfan__set.is-vanish > :nth-child(3) { transition-delay: 40ms; }
+  .bfan__set.is-back > * { transition: none !important; transform: scale(.9); opacity: 0; }
+  .bfan__s, .bfan__gone { grid-row: 3; grid-column: 1; transition: opacity .2s cubic-bezier(.23,1,.32,1), transform .2s cubic-bezier(.23,1,.32,1); }
+  .bfan__gone { height: 28px; font-size: 13px; opacity: 0; transform: translateY(4px); }
+  .bfan.is-gone .bfan__s { opacity: 0; transform: translateY(-4px); } .bfan.is-gone .bfan__gone { opacity: 1; transform: none; }
+  .bhold__wrap { grid-row: 4; position: relative; width: 100%; max-width: 300px; margin-top: 12px; }
+  .bhold { position: relative; isolation: isolate; display: grid; place-items: center; width: 100%; height: 52px; margin: 0; padding: 0 18px; border: 0; border-radius: 99px;
+    background: none; color: #fff; font: 600 15px/1 var(--font-text); font-variant-numeric: tabular-nums; cursor: pointer;
+    user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+  .bhold:focus-visible { outline: 2px solid #f5f5f7; outline-offset: 3px; }
+  .bhold__glow { position: absolute; inset: 0; z-index: -2; border-radius: inherit; box-shadow: 0 6px 26px 2px rgba(255,59,48,.85); opacity: .4; }
+  .bhold__skin { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; background: #ff3b30 linear-gradient(180deg, rgba(255,255,255,.16), transparent 50%);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); }
+  .bhold__skin::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, rgba(255,255,255,.42) 0 1.05px, transparent 1.4px) 0 0 / 5.5px 5.5px;
+    -webkit-mask: linear-gradient(90deg, #000, transparent 40%, transparent 60%, #000); mask: linear-gradient(90deg, #000, transparent 40%, transparent 60%, #000); }
+  .bhold__fill { position: absolute; inset: 0; background: rgba(255,255,255,.22); transform-origin: 0 50%; transform: scaleX(0); }
+  .bhold__face, .bhold__done { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; transition: opacity .2s cubic-bezier(.23,1,.32,1), filter .2s cubic-bezier(.23,1,.32,1), transform .2s cubic-bezier(.23,1,.32,1); }
+  .bhold svg { width: 19px; height: 19px; flex: none; } .bhold__done svg { width: 15px; height: 15px; }
+  .bhold__done { gap: 7px; opacity: 0; filter: blur(4px); transform: scale(.9); }
+  .bhold.is-fired .bhold__face { opacity: 0; filter: blur(4px); transform: scale(.9); }
+  .bhold.is-fired .bhold__done { opacity: 1; filter: none; transform: none; }
+  [data-hold-label] { transition: opacity .2s cubic-bezier(.23,1,.32,1), filter .2s cubic-bezier(.23,1,.32,1); } [data-hold-label].is-swap { opacity: 0; filter: blur(3px); }
+  /* the tap's shake moves the button only (the hint stays put), on `translate` so it never fights the scale the script writes */
+  .bhold.is-shake { animation: bhold-shake .48s linear; }
+  @keyframes bhold-shake { 10% { translate: -9px 0; } 27% { translate: 8px 0; } 42% { translate: -5px 0; } 54% { translate: 3px 0; } to { translate: 0 0; } }
+  .bhold__hint { position: absolute; left: 50%; bottom: calc(100% + 10px); z-index: 2; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 13px 0 10px; border-radius: 99px;
+    background: #fff; color: #ff3b30; font: 600 13.5px/1 var(--font-text); white-space: nowrap; box-shadow: inset 0 0 0 1px rgba(255,59,48,.22), 0 8px 20px -6px rgba(255,59,48,.35);
+    translate: -50% 0; transform-origin: 50% 100%; opacity: 0; transform: scale(.85); pointer-events: none; transition: opacity .2s cubic-bezier(.23,1,.32,1), transform .25s cubic-bezier(.23,1,.32,1); }
+  .bhold__hint svg { width: 16px; height: 16px; }
+  .bhold__wrap.is-hint .bhold__hint { opacity: 1; transform: none; transition: opacity .2s cubic-bezier(.23,1,.32,1), transform .35s cubic-bezier(.34,1.4,.64,1); }
+  .bfan .bfan__ask { z-index: 5; top: 50%; width: min(250px, calc(100% - 16px)); transform: translate(-50%, -50%) scale(.92); opacity: 0; transition: transform .26s cubic-bezier(.23,1,.32,1), opacity .2s cubic-bezier(.23,1,.32,1); }
+  .bfan .bfan__ask.is-on { transform: translate(-50%, -50%); opacity: 1; }
+  .bfan::after { content: ""; position: absolute; inset: 0; z-index: 4; background: rgba(0,0,0,.45); opacity: 0; pointer-events: none; transition: opacity .2s cubic-bezier(.23,1,.32,1); }
+  .bfan.is-asking::after { opacity: 1; }
+  .ios-alert__acts button { padding: 11px 0; margin: 0; border: 0; border-radius: 0; background: none; color: #0a84ff; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background .15s; }
+  .ios-alert__acts button + button { border-left: 1px solid rgba(255,255,255,.14); color: #ff453a; font-weight: 600; }
+  .ios-alert__acts button:active { background: rgba(255,255,255,.12); }
+  .ios-alert__acts button:focus-visible { outline: 2px solid #f5f5f7; outline-offset: -4px; }
+  @media (hover: hover) and (pointer: fine) { .ios-alert__acts button:hover { background: rgba(255,255,255,.06); } }
+  @media (max-width: 639px) { .bfan { padding-top: 18px; padding-bottom: 14px; } .bhold { height: 48px; } #bin .bfan > .loop-pause { top: 12px; bottom: auto; } }
+  @media (max-width: 379px) { .bhold { font-size: 14px; padding: 0 14px; } .bhold__face { gap: 7px; } }
   @media (min-width: 640px) { #bin .bstep:not(.bswipe) > .loop-pause { display: none; } }
   @media (max-width: 639px) { .bswipe__card { width: min(160px, 50%); } .bfan__t { font-size: 17px; } .bfan__set > img, .bfan__mid { width: min(92px, 28%); } }
-  @media (prefers-reduced-motion: reduce) { #bin .bstep * { transition-duration: .01s !important; } }
+  @media (prefers-reduced-motion: reduce) { #bin .bstep * { transition-duration: .01s !important; }
+    #bin .bfan__set.is-vanish > * { transform: none; filter: none; transition: opacity .25s ease-out !important; } }
   @media (min-width: 640px) and (max-width: 1023px) { #bin { --h: 2; } }
   @media (min-width: 1024px) and (max-height: 820px) { #bin .panel { --p-h: 290px; } }
   /* 1024 to 1279: the three steps wrap two and one, so the band takes two screens and its panels fill them */
@@ -508,6 +569,14 @@
   /* the credits line: underlined on hover, its list eases open */
   .credits summary { cursor: pointer; text-underline-offset: 3px; transition: color var(--t-hover) var(--e-out); }
   @media (hover: hover) and (pointer: fine) { .credits summary:hover { text-decoration: underline; } }
+  /* footer columns may shrink: a long word in another language (Confidențialitate) hyphenates instead of widening the page */
+  @media (max-width: 379px) { .closing__cta .btn--xl { white-space: normal; text-align: center; height: auto; min-height: 56px; padding-block: 12px; line-height: 1.2; } }
+  .footer__col { min-width: 0; } .footer__col :is(h3, a) { overflow-wrap: break-word; hyphens: auto; }
+  /* the language list in the footer: the page's own language in full ink */
+  .langs { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .langs a { color: inherit; opacity: .6; text-decoration: none; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; transition: opacity var(--t-hover) var(--e-out); }
+  .langs a[aria-current] { opacity: 1; }
+  @media (hover: hover) and (pointer: fine) { .langs a:hover { opacity: 1; text-decoration: underline; } }
   @media (prefers-reduced-motion: no-preference) {
     .credits[open] > :not(summary) { animation: ease-open var(--t-open) var(--e-out); }
     /* the phone menu: the kit drops the sheet in; its links follow one after another; a group eases open */
@@ -546,7 +615,7 @@
   .ffreed { position: relative; }
   .fmarq { position: absolute; left: calc(-1 * var(--s-6)); right: calc(-1 * var(--s-6)); top: 50%; translate: 0 -50%; overflow: hidden; z-index: 0;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
-  .fmarq__row { display: flex; gap: 20px; width: max-content; padding-right: 20px; animation: fmarq 40s linear infinite; animation-play-state: paused; }
+  .fmarq__row { display: flex; gap: 20px; width: max-content; padding-right: 20px; animation: fmarq 22s linear infinite; animation-play-state: paused; }
   .feat.is-run .fmarq__row { animation-play-state: running; }
   .fmarq__row span { flex: none; width: 88px; aspect-ratio: 164 / 165; background: url("img/icons-grid.webp") no-repeat; background-size: 400% 300%; background-position: calc(var(--x) * 33.333%) calc(var(--y) * 50%); filter: drop-shadow(0 10px 18px rgba(0,0,0,.45)); }
   @keyframes fmarq { to { transform: translateX(-50%); } }
@@ -620,7 +689,7 @@
       <div class="hero__window">
         <div class="hero__phones">
           <div class="device device--back" data-rate=".1" aria-hidden="true"><div class="device__screen"><img loading="lazy" src="img/screen-home-560.webp" srcset="img/screen-home-240.webp 240w, img/screen-home-400.webp 400w, img/screen-home-560.webp 560w" sizes="(max-width: 639px) 200px, 280px" width="560" height="1217" alt=""></div></div>
-          <div class="device device--side" data-rate=".14" aria-hidden="true"><div class="device__screen"><img src="img/screen-memories-560.webp" srcset="img/screen-memories-240.webp 240w, img/screen-memories-400.webp 400w, img/screen-memories-560.webp 560w" sizes="270px" width="560" height="1217" alt="" loading="lazy"></div></div>
+          <div class="device device--side" data-rate=".14" aria-hidden="true"><div class="device__screen"><img src="img/screen-medals-560.webp" srcset="img/screen-medals-240.webp 240w, img/screen-medals-400.webp 400w, img/screen-medals-560.webp 560w" sizes="270px" width="560" height="1217" alt="" loading="lazy"></div></div>
           <div class="device device--front" data-rate=".2"><div class="device__screen">
             <div class="swipe" data-swipe-demo>
               <div class="swipe__ambient" aria-hidden="true" style="--amb: url(img/glow-concert.webp)"></div>
@@ -780,7 +849,7 @@
           <span class="step-num">2</span>
           <h3>Look through your binned photos</h3>
           <p>Keep any photo you want back, or set the bin aside for later.</p>
-          <div class="panel bstep bfan" data-bstep="bin" role="img" aria-label="The bin with three photos, 21.4 MB; the middle one is kept and leaves the bin">
+          <div class="panel bstep bfan" data-bstep="bin" role="group" aria-label="The bin with three photos, 21.4 MB. The middle one is kept, then the button is held and the other two photos tremble before they are deleted.">
             <p class="bfan__t" aria-hidden="true">Ready to wrap it up?</p>
             <div class="bfan__set" aria-hidden="true">
               <img data-src="img/photo-tram-480.webp" width="480" height="640" alt="">
@@ -788,18 +857,32 @@
               <span class="bfan__mid"><img data-src="img/photo-concert-480.webp" width="480" height="640" alt=""><span class="bpill bpill--keep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Keep</span></span>
             </div>
             <p class="bfan__s" aria-hidden="true"><b data-count>3</b> <span data-noun>photos</span> · <span data-mb>21.4</span> MB</p>
+            <span class="bpill bpill--del bfan__gone" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M5.5 7l1 12a2 2 0 0 0 2 1.8h7a2 2 0 0 0 2-1.8l1-12M9 7V4.8A.8.8 0 0 1 9.8 4h4.4a.8.8 0 0 1 .8.8V7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Moved to Recently Deleted</span>
+            <div class="bhold__wrap">
+              <span class="bhold__hint" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 11V5.2a1.5 1.5 0 0 1 3 0V10m0-.6V4.2a1.5 1.5 0 0 1 3 0V10m0-3.8a1.5 1.5 0 0 1 3 0v6.4c0 4-2.6 7.4-6.6 7.4-2.4 0-3.8-1-5.3-3.1l-2.5-3.6a1.5 1.5 0 0 1 2.3-1.9L9.5 15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Hold to delete</span>
+              <button type="button" class="bhold" data-hold aria-describedby="bhold-note"><span class="bhold__glow" aria-hidden="true"></span><span class="bhold__skin" aria-hidden="true"><span class="bhold__fill"></span></span><span class="bhold__face"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M5.5 7l1 12a2 2 0 0 0 2 1.8h7a2 2 0 0 0 2-1.8l1-12M9 7V4.8A.8.8 0 0 1 9.8 4h4.4a.8.8 0 0 1 .8.8V7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-hold-label>Hold to delete all · 21.4 MB</span></span><span class="bhold__done" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Deleting</span></button>
+            </div>
+            <div class="ios-alert bfan__ask" role="alertdialog" aria-labelledby="bfan-ask-t" aria-describedby="bfan-ask-d" hidden>
+              <div class="ios-alert__body">
+                <div class="ios-alert__title" id="bfan-ask-t"><span data-n="3">Allow “Featherly” to delete 3 photos?</span><span data-n="2" hidden>Allow “Featherly” to delete 2 photos?</span></div>
+                <div class="ios-alert__text" id="bfan-ask-d">They’ll be moved to Recently Deleted.</div>
+                <div class="ios-alert__thumbs"><img data-src="img/photo-concert-96.webp" width="96" height="128" alt="" data-thumb-mid><img data-src="img/photo-tram-96.webp" width="96" height="128" alt=""><img data-src="img/photo-beach-96.webp" width="96" height="128" alt=""></div>
+              </div>
+              <div class="ios-alert__acts"><button type="button" data-ask="no">Don’t Allow</button><button type="button" data-ask="yes">Delete</button></div>
+            </div>
           </div>
+          <p class="sr-only" id="bhold-note">Press and hold the button, as in the app. iOS asks you to confirm before anything is deleted.</p>
         </article>
         <article class="card card--row card--open m-nolift span-4">
           <span class="step-num">3</span>
           <h3>Confirm the photos with iOS</h3>
           <p>iOS asks before anything goes. Deleted photos stay in Recently Deleted for 30 days.</p>
-          <div class="panel bstep bask" data-bstep="ask" role="img" aria-label="The iOS prompt asking to allow Featherly to delete 3 photos; Delete is tapped and the photos move to Recently Deleted">
+          <div class="panel bstep bask" data-bstep="ask" role="img" aria-label="The iOS prompt asking to allow Featherly to delete 2 photos; Delete is tapped and the photos move to Recently Deleted">
             <div class="ios-alert" aria-hidden="true">
               <div class="ios-alert__body">
-                <div class="ios-alert__title">Allow “Featherly” to delete 3 photos?</div>
+                <div class="ios-alert__title">Allow “Featherly” to delete 2 photos?</div>
                 <div class="ios-alert__text">They’ll be moved to Recently Deleted.</div>
-                <div class="ios-alert__thumbs"><img data-src="img/photo-concert-96.webp" width="96" height="128" alt=""><img data-src="img/photo-tram-96.webp" width="96" height="128" alt=""><img data-src="img/photo-beach-96.webp" width="96" height="128" alt=""></div>
+                <div class="ios-alert__thumbs"><img data-src="img/photo-tram-96.webp" width="96" height="128" alt=""><img data-src="img/photo-beach-96.webp" width="96" height="128" alt=""></div>
               </div>
               <div class="ios-alert__acts"><span>Don’t Allow</span><span>Delete</span></div>
             </div>
@@ -863,6 +946,7 @@
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Isolvex Group</span>
+        <nav class="langs" translate="no" aria-label="Language"><a href="./" hreflang="en" lang="en" aria-current="true">English</a><a href="de/" hreflang="de" lang="de">Deutsch</a><a href="fr/" hreflang="fr" lang="fr">Français</a><a href="it/" hreflang="it" lang="it">Italiano</a><a href="es/" hreflang="es" lang="es">Español</a><a href="nl/" hreflang="nl" lang="nl">Nederlands</a><a href="pl/" hreflang="pl" lang="pl">Polski</a><a href="ro/" hreflang="ro" lang="ro">Română</a></nav>
         <details class="credits"><summary>Photographs via Unsplash</summary>
           <p>Photographs on the cards (a concert, a beach, Venice, a Lisbon tram, latte art, an autumn forest, a cat, an alpine lake and a bowl of pasta): Unsplash License. Feather photographs in the backgrounds: Unsplash and Pexels Licenses. App Store and the Apple logo are trademarks of Apple Inc.</p>
         </details>

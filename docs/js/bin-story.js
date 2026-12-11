@@ -1,15 +1,235 @@
 /* The bin's three steps, played in turn as one story:
    1. three photos are swiped left, each into the bin, its count going 1, 2, 3;
-   2. in the bin, the middle photo lifts, shows Keep and leaves to the right: 3 photos become 2;
-   3. the iOS prompt appears, Delete is tapped, and "Moved to Recently Deleted" shows.
+   2. in the bin, the middle photo lifts, shows Keep and leaves to the right: 3 photos become 2; then Hold to
+      delete is held, the two photos tremble harder as it fills, and it reads "Deleting";
+   3. the iOS prompt for those 2 appears, Delete is tapped, and "Moved to Recently Deleted" shows.
+   The Hold to delete button also works for the visitor, as in the app (HoldToDeleteButton.swift): hold it 0.8 s
+   and iOS's prompt opens in the card; let go early and the fill drains; a tap shakes it and says to hold. It
+   works under reduced motion too (the fill only, nothing trembles or grows).
    A step plays only while its card is mostly on screen (on a phone that is the one card in view); the
    playing card is marked. It stops from its pause button or in a hidden tab. With no script, in the
    checker's headless shots or under reduced motion, each card rests on its still frame as written. */
 
+import { base, t } from './i18n.js';
+
 const section = document.getElementById('bin');
 const html = document.documentElement;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
-if (section && !matchMedia('(prefers-reduced-motion: reduce)').matches && !html.classList.contains('is-shot')) {
+/* ---- Hold to delete (card 2) */
+function makeHold(fan) {
+  const btn = fan && fan.querySelector('[data-hold]');
+  if (!btn) return null;
+  const wrap = btn.parentElement;
+  const fill = btn.querySelector('.bhold__fill');
+  const glow = btn.querySelector('.bhold__glow');
+  const label = btn.querySelector('[data-hold-label]');
+  const set = fan.querySelector('.bfan__set');
+  const mid = fan.querySelector('.bfan__mid');
+  const prints = [...set.children];
+  const cnt = fan.querySelector('[data-count]');
+  const mb = fan.querySelector('[data-mb]');
+  const ask = fan.querySelector('.bfan__ask');
+  const HOLD = 800, TAP = 250, DRAIN = 380, SLIDE = 60;
+  let phase = 'idle', since = 0, from = 0, pressedAt = 0, raf = 0, timer = 0, hintTimer = 0, idleTimer = 0;
+  let pointerId = null, x0 = 0, y0 = 0, slid = false, keyHeld = false, auto = null, focusLater = null;
+  const api = { manual: false };
+
+  const kept = () => mid.classList.contains('is-kept');
+  const text = () => (kept() ? 'Hold to delete 2 · 14.2 MB' : 'Hold to delete all · 21.4 MB');
+  const ease = (x) => 1 - (1 - x) ** 3;
+  function progress(now) {
+    if (phase === 'holding') return Math.min(1, Math.max(0, (now - since) / HOLD));
+    if (phase === 'draining') return Math.max(0, from * (1 - ease(Math.min(1, (now - since) / DRAIN))));
+    return phase === 'fired' ? 1 : 0;
+  }
+  // one frame: the fill, the growth and glow, and each photo trembling on its own rhythm (Prints.swift, HoldTremble)
+  function paint(now) {
+    const p = progress(now), still = reduce.matches;
+    // held or draining it follows the clock exactly; firing and coming back settle with a spring, as in the app
+    const settle = phase === 'fired' || phase === 'idle';
+    btn.style.transition = settle && !still ? 'transform .45s cubic-bezier(.34,1.56,.64,1)' : 'none';
+    fill.style.transition = settle ? 'transform .45s cubic-bezier(.23,1,.32,1)' : 'none';
+    glow.style.transition = settle ? 'opacity .3s cubic-bezier(.23,1,.32,1)' : 'none';
+    fill.style.transform = `scaleX(${p})`;
+    btn.style.transform = still || phase === 'fired' ? '' : `scale(${1 + 0.05 * p})`;
+    glow.style.opacity = String(still ? 0.45 : phase === 'fired' ? 0.6 : 0.4 + 0.4 * p);
+    const sec = (now - since) / 1000, turn = 2 * Math.PI * sec, amount = (0.3 + 0.7 * p) * 1.5;
+    prints.forEach((el, i) => {
+      if (phase !== 'holding' || still || (el === mid && kept())) { el.style.transform = ''; el.style.transition = ''; return; }
+      const s = i + 1;
+      el.style.transition = 'none';
+      el.style.transform = `translate(${(amount * 1.4 * Math.sin(turn * 12 + s * 2.3)).toFixed(2)}px, ${(amount * 0.8 * Math.sin(turn * 10 + s * 0.9)).toFixed(2)}px) rotate(${(amount * 1.6 * Math.sin(turn * 9 + s * 1.7)).toFixed(2)}deg)`;
+    });
+  }
+  function loop() {
+    cancelAnimationFrame(raf);
+    const tick = () => { paint(performance.now()); if (phase === 'holding' || phase === 'draining') raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+  }
+  function setLabel(swap) {
+    const next = text();
+    if (label.textContent === next) return;
+    if (!swap) { label.textContent = next; return; }
+    label.classList.add('is-swap');
+    setTimeout(() => { label.textContent = next; label.classList.remove('is-swap'); }, 140);
+  }
+
+  function begin() {
+    clearTimeout(timer);
+    const now = performance.now(), start = progress(now);
+    // pressed again while it drains: carry on from where the fill is
+    phase = 'holding'; since = now - start * HOLD; pressedAt = now; focusLater = null;
+    wrap.classList.remove('is-hint');
+    timer = setTimeout(fire, (1 - start) * HOLD);
+    loop();
+  }
+  function letGo(wasTap) {
+    if (phase !== 'holding') return;
+    clearTimeout(timer);
+    const now = performance.now();
+    from = progress(now); phase = 'draining'; since = now;
+    timer = setTimeout(() => { if (phase === 'draining') { phase = 'idle'; paint(performance.now()); settle(); } }, DRAIN + 20);
+    loop();
+    if (wasTap) nudge();
+  }
+  // a tap: a short shake and "Hold to delete" above the button for a moment
+  function nudge() {
+    if (!reduce.matches) { btn.classList.remove('is-shake'); void btn.offsetWidth; btn.classList.add('is-shake'); }
+    wrap.classList.add('is-hint');
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(() => wrap.classList.remove('is-hint'), 1600);
+  }
+  function fire() {
+    clearTimeout(timer); cancelAnimationFrame(raf);
+    phase = 'fired'; paint(performance.now());
+    btn.classList.add('is-fired');
+    if (auto) { const done = auto; auto = null; done(); return; }
+    setTimeout(openAsk, 380);
+  }
+
+  // iOS asks, in the card: for 3 photos, or the 2 left when one was kept
+  function openAsk() {
+    const two = kept();
+    ask.querySelector('[data-n="3"]').hidden = two;
+    ask.querySelector('[data-n="2"]').hidden = !two;
+    ask.querySelector('[data-thumb-mid]').hidden = two;
+    ask.hidden = false;
+    fan.classList.add('is-asking');
+    void ask.offsetWidth;
+    ask.classList.add('is-on');
+    // focus goes to the safe choice; with Space still held it waits for the key to come up, or that would press it
+    const focus = () => { if (!ask.hidden) ask.querySelector('[data-ask="no"]').focus({ preventScroll: true }); };
+    if (keyHeld) focusLater = focus; else focus();
+  }
+  function closeAsk(yes) {
+    if (ask.hidden) return;
+    focusLater = null;
+    ask.classList.remove('is-on');
+    fan.classList.remove('is-asking');
+    setTimeout(() => { ask.hidden = true; }, 220);
+    btn.focus({ preventScroll: true });
+    if (!yes) { idle(); settle(); return; }
+    // deleted: the photos shrink away, a moment apart (DeleteVanish), then the bin fills again
+    set.classList.add('is-vanish');
+    fan.classList.add('is-gone');
+    setTimeout(() => { rest(true); settle(); }, 2000);
+  }
+  ask.addEventListener('click', (e) => { const b = e.target.closest('[data-ask]'); if (b) closeAsk(b.dataset.ask === 'yes'); });
+  ask.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.preventDefault(); closeAsk(false); }
+    if (e.key === 'Tab') { // two buttons: Tab moves between them and stays in the prompt
+      const bs = [...ask.querySelectorAll('[data-ask]')];
+      e.preventDefault();
+      bs[(bs.indexOf(document.activeElement) + 1) % bs.length].focus();
+    }
+  });
+
+  function idle() {
+    clearTimeout(timer); cancelAnimationFrame(raf);
+    phase = 'idle';
+    btn.classList.remove('is-fired');
+    paint(performance.now());
+  }
+  // the bin as it starts: three photos, none kept, nothing held
+  function rest(grow) {
+    idle();
+    fan.classList.remove('is-gone', 'is-asking');
+    ask.classList.remove('is-on'); ask.hidden = true;
+    const wasOut = grow || kept() || set.classList.contains('is-vanish');
+    set.classList.remove('is-vanish');
+    mid.className = 'bfan__mid';
+    cnt.textContent = '3'; mb.textContent = '21.4';
+    setLabel(false);
+    if (wasOut) { set.classList.add('is-back'); void set.offsetWidth; set.classList.remove('is-back'); }
+  }
+  // the visitor took the button: the story leaves card 2 to them until it has been still for 4 s
+  function takeOver() {
+    api.manual = true;
+    clearTimeout(idleTimer);
+    if (auto) { const done = auto; auto = null; done(); }
+    if (mid.classList.contains('is-lift') && !kept()) mid.className = 'bfan__mid';
+    // the count above says what the button will delete
+    cnt.textContent = kept() ? '2' : '3'; mb.textContent = kept() ? '14.2' : '21.4';
+    setLabel(false);
+  }
+  function settle() {
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => { if (phase === 'idle' && ask.hidden) api.manual = false; }, 4000);
+  }
+
+  btn.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || phase === 'fired' || pointerId !== null) return;
+    pointerId = e.pointerId; x0 = e.clientX; y0 = e.clientY; slid = false;
+    try { btn.setPointerCapture(e.pointerId); } catch { /* a pointer the browser no longer tracks */ }
+    takeOver(); begin();
+  });
+  btn.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== pointerId || slid || phase !== 'holding') return;
+    // slid well off the button: that is not holding it any more
+    if (Math.hypot(e.clientX - x0, e.clientY - y0) > SLIDE) { slid = true; letGo(false); }
+  });
+  const up = (e) => {
+    if (e.pointerId !== pointerId) return;
+    pointerId = null;
+    if (!slid) letGo(performance.now() - pressedAt < TAP);
+  };
+  btn.addEventListener('pointerup', up);
+  btn.addEventListener('pointercancel', up);
+  btn.addEventListener('lostpointercapture', up);
+  btn.addEventListener('contextmenu', (e) => e.preventDefault());
+  // the keyboard holds Space or Enter the same way
+  const isKey = (e) => e.key === ' ' || e.key === 'Enter';
+  btn.addEventListener('keydown', (e) => {
+    if (!isKey(e)) return;
+    e.preventDefault();
+    if (e.repeat || keyHeld || phase === 'fired') return;
+    keyHeld = true; takeOver(); begin();
+  });
+  btn.addEventListener('keyup', (e) => {
+    if (!isKey(e) || !keyHeld) return;
+    e.preventDefault();
+    keyHeld = false;
+    if (focusLater) { const f = focusLater; focusLater = null; f(); return; }
+    letGo(performance.now() - pressedAt < TAP);
+  });
+  btn.addEventListener('blur', () => { focusLater = null; if (keyHeld) { keyHeld = false; letGo(false); } });
+  // a screen reader's activation has no press to hold: it deletes at once, as VoiceOver does in the app
+  btn.addEventListener('click', (e) => {
+    if (e.detail !== 0 || keyHeld || pointerId !== null || phase !== 'idle') return;
+    takeOver(); fire();
+  });
+
+  // the story's own press: the same fill and trembling, resolved when it reads "Deleting"
+  api.press = () => new Promise((r) => { if (api.manual) { r(); return; } auto = r; begin(); });
+  api.rest = () => { if (!api.manual) rest(false); };
+  api.idle = () => { if (!api.manual) idle(); };
+  api.label = () => setLabel(true);
+  return api;
+}
+const hold = section && makeHold(section.querySelector('[data-bstep="bin"]'));
+
+if (section && !reduce.matches && !html.classList.contains('is-shot')) {
   // a step's pauses hold while paused or in a hidden tab, so the pause button stops the story at once
   const wait = async (ms) => {
     let left = ms;
@@ -32,7 +252,7 @@ if (section && !matchMedia('(prefers-reduced-motion: reduce)').matches && !html.
   /* 1: the swipe */
   const sw = section.querySelector('[data-bstep="swipe"]');
   const PHOTOS = ['concert', 'tram', 'beach'];
-  const src = (n) => `img/photo-${n}-480.webp`;
+  const src = (n) => `${base}img/photo-${n}-480.webp`;
   const binPill = sw.querySelector('.bpill');
   const binN = sw.querySelector('[data-bin]');
   const swipeRest = () => {
@@ -80,25 +300,27 @@ if (section && !matchMedia('(prefers-reduced-motion: reduce)').matches && !html.
     await wait(400);
   }
 
-  /* 2: the bin */
+  /* 2: the bin, then Hold to delete; each pause gives way at once when the visitor takes the button */
   const fan = section.querySelector('[data-bstep="bin"]');
   const mid = fan.querySelector('.bfan__mid');
   const cnt = fan.querySelector('[data-count]');
   const mb = fan.querySelector('[data-mb]');
+  const go = async (ms) => { await wait(ms); return !hold || !hold.manual; };
   async function bin() {
-    mid.className = 'bfan__mid';
-    cnt.textContent = '3'; mb.textContent = '21.4';
-    await wait(600);
+    if (!hold || hold.manual) { await wait(300); return; }
+    hold.rest();
+    if (!await go(500)) return;
     mid.classList.add('is-lift');
-    await wait(900);
+    if (!await go(800)) return;
     mid.classList.add('is-kept');
-    await wait(260);
+    if (!await go(260)) return;
     cnt.textContent = '2'; mb.textContent = '14.2';
-    await wait(1500);
-    mid.className = 'bfan__mid is-back';
-    void mid.offsetWidth;
-    mid.className = 'bfan__mid';
-    await wait(500);
+    hold.label();
+    if (!await go(650)) return;
+    await hold.press();
+    if (!await go(900)) return;
+    hold.idle();
+    await wait(300);
   }
 
   /* 3: the iOS prompt */
@@ -147,6 +369,6 @@ if (section && !matchMedia('(prefers-reduced-motion: reduce)').matches && !html.
     p.append(b);
     return b;
   });
-  function show() { for (const b of buttons) { b.innerHTML = paused ? PLAY : PAUSE; b.setAttribute('aria-label', `${paused ? 'Play' : 'Pause'} the bin animations`); } }
+  function show() { for (const b of buttons) { b.innerHTML = paused ? PLAY : PAUSE; b.setAttribute('aria-label', paused ? t('Play the bin animations') : t('Pause the bin animations')); } }
   show();
 }
