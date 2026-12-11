@@ -386,6 +386,56 @@
   #bin .card--open > .panel.bstep::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .05; mix-blend-mode: screen;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(../%23n)'/%3E%3C/svg%3E"); }
   #bin .card--open.is-playing > .panel.bstep { box-shadow: inset 0 1px 0 rgba(255,255,255,.1), inset 0 0 0 1px rgba(255,255,255,.16); }
+  /* the feather (js/feather-drift.js): it rests above the heading as the app icon draws it, and falls there from the hero
+     while a dim camera roll round the heading clears row by row */
+  .feats__head { position: relative; isolation: isolate; text-align: center; margin-inline: auto; max-width: none; align-self: stretch; width: 100%; }
+  .feats__head h2 { max-width: 760px; margin-inline: auto; }
+  .feats__feather { display: block; width: 56px; height: 56px; margin: 0 auto 20px; color: #f5f5f7; position: relative; z-index: 2;
+    filter: drop-shadow(0 12px 24px rgba(0,0,0,.55)); will-change: transform; }
+  .feats__feather svg { display: block; width: 100%; height: 100%; }
+  /* room for the wall, in the layout from the first paint (no jump when the script arrives); none where the wall is never built */
+  @media (prefers-reduced-motion: no-preference) { html:not(.is-shot) .feats__head { padding-block: 104px 112px; } }
+  /* a desktop where #swipe is a fixed two screens: less room in the head, the wall reaching up into the section's top space */
+  @media (min-width: 1280px) and (prefers-reduced-motion: no-preference) { html:not(.is-shot) .feats__head { padding-block: 40px 64px; } .rollwall { top: -72px; } }
+  .rollwall { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: clip; display: grid;
+    grid-template-columns: repeat(auto-fill, var(--tile, 64px)); grid-auto-rows: var(--tile, 64px); gap: var(--gap, 12px); justify-content: center; align-content: center;
+    -webkit-mask-image: radial-gradient(ellipse 44% 40% at 50% 52%, transparent 66%, #000 100%); mask-image: radial-gradient(ellipse 44% 40% at 50% 52%, transparent 66%, #000 100%); }
+  .rollwall i { position: relative; border-radius: 12px; background: #1c1c1e var(--t, none) center / cover; filter: grayscale(1);
+    opacity: calc(.38 * (1 - var(--k, 0))); will-change: transform, opacity; }
+  .rollwall i.is-kept { transition: filter 400ms cubic-bezier(.23,1,.32,1), opacity 400ms cubic-bezier(.23,1,.32,1); }
+  .rollwall i.is-kept::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 1.5px #30d158; opacity: 0; transition: opacity 400ms cubic-bezier(.23,1,.32,1); }
+  .rollwall.is-kept-on i.is-kept { filter: none; opacity: .9; }
+  .rollwall.is-kept-on i.is-kept::after { opacity: 1; }
+  @media (max-width: 639px) {
+    .feats__feather { width: 44px; height: 44px; margin-bottom: 16px; }
+    html:not(.is-shot) .feats__head { padding-block: 40px 72px; }
+    .rollwall { -webkit-mask-image: linear-gradient(#000 0 16%, transparent 34% 72%, #000 88%); mask-image: linear-gradient(#000 0 16%, transparent 34% 72%, #000 88%); }
+    .rollwall i { border-radius: 9px; }
+  }
+  /* the privacy facts act themselves out (js/facts-seal.js); without the script --seal is 1 and they rest as drawn */
+  html.seal-js .facts-row .fx-shackle { transform: translateY(calc((1 - var(--seal, 1)) * -2.5px)); }
+  html.seal-js .facts-row .fx-slash { transform-box: fill-box; transform-origin: center; transform: scale(var(--seal, 1)); }
+  html.seal-js .facts-row .fx-person { transform: translateY(calc((1 - var(--seal, 1)) * 3px)); opacity: calc(.3 + .7 * var(--seal, 1)); }
+  html.seal-js .facts-row .fact { position: relative; }
+  html.seal-js .facts-row .fact + .fact { border-left-color: transparent; }
+  html.seal-js .facts-row .fact + .fact::before { content: ""; position: absolute; left: -1px; top: 0; bottom: 0; width: 1px; background: var(--line); transform: scaleY(var(--seal, 1)); }
+  @media (max-width: 639px) {
+    html.seal-js .facts-row .fact + .fact { border-top-color: transparent; }
+    html.seal-js .facts-row .fact + .fact::before { left: 0; right: 0; top: -1px; bottom: auto; width: auto; height: 1px; transform: scaleX(var(--seal, 1)); }
+  }
+  /* the close opens through the feather (js/feather-reveal.js): a stage in the light ground of the FAQ with a feather-shaped window */
+  .fr { --fr-gap: clamp(8px, 1.2vw, 18px); position: relative; overflow: clip; }
+  .fr > .fr__stage { position: absolute; inset: var(--fr-gap); z-index: 20; pointer-events: none; overflow: clip; border-radius: var(--r-lg, 16px); }
+  .fr__cover { position: absolute; inset: 0; background: var(--p-bg, #fff);
+    -webkit-mask-image: linear-gradient(#000, #000), var(--fr-shape); mask-image: linear-gradient(#000, #000), var(--fr-shape);
+    -webkit-mask-size: 100% 100%, var(--fr-s) var(--fr-s); mask-size: 100% 100%, var(--fr-s) var(--fr-s);
+    -webkit-mask-position: 0 0, var(--fr-x) var(--fr-y); mask-position: 0 0, var(--fr-x) var(--fr-y);
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-composite: xor; mask-composite: exclude; }
+  .fr__line { position: absolute; left: var(--fr-x); top: var(--fr-y); width: var(--fr-s); height: var(--fr-s); overflow: visible; fill: none;
+    stroke: var(--p-ink, #111); stroke-opacity: .5; stroke-width: 1; }
+  .fr__line path { vector-effect: non-scaling-stroke; }
+  .fr.is-open > .fr__stage { display: none; }
+  @media (prefers-reduced-motion: reduce) { .fr > .fr__stage { display: none; } }
   /* streaks: the progress screen on a dark panel, the medal row over it; the three things that bring people back beside it */
   #streak .streak { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--gutter); align-items: center; }
   #streak .streak__list { list-style: none; margin: 0; padding: 0; }
@@ -393,12 +443,19 @@
   #streak .streak__list li:last-child { border-bottom: 1px solid var(--line); }
   #streak .streak__list h3 { font: 500 var(--t-card)/1.3 var(--font-text); margin: 0 0 6px; }
   #streak .streak__list p { margin: 0; color: var(--muted); max-width: 44ch; }
-  #streak .streak__stage { position: relative; height: 600px; overflow: hidden; border-radius: var(--r-lg); background: #0c0c0d;
+  #streak .streak__stage { position: relative; height: 600px; overflow: hidden; border-radius: var(--r-lg); background: #0c0c0d; isolation: isolate; }
+  #streak .streak__stage::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: calc(.15 + .85 * var(--glow, 1));
     background-image: radial-gradient(60% 50% at 50% 12%, rgba(255,90,60,.22), transparent 70%), radial-gradient(80% 60% at 50% 110%, rgba(255,186,60,.12), transparent 70%); }
   #streak .streak__stage .device { --dw: 300px; position: absolute; left: 50%; top: 48px; translate: -50% 0; box-shadow: 0 0 0 1px rgba(255,255,255,.1) inset, 0 40px 80px -24px rgba(0,0,0,.8); }
   #streak .streak__medals { position: absolute; left: 50%; bottom: 28px; translate: -50% 0; width: min(380px, calc(100% - 40px)); padding: 14px 16px 12px; border-radius: 22px;
     background: #1c1c1e; box-shadow: 0 0 0 1px rgba(255,255,255,.1) inset, 0 24px 48px -12px rgba(0,0,0,.7); }
   #streak .streak__medals img { display: block; width: 100%; height: auto; }
+  /* the medals earned one by one (js/medals-earned.js): a locked grey copy under the coloured row, uncovered a whole medal at a time */
+  #streak .streak__medals { display: grid; }
+  #streak .streak__medals img { grid-area: 1 / 1; }
+  #streak .streak__locked { filter: grayscale(1) brightness(.55); opacity: .7; }
+  #streak .streak__earned { clip-path: inset(0 calc((1 - var(--earn, 1)) * 100%) 0 0); }
+  html.earn-js #streak .streak__earned { transition: clip-path 420ms cubic-bezier(.23,1,.32,1); }
   @media (max-width: 1023px) {
     #streak .streak { grid-template-columns: 1fr; row-gap: var(--s-6); }
     #streak .streak__stage { order: -1; height: 520px; }
@@ -691,8 +748,6 @@
   /* sections rise gently into place the first time they come on screen, one piece after another */
   html.rv-js .rv { opacity: 0; translate: 0 18px; transition: opacity 560ms var(--e-out), translate 560ms var(--e-out); transition-delay: calc(var(--rv-i, 0) * 70ms); }
   html.rv-js .rv.is-in { opacity: 1; translate: 0 0; }
-  html.rv-js .facts-row > .rv svg { scale: .92; transition: scale 560ms var(--e-out); transition-delay: calc(var(--rv-i, 0) * 70ms + 60ms); }
-  html.rv-js .facts-row > .rv.is-in svg { scale: 1; }
 
   /* Freed: the twelve icons feathers unlock pass slowly behind the phone, while the card plays (js/feats.js) */
   .ffreed { position: relative; }
@@ -808,7 +863,8 @@
 
   <section class="section ground-inverse feats" id="swipe" aria-labelledby="feats-h">
     <div class="wrap">
-      <div class="section-head feats__head">
+      <div class="section-head feats__head" data-scrub="feather">
+        <span class="feats__feather" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><mask id="fd-quill" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><path d="M0 -23V47" transform="translate(46.2 53.8) rotate(45) scale(1.35)" stroke="#000" stroke-width="8" stroke-linecap="round"/></mask></defs><g mask="url(#fd-quill)"><path d="M0 -36C10 -36 17 -28 17 -18L17 5L8.5 10L15 16L15 22Q15 28 9 28L-10 28Q-16 28 -16 22L-16 -7L-8 -12L-16.5 -17C-17 -28 -10 -36 0 -36Z" transform="translate(46.2 53.8) rotate(45) scale(1.35)" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></g><path d="M0 -23V47" transform="translate(46.2 53.8) rotate(45) scale(1.35)" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/></svg></span>
         <h2 id="feats-h">So räumt Featherly deine Mediathek auf</h2>
       </div>
       <div class="grid feats__grid">
@@ -905,10 +961,10 @@
           </ul>
         </article>
       </div>
-      <div class="facts-row">
-        <div class="fact"><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="4.5" y="9.5" width="13" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 9.5V7a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><p class="fact__t">Bleibt auf deinem iPhone</p><p>Featherly liest deine Mediathek auf dem Gerät. Deine Fotos werden nie hochgeladen.</p></div>
-        <div class="fact"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.7 16.3 16.3 5.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><p class="fact__t">Keine Werbung, kein Tracking</p><p>Nichts in der App zeigt Werbung oder verfolgt, was du tust.</p></div>
-        <div class="fact"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 18.5c1.2-3 3.6-4.5 6.5-4.5s5.3 1.5 6.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><p class="fact__t">Account optional</p><p>Melde dich nur an, wenn du willst. Alles funktioniert auch ohne.</p></div>
+      <div class="facts-row" data-scrub="facts-seal">
+        <div class="fact"><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="4.5" y="9.5" width="13" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="fx-shackle" d="M7.5 9.5V7a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><p class="fact__t">Bleibt auf deinem iPhone</p><p>Featherly liest deine Mediathek auf dem Gerät. Deine Fotos werden nie hochgeladen.</p></div>
+        <div class="fact"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="fx-slash" d="M5.7 16.3 16.3 5.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><p class="fact__t">Keine Werbung, kein Tracking</p><p>Nichts in der App zeigt Werbung oder verfolgt, was du tust.</p></div>
+        <div class="fact"><svg viewBox="0 0 22 22" aria-hidden="true"><g class="fx-person"><circle cx="11" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 18.5c1.2-3 3.6-4.5 6.5-4.5s5.3 1.5 6.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></g></svg><p class="fact__t">Account optional</p><p>Melde dich nur an, wenn du willst. Alles funktioniert auch ohne.</p></div>
       </div>
     </div>
   </section>
@@ -988,9 +1044,9 @@
           <li><h3>24 Medaillen zum Sammeln</h3><p>Für freigegebenen Speicher, geprüfte Fotos, deine Serie und fertige Monate, von Bronze bis Ember. Dazu acht Erfolge wie „Night owl“ und „Comeback“.</p></li>
           <li><h3>Federn für neue Icons</h3><p>Jedes sortierte Foto bringt dir eine Feder. Gib sie für 13 App-Icons, Kartenstile und Ruhetage aus.</p></li>
         </ul>
-        <div class="streak__stage">
+        <div class="streak__stage" data-scrub="medals-earned">
           <div class="device" aria-hidden="true"><div class="device__screen"><img src="../img/screen-progress-560.webp" srcset="../img/screen-progress-240.webp 240w, ../img/screen-progress-400.webp 400w, ../img/screen-progress-560.webp 560w" sizes="300px" width="560" height="1217" alt="" loading="lazy" decoding="async"></div></div>
-          <div class="streak__medals"><img src="../img/medals-row-720.webp" srcset="../img/medals-row-360.webp 360w, ../img/medals-row-720.webp 720w" sizes="380px" width="720" height="151" alt="Medaillen für freigegebenen Speicher bei 1, 5, 10 und 50 GB: Bronze, Silber, Gold und Ember" loading="lazy" decoding="async"></div>
+          <div class="streak__medals"><img class="streak__locked" src="../img/medals-row-720.webp" srcset="../img/medals-row-360.webp 360w, ../img/medals-row-720.webp 720w" sizes="380px" width="720" height="151" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="streak__earned" src="../img/medals-row-720.webp" srcset="../img/medals-row-360.webp 360w, ../img/medals-row-720.webp 720w" sizes="380px" width="720" height="151" alt="Medaillen für freigegebenen Speicher bei 1, 5, 10 und 50 GB: Bronze, Silber, Gold und Ember" loading="lazy" decoding="async"></div>
         </div>
       </div>
     </div>
@@ -1018,7 +1074,7 @@
   </section>
 </main>
 
-<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+<footer class="footer closing footer--dark ground-inverse" id="contact" data-scrub="feather-reveal" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="close__head grid">
@@ -1067,6 +1123,10 @@
 <script type="module" src="../js/feats.js"></script>
 <script type="module" src="../js/pricing-meter.js"></script>
 <script type="module" src="../js/bin-story.js"></script>
+<script type="module" src="../js/feather-drift.js"></script>
+<script type="module" src="../js/facts-seal.js"></script>
+<script type="module" src="../js/medals-earned.js"></script>
+<script type="module" src="../js/feather-reveal.js"></script>
 <script type="module" src="../js/polish.js"></script>
 </body>
 </html>

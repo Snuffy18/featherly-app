@@ -30,10 +30,9 @@ if (qs.length) {
 /* the reveal */
 if (html.classList.contains('rv-js')) {
   const groups = [
-    '#swipe .feats-head, #swipe h2', '#swipe .feat',
-    '#pricing .span-4 > *', '#pricing .card--plan', '#pricing .facts-row > div',
+    '#swipe .feat',
+    '#pricing .span-4 > *', '#pricing .card--plan',
     '#faq .span-5 > *', '#faq .faq__item',
-    'footer .wrap > *',
   ];
   const seen = new Set();
   const items = [];
