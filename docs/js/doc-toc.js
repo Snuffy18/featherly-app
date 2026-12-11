@@ -11,7 +11,18 @@ if (links.length) {
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) here = sections[sections.length - 1];
     for (const [id, a] of byId) a.classList.toggle('is-here', id === here.id);
   };
+  // a click marks its own link at once and holds it while the smooth scroll travels, so the marker doesn't run down every section on the way
+  let lock = null, settle;
+  for (const a of links) a.addEventListener('click', () => {
+    lock = a;
+    for (const l of links) l.classList.toggle('is-here', l === a);
+  });
   let ticking = false;
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; mark(); }); } }, { passive: true });
+  addEventListener('scroll', () => {
+    clearTimeout(settle);
+    settle = setTimeout(() => { if (lock) { lock = null; mark(); } }, 140);
+    if (lock) return;
+    if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; mark(); }); }
+  }, { passive: true });
   mark();
 }

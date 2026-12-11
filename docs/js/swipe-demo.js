@@ -71,15 +71,14 @@ if (root) {
     size.textContent = `${p.mb.toFixed(1)} MB`;
     size.classList.toggle('is-big', p.mb >= 100);
     ambient.style.setProperty('--amb', `url(img/glow-${p.n}.webp)`);
-    bar.style.width = `${(done / TOTAL) * 100}%`;
+    bar.style.transform = `scaleX(${done / TOTAL})`;
     bin.classList.toggle('is-on', binned > 0);
     badge.textContent = String(binned);
   }
 
   // the drag's look at an offset: the lean, the screen's colour, the word and the button
-  function lean(x) {
+  function lean(x, w = deck.offsetWidth || 1) {
     dx = x;
-    const w = deck.offsetWidth || 1;
     top.style.transform = x ? `translateX(${x}px) rotate(${(x / w) * LEAN}deg)` : '';
     const d = clamp(-x / (w * FULL)), k = clamp(x / (w * FULL));
     tint.del.style.opacity = label.del.style.opacity = d;
@@ -166,49 +165,63 @@ if (root) {
   }
 
   // ---- by hand: a sideways drag moves the photo; a vertical one is left to the page's scroll
-  let sx = 0, sy = 0, down = false, drag = false;
+  let sx = 0, sy = 0, down = false, drag = false, pid = null, w0 = 1, lastX = 0, lastT = 0, vx = 0;
   deck.addEventListener('pointerdown', (e) => {
-    if (busy || e.button > 0) return;
-    down = true; drag = false; sx = e.clientX; sy = e.clientY;
+    if (e.button > 0 || down) return;            // a second finger mid-drag is ignored
+    down = true; drag = false; pid = e.pointerId; sx = e.clientX; sy = e.clientY;
+    w0 = deck.offsetWidth || 1; lastX = 0; lastT = e.timeStamp; vx = 0;
     try { deck.setPointerCapture(e.pointerId); } catch { /* the pointer is gone already */ }
   });
   deck.addEventListener('pointermove', (e) => {
-    if (!down) return;
+    if (!down || e.pointerId !== pid) return;
     const x = e.clientX - sx, y = e.clientY - sy;
     if (!drag) {
       if (Math.abs(x) < 6) return;
-      if (Math.abs(y) > Math.abs(x)) { down = false; return; }
+      if (Math.abs(y) > Math.abs(x)) { down = false; pid = null; return; }
       drag = true;
       touched();
       dragging(true);
     }
-    lean(x);
+    const dt = e.timeStamp - lastT;
+    if (dt > 0) vx = 0.8 * ((x - lastX) / dt) + 0.2 * vx;   // px per ms, lightly smoothed
+    lastX = x; lastT = e.timeStamp;
+    lean(x, w0);
   });
-  const release = () => {
-    if (!down) return;
-    down = false;
+  const release = (e) => {
+    if (!down || (e && e.pointerId !== pid)) return;
+    down = false; pid = null;
     if (!drag) return;
     drag = false;
     touched();
-    if (Math.abs(dx) > (deck.offsetWidth || 1) * LINE) commit(dx < 0 ? -1 : 1);
-    else { dragging(false); lean(0); }
+    // a quick flick sorts the photo even short of the line; a slow drag needs the line
+    const flick = e && e.type === 'pointerup' && Math.abs(vx) > 0.11 && e.timeStamp - lastT < 80
+      && Math.sign(vx) === Math.sign(dx) && Math.abs(dx) > 12;
+    if (Math.abs(dx) > w0 * LINE || flick) {
+      const d = dx < 0 ? -1 : 1;
+      const go = () => (busy ? requestAnimationFrame(go) : commit(d));
+      go();
+    } else { dragging(false); lean(0); }
   };
   deck.addEventListener('pointerup', release);
   deck.addEventListener('pointercancel', release);
   deck.addEventListener('lostpointercapture', release);
 
   // the arrow keys and the round buttons: a quick lean, then the same commit
-  async function quick(dir) {
-    if (busy) return;
+  let queued = 0;
+  async function quick(dir, key = false) {
+    if (busy) { queued = dir; return; }          // a press during the exit is kept, not dropped
     touched();
     const my = run, w = deck.offsetWidth || 1;
     dragging(true);
-    await tween(dx, dir * w * 0.36, reduced() ? 1 : 170, my);
-    commit(dir);
+    // the round buttons show the lean; arrow keys are repeated, so they go straight to the exit
+    if (!key && !reduced()) await tween(dx, dir * w * 0.36, 170, my);
+    else lean(dir * w * 0.36);
+    await commit(dir);
+    if (queued) { const d = queued; queued = 0; quick(d, key); }
   }
   deck.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') { e.preventDefault(); quick(-1); }
-    else if (e.key === 'ArrowRight') { e.preventDefault(); quick(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); quick(-1, true); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); quick(1, true); }
   });
   act.del.addEventListener('click', () => quick(-1));
   act.keep.addEventListener('click', () => quick(1));
@@ -232,6 +245,6 @@ if (root) {
   }
 
   head();
-  bar.style.width = `${(done / TOTAL) * 100}%`;
+  bar.style.transform = `scaleX(${done / TOTAL})`;
   startPlay();
 }

@@ -8,12 +8,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Featherly: swipe photo cleaner for iPhone">
 <meta property="og:description" content="Left to delete, right to keep, one deck per month, and the space you got back after every cleanup.">
-<meta property="og:image" content="https://snuffy18.github.io/featherly-app/share.jpg">
+<meta property="og:image" content="https://featherly.photos/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#ffffff">
-<link rel="canonical" href="https://snuffy18.github.io/featherly-app/">
+<link rel="canonical" href="https://featherly.photos/">
 <meta name="apple-itunes-app" content="app-id=6842005652">
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
@@ -103,7 +103,7 @@
      box reaches a screen above the window, so phones drifting up are never cut */
   .hero--dark .hero__phones { inset: -100vh 0 0; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 150px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 150px), transparent); }
   .hero--dark .hero__phones > .device { margin-top: 100vh; }
-  .hero__phones .device { position: absolute; transform: translateY(var(--py, 0px)); will-change: transform; box-shadow: 0 0 0 1px rgba(255,255,255,.1) inset, 0 40px 80px -24px rgba(0,0,0,.8); }
+  .hero__phones .device { position: absolute; will-change: transform; box-shadow: 0 0 0 1px rgba(255,255,255,.1) inset, 0 40px 80px -24px rgba(0,0,0,.8); }
   .hero__phones .device--back { --dw: 262px; top: 30px; left: calc(50% - 430px); }
   .hero__phones .device--side { --dw: 262px; top: 30px; left: calc(50% + 168px); }
   .hero__phones .device--front { --dw: 290px; top: 0; left: calc(50% - 145px); z-index: 1; }
@@ -139,7 +139,7 @@
   .swipe__ambient { position: absolute; inset: -12% -25% 0; opacity: .55; filter: blur(30px) saturate(1.5); pointer-events: none; transition: opacity .3s; }
   .swipe__ambient::before { content: ""; position: absolute; inset: 0; background: var(--amb) center / cover no-repeat; }
   .swipe__ambient::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 20%, #141416 59%); }
-  .swipe__tint { position: absolute; inset: 0; opacity: 0; transition: opacity .24s ease-out; }
+  .swipe__tint { position: absolute; inset: 0; opacity: 0; transition: opacity .24s cubic-bezier(.23,1,.32,1); }
   .swipe__tint--del { background: linear-gradient(180deg, #341412 0%, #5c2320 40%, #4c1c1a 72%, #2c1110 100%); }
   .swipe__tint--keep { background: linear-gradient(180deg, #172a1f 0%, #2a573b 40%, #20462f 72%, #122017 100%); }
   .swipe__status { position: absolute; top: 2.6%; left: 9cqw; right: 7cqw; display: flex; justify-content: space-between; align-items: center; font: 600 3.9cqw/1 -apple-system, var(--font-text); }
@@ -161,8 +161,8 @@
     color: #fff; font: 700 2.9cqw/4.6cqw -apple-system, var(--font-text); font-style: normal; text-align: center; }
   .swipe__bin:not(.is-on) .swipe__badge { display: none; }
   .swipe__progress { position: absolute; top: 15.1%; left: 4cqw; right: 4cqw; height: .55cqw; border-radius: 1cqw; background: rgba(255,255,255,.12); }
-  .swipe__progress i { display: block; width: 41%; height: 100%; border-radius: inherit; background: #fff; transition: width .35s ease-out; }
-  .swipe__label { position: absolute; z-index: 1; top: 34.5%; display: grid; justify-items: center; gap: 2cqw; opacity: 0; transition: opacity .2s ease-out;
+  .swipe__progress i { display: block; width: 41%; height: 100%; border-radius: inherit; background: #fff; width: 100%; transform-origin: left center; transform: scaleX(.41); transition: transform .35s cubic-bezier(.23,1,.32,1); }
+  .swipe__label { position: absolute; z-index: 1; top: 34.5%; display: grid; justify-items: center; gap: 2cqw; opacity: 0; transition: opacity .2s cubic-bezier(.23,1,.32,1);
     font: 900 9.2cqw/1 ui-rounded, "SF Pro Rounded", -apple-system, var(--font-display); letter-spacing: .01em; pointer-events: none; }
   .swipe__label svg { width: 11.5cqw; height: 11.5cqw; }
   .swipe__label--del { right: 0; width: 42%; color: #ff5a50; }
@@ -170,14 +170,17 @@
   .swipe__deck { position: absolute; z-index: 2; top: 22.8%; bottom: 20.9%; left: 4cqw; right: 4cqw; }
   .swipe__ghost { position: absolute; top: -4.8cqh; left: 9cqw; right: 9cqw; height: 12cqh; border-radius: 6.4cqw; background: #1f1f22; box-shadow: inset 0 0 0 1px rgba(255,255,255,.05); transition: opacity .2s; }
   .swipe__card { position: absolute; inset: 0; border-radius: 6.6cqw; overflow: hidden; background: #2a2a2d; box-shadow: 0 2cqw 8cqw rgba(0,0,0,.35);
-    transform-origin: 50% 60%; transition: transform .28s cubic-bezier(.2,.8,.2,1), opacity .22s ease-out; }
+    transform-origin: 50% 60%; transition: transform .28s cubic-bezier(.23,1,.32,1), opacity .22s cubic-bezier(.23,1,.32,1); }
   .swipe__card img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .swipe__card--1 { z-index: 2; } .swipe__card--2 { z-index: 1; }
   .swipe__card.is-under { opacity: 0; transform: scale(.94); }
-  .swipe__card.is-gone { opacity: 0; transition: transform .2s ease-out, opacity .2s ease-out; }
+  .swipe__card.is-gone { opacity: 0; transition: transform .2s cubic-bezier(.23,1,.32,1), opacity .18s cubic-bezier(.23,1,.32,1); }
   .swipe__card.is-still { transition: none; }
   .swipe__actions { position: absolute; left: 0; right: 0; top: 90.6%; translate: 0 -50%; display: flex; justify-content: center; align-items: center; gap: 3.6cqw; }
-  .swipe__act { width: 16.6cqw; height: 16.6cqw; border-radius: 50%; display: grid; place-items: center; transition: background .2s, color .2s, transform .2s cubic-bezier(.2,.8,.2,1); }
+  .swipe__act { width: 16.6cqw; height: 16.6cqw; border-radius: 50%; display: grid; place-items: center; transition: background .2s, color .2s, transform .2s cubic-bezier(.2,.8,.2,1), scale .16s cubic-bezier(.23,1,.32,1); }
+  .swipe__act--del, .swipe__act--keep { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .swipe__act--del:active, .swipe__act--keep:active { scale: .95; }
+  .swipe.is-dragging :is(.swipe__act--del, .swipe__act--keep) { transition: scale .16s cubic-bezier(.23,1,.32,1); }
   .swipe__act svg { width: 38%; height: 38%; }
   .swipe__act--del { background: rgba(255,59,48,.2); color: #ff453a; }
   .swipe__act--keep { background: rgba(48,209,88,.17); color: #30d158; }
@@ -277,7 +280,7 @@
   .fswipe.is-still-del :is(.fswipe__wash--del, .fswipe__label--del) { opacity: 1; }
   .fswipe.is-still-del .fswipe__ghost { opacity: 0; }
   .fswipe.is-still-del .fswipe__act--del { background: #ff3b30; color: #fff; transform: scale(1.08); }
-  @media (hover: hover) { .fswipe__stack:hover .fswipe__card.is-top img { transform: scale(1.03); } }
+  @media (hover: hover) and (pointer: fine) { .fswipe__stack:hover .fswipe__card.is-top img { transform: scale(1.03); } }
 
   /* Decks: the Home screen's Up next card, with the next months stacked behind it */
   .fdecks { --w: min(340px, 100%); padding-top: 44px; }
@@ -305,7 +308,7 @@
   .fdeck[data-pos="1"] { z-index: 3; transform: translateY(-18px) scale(.94); filter: brightness(.62); }
   .fdeck[data-pos="2"] { z-index: 2; transform: translateY(-34px) scale(.88); filter: brightness(.4); }
   .fdeck[data-pos="3"] { z-index: 1; transform: translateY(-48px) scale(.82); opacity: 0; }
-  .fdeck[data-pos="out"] { z-index: 5; transform: translateY(26px); opacity: 0; transition-duration: .28s; transition-timing-function: ease-out; }
+  .fdeck[data-pos="out"] { z-index: 5; transform: translateY(26px); opacity: 0; transition-duration: .2s; transition-timing-function: cubic-bezier(.23,1,.32,1); }
   .fdeck.is-still { transition: none; }
 
   /* Freed: the real summary screen, centred, with the unlockable icons passing behind it */
@@ -404,7 +407,7 @@
   .bfan__set > img:nth-child(2) { translate: 12% -50%; rotate: 9deg; }
   .bfan__mid { translate: -50% -54%; z-index: 1; transition: transform .36s cubic-bezier(.3,.7,.25,1), opacity .24s; }
   .bfan__mid img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
-  .bfan__mid .bpill { position: absolute; left: 50%; top: -14px; translate: -50% 0; height: 28px; font-size: 13px; opacity: 0; transform: translateY(6px); transition: opacity .22s, transform .22s; }
+  .bfan__mid .bpill { position: absolute; left: 50%; top: -14px; translate: -50% 0; height: 28px; font-size: 13px; opacity: 0; transform: translateY(6px); transition: opacity .22s cubic-bezier(.23,1,.32,1), transform .22s cubic-bezier(.23,1,.32,1); }
   .bfan__mid.is-lift { transform: translateY(-10px) scale(1.07); }
   .bfan__mid.is-lift .bpill, .bfan__mid.is-kept .bpill { opacity: 1; transform: none; }
   .bfan__mid.is-kept { transform: translate(150%, 30%) rotate(16deg); opacity: 0; transition-duration: .42s, .3s; }
@@ -414,7 +417,7 @@
   .bask .ios-alert { transition: transform .3s cubic-bezier(.3,.7,.25,1), opacity .24s; }
   .bask .ios-alert__acts span { transition: background .15s; }
   .bask.is-press .ios-alert__acts span + span { background: rgba(255,255,255,.12); }
-  #bin .bask.is-off .ios-alert, #bin .bask.is-done .ios-alert { opacity: 0; transform: translate(-50%, -50%) scale(.9); }
+  #bin .bask.is-off .ios-alert, #bin .bask.is-done .ios-alert { opacity: 0; transform: translate(-50%, -50%) scale(.9); transition: transform .2s cubic-bezier(.23,1,.32,1), opacity .16s cubic-bezier(.23,1,.32,1); }
   .bask__done { position: absolute; left: 50%; top: 50%; translate: -50% -50%; opacity: 0; transform: scale(.9); transition: opacity .24s, transform .3s cubic-bezier(.3,.7,.25,1); }
   .bask.is-done .bask__done { opacity: 1; transform: none; }
   @media (min-width: 640px) { #bin .bstep:not(.bswipe) > .loop-pause { display: none; } }
@@ -447,13 +450,13 @@
   #pricing .card--plan .checks li::before { content: none; }
   #pricing .card--plan.is-featured .checks li { border-top-color: rgba(255,255,255,.1); color: #e5e5ea; }
   #pricing .listing { background: #f4f4f6 linear-gradient(180deg, #fafafb, #efeff2); border: 1px solid rgba(0,0,0,.06); box-shadow: inset 0 1px 0 #fff; }
-  @media (hover: hover) { #pricing .listing img { transition: transform .24s var(--ease, ease); } #pricing .listing:hover img { transform: scale(1.04); } }
+  @media (hover: hover) and (pointer: fine) { #pricing .listing img { transition: transform .24s var(--ease, ease); } #pricing .listing:hover img { transform: scale(1.04); } }
   /* the deletions meter: Free fills to 50 and stops there; Pro runs on past the free limit (js/pricing-meter.js) */
   .pmeter { position: relative; display: grid; gap: 10px; padding: 14px 16px 16px; border-radius: 16px; background: rgba(0,0,0,.04); box-shadow: inset 0 0 0 1px rgba(0,0,0,.05); }
   .pmeter__top { display: flex; justify-content: space-between; align-items: baseline; margin: 0; font-size: 14px; color: #6e6e73; }
   .pmeter__top b { font-size: 17px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
   .pmeter__bar { position: relative; display: block; height: 8px; border-radius: 99px; background: rgba(0,0,0,.08); }
-  .pmeter__bar i { position: absolute; inset: 0 auto 0 0; width: calc(var(--p, 0) * 100%); border-radius: inherit; background: linear-gradient(90deg, #8fd8ff, #4a9dff); }
+  .pmeter__bar i { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, #8fd8ff, #4a9dff); clip-path: inset(0 calc((1 - var(--p, 0)) * 100%) 0 0 round 99px); transition: opacity .18s cubic-bezier(.23,1,.32,1); }
   .pmeter.is-full .pmeter__top b { color: #ff3b30; }
   .pmeter--pro { background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); padding-bottom: 30px; }
   .pmeter--pro .pmeter__top { color: #a1a1a6; } .pmeter--pro .pmeter__top b { color: #f5f5f7; }
@@ -480,28 +483,34 @@
 
   /* every control answers: one set of timings (120 ms press, 200 ms hover, 280 ms open) and one easing */
   :root { --t-press: 120ms; --t-hover: 200ms; --t-open: 280ms; --e-out: cubic-bezier(.2, .8, .2, 1); }
+  /* the buttons: the kit presses them 1.5% in 90 ms, too little to feel; 3% in 160 ms */
+  html:not([data-motion="off"]) .btn { --m-press: 160ms; }
+  html:not([data-motion="off"]) .btn:active { transform: translateY(1px) scale(.97); }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   /* the logos: the icon lifts a hair */
   .nav__logo img { transition: transform var(--t-hover) var(--e-out); }
-  @media (hover: hover) { .nav__logo:hover img { transform: translateY(-1px) scale(1.06); } }
+  @media (hover: hover) and (pointer: fine) { .nav__logo:hover img { transform: translateY(-1px) scale(1.06); } }
   .nav__logo:active img { transform: scale(.96); transition-duration: var(--t-press); }
   /* the App Store badge: lifts on hover, presses on click */
   .get__badge { transition: transform var(--t-hover) var(--e-out), box-shadow var(--t-hover) var(--e-out); }
-  @media (hover: hover) { .get__badge:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -12px rgba(0,0,0,.5); } }
+  @media (hover: hover) and (pointer: fine) { .get__badge:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -12px rgba(0,0,0,.5); } }
   .get__badge:active { transform: scale(.97); transition-duration: var(--t-press); }
   /* the menu button, the phone menu's expand button and every pause disc */
   .nav__toggle, .nav__expand, .loop-pause { transition: background-color var(--t-hover) var(--e-out), transform var(--t-press) var(--e-out); }
-  @media (hover: hover) { .nav__toggle:hover, .nav__expand:hover { background-color: rgba(127,127,127,.14); } .loop-pause:hover { transform: scale(1.08); } }
-  .nav__toggle:active, .nav__expand:active, .loop-pause:active { transform: scale(.92); }
+  @media (hover: hover) and (pointer: fine) { .nav__toggle:hover, .nav__expand:hover { background-color: rgba(127,127,127,.14); } .loop-pause:hover { transform: scale(1.08); } }
+  .nav__toggle:active, .nav__expand:active, .loop-pause:active { transform: scale(.95); transition-duration: 160ms; }
   /* the menu cards: the picture and the card ease in and out of their hover */
-  .menu-card, .menu-card .panel, .menu-card img { transition: transform var(--t-hover) var(--e-out), background-color var(--t-hover) var(--e-out), opacity var(--t-hover) var(--e-out); }
+  @media (min-width: 1024px) {
+    html:not([data-motion="off"]) .menu-card .panel { transition: border-color var(--m-out) var(--m-ease), transform 160ms var(--e-out); }
+    .menu-card:active .panel { transform: scale(.98); }
+  }
+  @media (min-width: 1024px) and (prefers-reduced-motion: reduce) { .menu-card:active .panel { transform: none; } }
   /* the credits line: underlined on hover, its list eases open */
   .credits summary { cursor: pointer; text-underline-offset: 3px; transition: color var(--t-hover) var(--e-out); }
-  @media (hover: hover) { .credits summary:hover { text-decoration: underline; } }
+  @media (hover: hover) and (pointer: fine) { .credits summary:hover { text-decoration: underline; } }
   @media (prefers-reduced-motion: no-preference) {
     .credits[open] > :not(summary) { animation: ease-open var(--t-open) var(--e-out); }
-    /* the phone menu slides down as it opens; its links follow one after another; a group eases open */
-    .nav.is-open .nav__links { animation: ease-open var(--t-open) var(--e-out); }
+    /* the phone menu: the kit drops the sheet in; its links follow one after another; a group eases open */
     .nav.is-open .nav__item { animation: ease-open var(--t-open) var(--e-out) backwards; }
     .nav.is-open .nav__item:nth-child(2) { animation-delay: 30ms; } .nav.is-open .nav__item:nth-child(3) { animation-delay: 60ms; }
     .nav.is-open .nav__item:nth-child(4) { animation-delay: 90ms; } .nav.is-open .nav__item:nth-child(n+5) { animation-delay: 120ms; }
@@ -513,25 +522,24 @@
   .faq__item > h3 { margin: 0; }
   .faq__q { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); width: 100%; min-height: 44px; cursor: pointer; font: inherit; color: inherit; border-radius: 8px; }
   .faq__q:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-  .faq__plus { position: relative; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--p-surface, rgba(0,0,0,.05)); transition: background-color var(--t-hover) var(--e-out), transform var(--t-open) var(--e-out); }
+  .faq__plus { position: relative; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--p-surface, rgba(0,0,0,.05)); transition: background-color var(--t-hover) var(--e-out), transform var(--t-open) var(--e-out), scale 160ms var(--e-out); }
   .faq__plus::before, .faq__plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; margin: -1px 0 0 -6px; border-radius: 1px; background: currentColor; transition: transform var(--t-open) var(--e-out); }
   .faq__plus::after { transform: rotate(90deg); }
   .faq__q[aria-expanded="true"] .faq__plus { transform: rotate(180deg); }
   .faq__q[aria-expanded="true"] .faq__plus::after { transform: rotate(0deg); }
-  @media (hover: hover) { .faq__q:hover .faq__plus { background: rgba(127,127,127,.2); } }
-  .faq__q:active .faq__plus { transform: scale(.9); }
+  @media (hover: hover) and (pointer: fine) { .faq__q:hover .faq__plus { background: rgba(127,127,127,.2); } }
+  .faq__q:active .faq__plus { scale: .95; }
   html.faq-js .faq__a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--t-open) var(--e-out); }
+  html.faq-js .faq__a:not(.is-open) { transition-duration: 200ms; }
   html.faq-js .faq__a > div { overflow: hidden; min-height: 0; }
   html.faq-js .faq__a > div > p { margin: 0; padding-top: var(--s-2); opacity: 0; translate: 0 -4px; transition: opacity var(--t-open) var(--e-out), translate var(--t-open) var(--e-out); }
   html.faq-js .faq__a.is-open { grid-template-rows: 1fr; }
+  html.faq-js .faq__a:not(.is-open) > div > p { transition-duration: 120ms; }
   html.faq-js .faq__a.is-open > div > p { opacity: 1; translate: 0 0; }
-  /* the privacy facts: each icon tile answers the pointer */
-  .facts-row svg { transition: transform var(--t-hover) var(--e-out); }
-  @media (hover: hover) { .facts-row > div:hover svg { transform: translateY(-2px) scale(1.05); } }
   /* sections rise gently into place the first time they come on screen, one piece after another */
   html.rv-js .rv { opacity: 0; translate: 0 18px; transition: opacity 560ms var(--e-out), translate 560ms var(--e-out); transition-delay: calc(var(--rv-i, 0) * 70ms); }
   html.rv-js .rv.is-in { opacity: 1; translate: 0 0; }
-  html.rv-js .facts-row > .rv svg { scale: .8; transition: scale 560ms var(--e-out); transition-delay: calc(var(--rv-i, 0) * 70ms + 120ms); }
+  html.rv-js .facts-row > .rv svg { scale: .92; transition: scale 560ms var(--e-out); transition-delay: calc(var(--rv-i, 0) * 70ms + 60ms); }
   html.rv-js .facts-row > .rv.is-in svg { scale: 1; }
 
   /* Freed: the twelve icons feathers unlock pass slowly behind the phone, while the card plays (js/feats.js) */

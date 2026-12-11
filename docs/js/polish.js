@@ -6,6 +6,8 @@
    then never sets html.rv-js), and the head script shows everything if this file never runs. */
 
 window.__rv = true;
+/* iOS Safari shows :active on a tapped link or button only when a touch listener exists: without this no press shows on iPhone */
+addEventListener('touchstart', () => {}, { passive: true });
 const html = document.documentElement;
 
 /* the FAQ */
@@ -36,17 +38,18 @@ if (html.classList.contains('rv-js')) {
   const seen = new Set();
   const items = [];
   for (const sel of groups) {
-    let i = 0;
     for (const el of document.querySelectorAll(sel)) {
       if (seen.has(el) || el.closest('.hero')) continue;
       seen.add(el);
       el.classList.add('rv');
-      el.style.setProperty('--rv-i', String(Math.min(i++, 6)));
       items.push(el);
     }
   }
+  // the stagger counts the pieces that arrive together, so a piece that comes on screen alone never waits
+  const show = (el, n) => { el.style.setProperty('--rv-i', String(Math.min(n, 6))); el.classList.add('is-in'); io.unobserve(el); };
   const io = new IntersectionObserver((es) => {
-    for (const e of es) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    let n = 0;
+    for (const e of es) if (e.isIntersecting && !e.target.classList.contains('is-in')) show(e.target, n++);
   }, { rootMargin: '0px 0px -8% 0px' });
   items.forEach((el) => io.observe(el));
   // a fast scroll or a jump can pass a piece between two observer checks: anything whose top is already
@@ -54,7 +57,8 @@ if (html.classList.contains('rv-js')) {
   let ticking = false;
   const sweep = () => {
     ticking = false;
-    for (const el of items) if (!el.classList.contains('is-in') && el.getBoundingClientRect().top < innerHeight) { el.classList.add('is-in'); io.unobserve(el); }
+    let n = 0;
+    for (const el of items) if (!el.classList.contains('is-in') && el.getBoundingClientRect().top < innerHeight) show(el, n++);
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(sweep); } }, { passive: true });
   addEventListener('load', sweep, { once: true });

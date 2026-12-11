@@ -10,7 +10,15 @@ const section = document.getElementById('bin');
 const html = document.documentElement;
 
 if (section && !matchMedia('(prefers-reduced-motion: reduce)').matches && !html.classList.contains('is-shot')) {
-  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  // a step's pauses hold while paused or in a hidden tab, so the pause button stops the story at once
+  const wait = async (ms) => {
+    let left = ms;
+    while (left > 0) {
+      const t0 = performance.now();
+      await new Promise((r) => setTimeout(r, Math.min(left, 100)));
+      if (!paused && !document.hidden) left -= performance.now() - t0;
+    }
+  };
   const panels = [...section.querySelectorAll('[data-bstep]')];
   const cards = panels.map((p) => p.closest('.card'));
   const ratio = new Map(cards.map((c) => [c, 0]));

@@ -24,9 +24,12 @@ if (meters.length && !matchMedia('(prefers-reduced-motion: reduce)').matches && 
     }
   }
   const count = () => new Promise((resolve) => {
-    const t0 = performance.now();
+    let done = 0, last = performance.now();
     const step = (now) => {
-      const t = Math.min(1, (now - t0) / COUNT);
+      // pause, scroll away or hide the tab: the count holds where it is (the clamp covers frames skipped while hidden)
+      if (allowed()) done += Math.min(now - last, 50);
+      last = now;
+      const t = Math.min(1, done / COUNT);
       draw(ease(t));
       if (t < 1) requestAnimationFrame(step); else resolve();
     };
@@ -42,7 +45,11 @@ if (meters.length && !matchMedia('(prefers-reduced-motion: reduce)').matches && 
       if (!allowed()) { since = 0; await wait(200); continue; }
       if (!since) since = performance.now();
       if (performance.now() - since < 700) { await wait(100); continue; }
+      // the full bars fade out before they reset, so a new round starts quietly
+      for (const p of parts) p.bar.style.opacity = '0';
+      await wait(180);
       draw(0);
+      for (const p of parts) p.bar.style.opacity = '';
       await wait(260);
       await count();
       await wait(HOLD);
