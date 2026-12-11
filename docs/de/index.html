@@ -700,6 +700,8 @@
   .nav__logo img { transition: transform var(--t-hover) var(--e-out); }
   @media (hover: hover) and (pointer: fine) { .nav__logo:hover img { transform: translateY(-1px) scale(1.06); } }
   .nav__logo:active img { transform: scale(.96); transition-duration: var(--t-press); }
+  /* the company line in the footer: its Legal notice link underlined, so it reads as a link inside the line */
+  .footer__company a { text-decoration: underline; text-underline-offset: 2px; }
   /* Coming soon (until the App Store listing is live): the Download buttons become this quiet outlined
      status. It looks like the button it replaces but is not one: no link, no hover, no press. At launch,
      git revert the "Coming soon" commit to bring back the links, the QR code, the badge and the banner. */
@@ -741,6 +743,8 @@
     .closing__links .footer__legal { padding-top: 0; border-top: 0; gap: 0 20px; }
     .closing__links .footer__legal > span { order: 2; display: flex; align-items: center; min-height: 44px; }
     .closing__links .footer__legal > .langs { order: 1; flex-basis: 100%; gap: 0 16px; }
+    /* the company line runs as one paragraph, its Legal notice link inline at its end */
+    .closing__links .footer__legal > .footer__company { display: block; padding-block: 10px; line-height: 1.6; }
     .closing__links .footer__legal > .credits { order: 3; }
   }
   /* the language list in the footer: the page's own language in full ink */
@@ -808,6 +812,16 @@
    "@type": "Organization",
    "@id": "https://featherly.photos/#org",
    "name": "Isolvex Group",
+   "legalName": "CASADITEMPO S.R.L.",
+   "vatID": "RO54170390",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Strada Scărlătescu 27-29",
+    "addressLocality": "București",
+    "addressRegion": "Sector 1",
+    "addressCountry": "RO"
+   },
+   "email": "budgefy@outlook.com",
    "url": "https://featherly.photos"
   },
   {
@@ -1237,7 +1251,7 @@
         <div class="span-2 footer__col"><h3>Rechtliches</h3><ul><li><a href="../privacy.html">Datenschutz</a></li><li><a href="../terms.html">Nutzungsbedingungen</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 Isolvex Group</span>
+        <span class="footer__company">&copy; 2026 Isolvex Group, eine Marke der CASADITEMPO S.R.L. &middot; Sector 1, București, Rumänien &middot; Handelsregister J2026014711008 &middot; USt-IdNr. RO54170390 &middot; <a href="../terms.html#legal">Impressum</a></span>
         <nav class="langs" translate="no" aria-label="Sprache"><a href="../" hreflang="en" lang="en">English</a><a href="../de/" hreflang="de" lang="de" aria-current="true">Deutsch</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../it/" hreflang="it" lang="it">Italiano</a><a href="../es/" hreflang="es" lang="es">Español</a><a href="../nl/" hreflang="nl" lang="nl">Nederlands</a><a href="../pl/" hreflang="pl" lang="pl">Polski</a><a href="../ro/" hreflang="ro" lang="ro">Română</a></nav>
         <details class="credits"><summary>Fotos über Unsplash</summary>
           <p>Fotos auf den Karten (ein Konzert, ein Strand, Venedig, eine Straßenbahn in Lissabon, Latte Art, ein Herbstwald, eine Katze, ein Bergsee und eine Schüssel Pasta): Unsplash-Lizenz. Federfotos im Hintergrund: Unsplash- und Pexels-Lizenzen. App Store und das Apple Logo sind Marken der Apple Inc.</p>
