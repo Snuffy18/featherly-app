@@ -659,6 +659,12 @@
   .pmeter--pro .pmeter__bar i { background: linear-gradient(90deg, #ff4d4f, #ff9f43 55%, #ffd60a); }
   .pmeter__tick { position: absolute; left: 40%; top: -4px; bottom: -4px; width: 2px; border-radius: 1px; background: rgba(255,255,255,.55); }
   .pmeter__note { position: absolute; left: calc(16px + (100% - 32px) * .4); bottom: 8px; translate: -50% 0; font-size: 12px; color: #8e8e93; white-space: nowrap; }
+  /* Pro's three plans: name (and its note) on the left, the price on the right */
+  #pricing .card--plan .plans li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px var(--s-4); }
+  #pricing .plans li span { display: grid; gap: 2px; }
+  #pricing .plans small { font-size: 13px; color: #8e8e93; }
+  #pricing .plans b { font-weight: 600; white-space: nowrap; color: #f5f5f7; font-variant-numeric: tabular-nums; }
+  #pricing .card--plan .plans__note { font-size: 13px; color: #8e8e93; margin: 0; }
   #pricing .card--plan > .loop-pause { right: 14px; bottom: 14px; }
   /* pricing: the facts every plan shares */
   .footer__brand { font: var(--display-weight) 48px/1 var(--font-display); letter-spacing: var(--display-tracking); gap: var(--s-4); }
@@ -875,6 +881,14 @@
     },
     {
      "@type": "Question",
+     "name": "Quanto costa Featherly Pro?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Featherly è gratis, con 50 eliminazioni al giorno. Pro toglie il limite: 29,99 € all’anno con 3 giorni di prova gratuita, 5,99 € a settimana, oppure 39,99 € una volta per l’accesso a vita. L’App Store mostra il prezzo per il tuo paese."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "Come disdico il piano Pro?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -1078,13 +1092,12 @@
           <h3>Featherly Pro</h3>
           <p class="price"><span class="t-stat">Nessun limite</span><span class="muted">alle eliminazioni</span></p>
           <div class="pmeter pmeter--pro" data-pmeter="pro" role="img" aria-label="Eliminazioni di oggi: 125, oltre il limite gratuito di 50"><p class="pmeter__top"><span>Eliminazioni di oggi</span><b><span data-n>125</span></b></p><span class="pmeter__bar"><i style="--p: 1"></i><span class="pmeter__tick"></span></span><span class="pmeter__note">Limite gratuito</span></div>
-          <p>Attiva Pro nell’app. App Store mostra i prezzi del tuo Paese.</p>
-          <ul class="checks">
-            <li>Abbonamento settimanale o annuale</li>
-            <li>Il piano annuale inizia con 3 giorni di prova gratuita</li>
-            <li>Oppure un solo pagamento per l’accesso a vita</li>
-            <li>Disdici dalle impostazioni di App Store</li>
+          <ul class="checks plans">
+            <li><span>Annuale<small>3 giorni di prova gratuita, circa 0,58 € a settimana</small></span><b>29,99 € all’anno</b></li>
+            <li><span>Settimanale</span><b>5,99 € a settimana</b></li>
+            <li><span>A vita<small>Un solo pagamento, nessun abbonamento</small></span><b>39,99 € una volta</b></li>
           </ul>
+          <p class="plans__note">Prezzi in euro. L’App Store mostra il prezzo per il tuo paese. Disdici un abbonamento nelle impostazioni dell’App Store.</p>
         </article>
       </div>
       <div class="facts-row" data-scrub="facts-seal">
@@ -1193,6 +1206,7 @@
           <div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a3">Quante foto posso eliminare gratis?<span class="faq__plus" aria-hidden="true"></span></button></h3><div class="faq__a" id="faq-a3"><div><p>Fino a 50 al giorno. Tenere le foto è sempre illimitato, e Featherly Pro rimuove il limite.</p></div></div></div>
           <div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a4">Eliminare una foto la rimuove anche da iCloud?<span class="faq__plus" aria-hidden="true"></span></button></h3><div class="faq__a" id="faq-a4"><div><p>Sì, se Foto di iCloud è attivo: la foto sparisce anche dagli altri dispositivi e resta in Eliminati di recente per 30 giorni.</p></div></div></div>
           <div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a5">Su quali iPhone funziona?<span class="faq__plus" aria-hidden="true"></span></button></h3><div class="faq__a" id="faq-a5"><div><p>Su qualsiasi iPhone con iOS 17 o versioni successive.</p></div></div></div>
+          <div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a7">Quanto costa Featherly Pro?<span class="faq__plus" aria-hidden="true"></span></button></h3><div class="faq__a" id="faq-a7"><div><p>Featherly è gratis, con 50 eliminazioni al giorno. Pro toglie il limite: 29,99 € all’anno con 3 giorni di prova gratuita, 5,99 € a settimana, oppure 39,99 € una volta per l’accesso a vita. L’App Store mostra il prezzo per il tuo paese.</p></div></div></div>
           <div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a6">Come disdico il piano Pro?<span class="faq__plus" aria-hidden="true"></span></button></h3><div class="faq__a" id="faq-a6"><div><p>Nelle impostazioni del tuo account App Store, almeno 24 ore prima della fine del periodo.</p></div></div></div>
         </div>
       </div>

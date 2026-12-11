@@ -658,6 +658,12 @@
   .pmeter--pro .pmeter__bar i { background: linear-gradient(90deg, #ff4d4f, #ff9f43 55%, #ffd60a); }
   .pmeter__tick { position: absolute; left: 40%; top: -4px; bottom: -4px; width: 2px; border-radius: 1px; background: rgba(255,255,255,.55); }
   .pmeter__note { position: absolute; left: calc(16px + (100% - 32px) * .4); bottom: 8px; translate: -50% 0; font-size: 12px; color: #8e8e93; white-space: nowrap; }
+  /* Pro's three plans: name (and its note) on the left, the price on the right */
+  #pricing .card--plan .plans li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px var(--s-4); }
+  #pricing .plans li span { display: grid; gap: 2px; }
+  #pricing .plans small { font-size: 13px; color: #8e8e93; }
+  #pricing .plans b { font-weight: 600; white-space: nowrap; color: #f5f5f7; font-variant-numeric: tabular-nums; }
+  #pricing .card--plan .plans__note { font-size: 13px; color: #8e8e93; margin: 0; }
   #pricing .card--plan > .loop-pause { right: 14px; bottom: 14px; }
   /* pricing: the facts every plan shares */
   .footer__brand { font: var(--display-weight) 48px/1 var(--font-display); letter-spacing: var(--display-tracking); gap: var(--s-4); }
@@ -874,6 +880,14 @@
     },
     {
      "@type": "Question",
+     "name": "How much does Featherly Pro cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Featherly is free, with 50 deletions a day. Pro removes the limit: €29.99 a year with a 3-day free trial, €5.99 a week, or €39.99 once for lifetime access. The App Store shows the price for your country."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "How do I cancel the Pro plan?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -1077,13 +1091,12 @@
           <h3>Featherly Pro</h3>
           <p class="price"><span class="t-stat">No limit</span><span class="muted">on deletions</span></p>
           <div class="pmeter pmeter--pro" data-pmeter="pro" role="img" aria-label="Deletions today: 125, past the free limit of 50"><p class="pmeter__top"><span>Deletions today</span><b><span data-n>125</span></b></p><span class="pmeter__bar"><i style="--p: 1"></i><span class="pmeter__tick"></span></span><span class="pmeter__note">Free limit</span></div>
-          <p>Start Pro in the app. The App Store shows the prices for your country.</p>
-          <ul class="checks">
-            <li>Weekly or yearly subscription</li>
-            <li>The yearly plan starts with a 3-day free trial</li>
-            <li>Or one payment for lifetime access</li>
-            <li>Cancel in your App Store settings</li>
+          <ul class="checks plans">
+            <li><span>Yearly<small>3-day free trial, about €0.58 a week</small></span><b>€29.99 a year</b></li>
+            <li><span>Weekly</span><b>€5.99 a week</b></li>
+            <li><span>Lifetime<small>One payment, no subscription</small></span><b>€39.99 once</b></li>
           </ul>
+          <p class="plans__note">Prices in euros. The App Store shows the price for your country. Cancel a subscription in your App Store settings.</p>
         </article>
       </div>
       <div class="facts-row" data-scrub="facts-seal">
@@ -1192,6 +1205,7 @@
           <div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a3">How many photos can I delete for free?<span class="faq__plus" aria-hidden="true"></span></button></h3><div class="faq__a" id="faq-a3"><div><p>Up to 50 a day. Keeping photos is always unlimited, and Featherly Pro removes the limit.</p></div></div></div>
           <div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a4">Does deleting remove photos from iCloud?<span class="faq__plus" aria-hidden="true"></span></button></h3><div class="faq__a" id="faq-a4"><div><p>Yes, when iCloud Photos is on: the photo leaves your other devices too, and stays in Recently Deleted for 30 days.</p></div></div></div>
           <div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a5">Which iPhones does it run on?<span class="faq__plus" aria-hidden="true"></span></button></h3><div class="faq__a" id="faq-a5"><div><p>Any iPhone with iOS 17 or later.</p></div></div></div>
+          <div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a7">How much does Featherly Pro cost?<span class="faq__plus" aria-hidden="true"></span></button></h3><div class="faq__a" id="faq-a7"><div><p>Featherly is free, with 50 deletions a day. Pro removes the limit: €29.99 a year with a 3-day free trial, €5.99 a week, or €39.99 once for lifetime access. The App Store shows the price for your country.</p></div></div></div>
           <div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a6">How do I cancel the Pro plan?<span class="faq__plus" aria-hidden="true"></span></button></h3><div class="faq__a" id="faq-a6"><div><p>In your App Store account settings, at least 24 hours before the period ends.</p></div></div></div>
         </div>
       </div>
